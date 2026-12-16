@@ -5,7 +5,8 @@ name = "mba-workspace"
 version = "0.1.0"
 description = "Workspace root for the Multimodal Behavioural Analysis platform"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+# Depending on both members makes every `uv run` keep them installed.
+dependencies = ["mba-backend", "mba-ml"]
 
 [tool.uv]
 package = false
@@ -15,6 +16,7 @@ members = ["backend", "ml"]
 
 [tool.uv.sources]
 mba-ml = { workspace = true }
+mba-backend = { workspace = true }
 
 [dependency-groups]
 dev = [

@@ -609,6 +609,10 @@ requires-dist = [
 name = "mba-workspace"
 version = "0.1.0"
 source = { virtual = "." }
+dependencies = [
+    { name = "mba-backend" },
+    { name = "mba-ml" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -619,6 +623,10 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [
+    { name = "mba-backend", editable = "backend" },
+    { name = "mba-ml", editable = "ml" },
+]
 
 [package.metadata.requires-dev]
 dev = [

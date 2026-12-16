@@ -268,7 +268,9 @@ flowchart LR
 | Speech emotion | Log-mel or MFCC sequence of a segment | CNN + BiGRU or small Transformer encoder → 8 classes | RAVDESS | Actor-grouped CV: accuracy, macro-F1, UAR, confusion matrix |
 | Eye temporal encoder | Window of gaze features (T×d_eye) | 1D-CNN + GRU (or a light Transformer) | Multi-TPC | Eye-only baseline |
 | Speech temporal encoder | Window of speech frame features (T×d_speech) | Same family. Initialised from the RAVDESS encoder where the input format matches, and compared against random initialisation. | Multi-TPC (+ RAVDESS init) | Speech-only baseline |
-| Fusion | Two encoded sequences | Five variants (see 5.3) | Multi-TPC | Session-grouped CV: F1, AUROC, AUPRC (positives are imbalanced) |
+| Fusion | Two encoded sequences | Five variants (see 5.3) | Multi-TPC | Leave-one-date-out (primary) and session-grouped k-fold (secondary sensitivity analysis): AUPRC (primary metric, because positives are imbalanced), AUROC, F1 |
+
+**Multi-TPC evaluation limit:** the dataset does not identify its participants, so the same person may appear in both training and test data. Participant-independent generalization cannot be claimed for the eye-only, speech-only or fusion models trained on it. See [MODEL_EVALUATION_PLAN.md §2](MODEL_EVALUATION_PLAN.md#2-data-splits) and [MULTITPC_VERIFICATION_PROTOCOL.md §2](MULTITPC_VERIFICATION_PROTOCOL.md#2-participant-identity-i-8).
 
 The exact layer sizes are not fixed in Phase 1. They will be chosen in Phases 4–6 based on validation results and recorded in configs.
 
@@ -291,7 +293,10 @@ The fusion model is trained on Multi-TPC (dedicated eye tracker) but would be ap
 1. Resample everything to a **common 30 Hz grid** in both training and inference.
 2. Use **relative and dynamic eye features**, not absolute angles. This is a robustness hypothesis.
 3. **Degradation experiment (not a fix):** evaluate, and optionally train, on Multi-TPC gaze that has been downsampled and had noise added at the level we measure for our webcam estimator. This shows how quickly the gaze contribution disappears as gaze quality drops. It does not show transfer to webcam input.
-4. Normalise speech features per recording (z-score within each recording), which reduces microphone and speaker differences.
+4. Normalise speech features to reduce microphone and speaker differences, **without using future data**:
+   - **Multi-TPC (turn-taking and other future prediction):** per-recording z-scoring uses causal running statistics, computed only from data up to the prediction time *t₀*. Statistics from the whole recording are never used, because they would leak future information. Fusion inference in the app uses the same causal method.
+   - **Global normalisation:** statistics are fitted on the training folds only.
+   - **RAVDESS (offline emotion classification):** each clip is complete before it is classified, so per-clip offline preprocessing is appropriate and unchanged (PREPROCESSING_STRATEGY §2).
 5. **Status in the app:** fusion outputs on webcam input are **experimental and unvalidated**. They are shown only in a separate experimental section, never in summaries, and with the notice repeated in the PDF. Independent validation needs labelled webcam data, which this project does not have. A small consented pilot would be a qualitative sanity check only.
 
 ### 5.5 Inference interface (backend ↔ ML contract)

@@ -1,0 +1,16 @@
+{
+  "dataset": "mpiifacegaze",
+  "checked_at": "2026-12-16T19:51:46",
+  "archives": {
+    "Data.zip": {
+      "present": false
+    },
+    "readme.txt": {
+      "present": false
+    },
+    "changelog.txt": {
+      "present": false
+    }
+  },
+  "extracted": false
+}

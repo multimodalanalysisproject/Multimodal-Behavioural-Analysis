@@ -1,0 +1,10 @@
+{
+  "dataset": "ravdess",
+  "checked_at": "2026-12-16T19:51:46",
+  "archives": {
+    "Audio_Speech_Actors_01-24.zip": {
+      "present": false
+    }
+  },
+  "extracted": false
+}

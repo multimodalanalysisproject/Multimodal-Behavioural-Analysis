@@ -42,10 +42,10 @@ Phases 4–5 (model work) and Phases 7–8 (app work) can partly overlap if the 
 |---|---|
 | The team downloads the three datasets (manually; the MPIIFaceGaze guestbook requires it) and checks the MD5s | Checksums match the official pages |
 | Readers for each dataset that load into typed records | Unit tests on a small subset |
-| **First task: Multi-TPC verification V1–V7** (DATASET_ANALYSIS §5.3): participant IDs, annotation columns and encodings, timestamps and sync, missing values, label distributions, audio channels | Multi-TPC data dictionary plus verification report, added to the documentation |
+| **First task: Multi-TPC verification V1–V7** (DATASET_ANALYSIS §5.3), following [MULTITPC_VERIFICATION_PROTOCOL.md](MULTITPC_VERIFICATION_PROTOCOL.md): session inventory, annotation columns and encodings, timestamps and sync, missing values, label distributions, audio channels | Multi-TPC data dictionary plus verification report, added to the documentation |
 | **Target definition sign-off** (V6): confirm or revise the §5.1 turn-taking definition and decide whether the backchannel task is viable | The team approves the final definition before any model code |
 | Same checks, smaller in scope, for MPIIFaceGaze and RAVDESS (counts per participant or actor, missing files, label counts) | Summary tables |
-| Participant-independent split files (LOPO, actor-grouped, person-grouped sessions) | Saved to `data/splits/`, with a unit test proving no person ID is shared between partitions |
+| Split files: LOPO (MPIIFaceGaze), actor-grouped (RAVDESS), leave-one-date-out plus session-grouped k-fold (Multi-TPC) | Saved to `data/splits/`. Unit tests prove that no participant or actor ID is shared between partitions (MPIIFaceGaze, RAVDESS), and that no session or test date is shared (Multi-TPC, where participant independence cannot be claimed). |
 | Exploratory notebooks (distributions, class balance, signal plots) | Figures saved for the report |
 
 **Gate:** data dictionary, split files, confirmed fusion task.
@@ -152,11 +152,12 @@ Phases 4–5 (model work) and Phases 7–8 (app work) can partly overlap if the 
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Multi-TPC labels are undocumented or unlike what the page describes | The fusion task could change | Inspect them first in Phase 3. Contact the authors if needed. Bring alternatives to the team. |
+| Multi-TPC labels are undocumented or unlike what the page describes | The fusion task could change | Inspect them first in Phase 3. The authors cannot be contacted, so unresolved items become limitations. Use the decision ladder in MULTITPC_VERIFICATION_PROTOCOL.md §8.2. |
 | Too few backchannel events | The secondary task is not viable | Keep turn-taking as the primary task. Drop or merge the backchannel classes. |
 | Fusion trained on eye-tracker data does not transfer to webcam gaze | The app's fusion output cannot be relied on | Treated as experimental and unvalidated by design (DATASET_ANALYSIS §6). Research claims are limited to Multi-TPC results. |
 | Gaze adds nothing beyond speech-only | The multimodal hypothesis is not supported | Report it as a finding. The app shows speech and eye analyses separately and does not promote fusion. |
-| Multi-TPC participant identities cannot be established | Participant-independent splits are not guaranteed | Ask the authors. Otherwise split by session and date, and document the remaining risk. |
+| Multi-TPC participant identities cannot be established (**confirmed limitation**) | Participant-independent generalization cannot be claimed | Leave-one-date-out (primary) and session-grouped k-fold (sensitivity analysis), with the limitation stated alongside every result |
+| Too few turn onsets, or label timing too imprecise | The 1 s turn-taking task is not feasible | Check counts and fold distributions on the actual data before freezing the threshold. Do not force Task C; use the decision ladder. |
 | MediaPipe or PyTorch wheels are missing for the chosen Python version | Setup is blocked | Use Python 3.12 (TD-19) |
 | Training too slow on the laptop | Schedule slips | Cached features, reduced LOPO for tuning, Colab fallback |
 | RAVDESS emotion model fails on real speech | Misleading outputs | Show it as an "acted-speech similarity" with its metrics and a clear caveat |

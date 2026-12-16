@@ -1,5 +1,23 @@
 # Dataset Analysis
 
+> **Phase 3 update (2026-12-16).** The Phase 3 documents refine this analysis, and they take precedence where the two differ:
+> - [DATASET_INSPECTION_REPORT.md](DATASET_INSPECTION_REPORT.md)
+> - [FEATURE_AVAILABILITY.md](FEATURE_AVAILABILITY.md)
+> - [DATASET_COMPATIBILITY.md](DATASET_COMPATIBILITY.md)
+> - [RESEARCH_TASK_DEFINITION.md](RESEARCH_TASK_DEFINITION.md)
+> - [PREPROCESSING_STRATEGY.md](PREPROCESSING_STRATEGY.md)
+> - [MODEL_EVALUATION_PLAN.md](MODEL_EVALUATION_PLAN.md)
+> - [DATASET_LICENSING_AND_ATTRIBUTION.md](DATASET_LICENSING_AND_ATTRIBUTION.md)
+> - [MULTITPC_VERIFICATION_PROTOCOL.md](MULTITPC_VERIFICATION_PROTOCOL.md)
+>
+> Key corrections:
+> 1. Multi-TPC speaking labels (0 silent, 1 speaking, 2 verbal backchannel) come from **automatic caption timings**.
+> 2. Its head nod and shake labels are **algorithmic outputs from motion capture**.
+> 3. Its gaze is **head-relative**.
+> 4. The 02-11-2022 audio is anomalous.
+> 5. RAVDESS now uses 6-fold actor-grouped cross-validation, and the primary Multi-TPC split is leave-one-date-out, with session-grouped k-fold as a sensitivity analysis (MODEL_EVALUATION_PLAN §2).
+> 6. Multi-TPC participant identities are not available, so **participant-independent generalization cannot be claimed** for it.
+
 Sources were checked on 2026-12-16 from the official dataset pages, plus the Multi-TPC GitHub repository. No dataset has been downloaded yet.
 
 Every fact below is labelled:
@@ -163,7 +181,7 @@ Notation: participant *p*, 30 Hz time grid, binary speaking activity `s_p(t)`.
 **Metrics:** **AUPRC (primary, because positives are rare)**, AUROC, F1 and balanced accuracy at a threshold chosen on validation data. Results are reported per fold as mean ± SD.
 
 **Evidence that gaze contributes**, all of which must hold to claim it:
-1. **ΔAUPRC (best fusion − speech-only)** has a 95% confidence interval above 0. The interval comes from a paired bootstrap that resamples held-out sessions or participants, not individual windows, because windows within a session are correlated.
+1. **ΔAUPRC (best fusion − speech-only)** has a 95% confidence interval above 0. The interval comes from a paired bootstrap that resamples held-out sessions, not individual windows, because windows within a session are correlated.
 2. **Gaze-permutation test:** shuffling the gaze input among test windows lowers the fusion model's performance. If it does not, the model is not using gaze.
 3. The improvement appears consistently across folds, not in only one.
 
@@ -175,7 +193,7 @@ We complete and document every item in a **Multi-TPC data dictionary** before wr
 
 | # | Check | How | Output |
 |---|---|---|---|
-| V1 | Participant identities | File names, any README or paper. Contact the authors if still unknown. | A table of sessions and participant IDs. Whether people repeat across sessions. |
+| V1 | Participant identities | Already checked: the file names and repository do not identify people, and the authors cannot be contacted. Treated as a permanent limitation ([MULTITPC_VERIFICATION_PROTOCOL.md §2](MULTITPC_VERIFICATION_PROTOCOL.md#2-participant-identity-i-8)). | A table of sessions by recording date, and the required limitation wording |
 | V2 | Annotation columns and encodings | Read the headers and unique values of every column in `AudioGazeGBack`, `Word` and `Prosody` | Data dictionary (column, type, unit, allowed values, meaning) |
 | V3 | Timestamps and sync | Frame counts and durations per modality per session. Check the 60 Hz claim. Compare word times with the speaking activity. | Duration table, measured offsets, list of sessions with problems |
 | V4 | Missing values | NaN and gap counts per column and session. Share of gaze that was gap-filled, if the raw files allow us to measure it (raw gaze exists for some sessions). | Missing-data report |
@@ -217,19 +235,21 @@ These are **different measurements**, not the same measurement at different qual
 
 ## 7. Data leakage controls
 
-The guiding rule: **no person appears in more than one partition** (train, validation or test).
+The guiding rule: **no person appears in more than one partition** (train, validation or test). It is enforced for MPIIFaceGaze and RAVDESS. For Multi-TPC it cannot be verified, so sessions and recording dates are kept apart instead.
 
 | Dataset | Split unit | Rule |
 |---|---|---|
 | MPIIFaceGaze | Participant | Leave-one-participant-out (15 folds). Validation participants are drawn from the training participants within each fold. |
 | RAVDESS | Actor | Folds grouped by actor and balanced by gender. Augmentation is applied after splitting and only to training data. |
-| Multi-TPC | **Participant** (sessions grouped accordingly) | Since all three people in a session appear together, the split unit is a **group of sessions** chosen so that no person appears in sessions on both sides of a split. This depends on verification V1. If identities cannot be established, we fall back to splitting by session and by recording date (the same people are more likely to recur on the same date), and we report the remaining risk of the same person appearing on both sides as a limitation. |
+| Multi-TPC | **Recording date** (primary), session (secondary) | Leave-one-date-out is the primary split. Session-grouped k-fold is a sensitivity analysis. All three participants of a session always stay together. The same person may still appear on both sides of a split, so participant-independent generalization cannot be claimed. |
 
 Additional rules:
 - Overlapping sliding windows are never split at window level.
-- Normalisation statistics come from the training partition only, except per-recording speaker normalisation, which uses only that recording's own data.
+- Global normalisation statistics are fitted on the training folds only.
+- Multi-TPC per-recording speech normalisation uses **only past data** from the same recording (causal running statistics up to the prediction time). Whole-recording statistics would leak future information into the prediction.
+- RAVDESS emotion classification is an offline task on complete clips, so its per-clip preprocessing may use the whole clip (PREPROCESSING_STRATEGY §2).
 - Hyperparameters are tuned on validation data, and the test partitions are evaluated once per final model.
-- Split files are stored in `data/splits/` and committed (they contain IDs only). A unit test checks that the partitions share no person IDs.
+- Split files are stored in `data/splits/` and committed (they contain IDs only). Unit tests will check that partitions share no participant or actor IDs (MPIIFaceGaze, RAVDESS), and no sessions or test dates (Multi-TPC, see MODEL_EVALUATION_PLAN §2).
 
 ## 8. Licensing summary
 

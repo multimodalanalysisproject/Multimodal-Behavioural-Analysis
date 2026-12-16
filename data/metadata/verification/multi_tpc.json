@@ -1,0 +1,10 @@
+{
+  "dataset": "multi_tpc",
+  "checked_at": "2026-12-16T19:51:46",
+  "archives": {
+    "Dataset.zip": {
+      "present": false
+    }
+  },
+  "extracted": false
+}

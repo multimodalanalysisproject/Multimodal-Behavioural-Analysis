@@ -2,7 +2,7 @@
 
 A final-year B.Tech research project. It is a full-stack web application that extracts eye-gaze and speech features from recordings and combines them with a multimodal deep learning model.
 
-> **Status: Phase 2 (environment and project skeleton).** No analysis features exist yet. See [documentation/DEVELOPMENT_ROADMAP.md](documentation/DEVELOPMENT_ROADMAP.md).
+> **Status: Phase 3 (dataset verification and planning).** No models have been trained, and no analysis features exist yet. See [documentation/DEVELOPMENT_ROADMAP.md](documentation/DEVELOPMENT_ROADMAP.md).
 >
 > **Scope:** the platform reports experimental behavioural indicators. It does **not** detect deception, diagnose any condition or estimate cognitive workload. See [documentation/PROJECT_OVERVIEW.md](documentation/PROJECT_OVERVIEW.md).
 
@@ -60,6 +60,7 @@ cd frontend && npm run dev                                             # App: ht
 uv run pytest                                  # backend + ML tests
 uv run ruff check backend ml && uv run ruff format --check backend ml
 uv run python -m mba_ml.utils.env_check        # verifies every ML library actually works
+uv run python -m mba_ml.data.verify            # checks downloaded datasets (see data/README.md)
 
 cd frontend
 npm test                                       # Vitest + React Testing Library
@@ -69,7 +70,7 @@ npm run build
 
 ## Datasets and attribution
 
-Datasets are **not** included and must never be committed. Download instructions are in [documentation/DATASET_ANALYSIS.md](documentation/DATASET_ANALYSIS.md).
+Datasets are **not** included and must never be committed. Download and verification steps are in [data/README.md](data/README.md). Licences and citations are in [documentation/DATASET_LICENSING_AND_ATTRIBUTION.md](documentation/DATASET_LICENSING_AND_ATTRIBUTION.md).
 
 - **MPIIFaceGaze**: Zhang, Sugano, Fritz, Bulling. "It's Written All Over Your Face: Full-Face Appearance-Based Gaze Estimation", CVPRW 2017. DOI 10.18419/DARUS-3240. CC BY-NC-SA 4.0, non-commercial scientific use only.
 - **RAVDESS**: Livingstone & Russo (2018), PLoS ONE 13(5): e0196391. DOI 10.5281/zenodo.1188976. CC BY-NC-SA 4.0.
