@@ -1,0 +1,39 @@
+# uv workspace root: one shared virtual environment (.venv) for the backend and the ML package.
+# The backend depends on the ML package so that inference uses exactly the evaluated code.
+[project]
+name = "mba-workspace"
+version = "0.1.0"
+description = "Workspace root for the Multimodal Behavioural Analysis platform"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["backend", "ml"]
+
+[tool.uv.sources]
+mba-ml = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "mba_ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "ml/tests"]
+addopts = "--import-mode=importlib"

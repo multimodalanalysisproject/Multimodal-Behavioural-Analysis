@@ -1,0 +1,9 @@
+.page {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+
+  h1 {
+    color: var(--color-text);
+  }
+}

@@ -1,0 +1,17 @@
+// Global stylesheet: tokens, themes and base element styles.
+// Component styles live next to each component in *.module.scss files.
+@use 'abstracts' as *;
+@use 'themes/light' as light;
+@use 'themes/dark' as dark;
+@use 'base/reset';
+@use 'base/typography';
+
+:root {
+  @include emit-static-tokens;
+  @include light.light-theme;
+}
+
+// Theme is set on <html data-theme="..."> by ThemeContext.
+:root[data-theme='dark'] {
+  @include dark.dark-theme;
+}

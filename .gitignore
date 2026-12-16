@@ -1,0 +1,51 @@
+# ---- Secrets / environment ----
+.env
+.env.*
+!.env.example
+
+# ---- Datasets (licences forbid redistribution; never commit) ----
+data/raw/
+data/interim/
+data/processed/
+# split ID lists ARE committed
+!data/splits/
+
+# ---- Uploaded media and generated artifacts ----
+storage/
+
+# ---- Model checkpoints (metrics + model cards are committed) ----
+model_registry/**/*.pt
+model_registry/**/*.pth
+model_registry/**/*.onnx
+model_registry/**/*.ckpt
+model_registry/**/*.task
+
+# ---- Experiment run logs ----
+experiments/runs/
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.log
+npm-debug.log*
+
+# ---- Notebooks ----
+.ipynb_checkpoints/
+
+# ---- OS / editor ----
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

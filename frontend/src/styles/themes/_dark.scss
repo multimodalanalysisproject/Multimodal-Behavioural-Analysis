@@ -1,0 +1,21 @@
+@mixin dark-theme {
+  color-scheme: dark;
+  --color-bg: #0e1116;
+  --color-surface: #161a21;
+  --color-surface-muted: #1d222b;
+  --color-border: #2a303b;
+  --color-text: #e8ebf0;
+  --color-text-muted: #9aa4b2;
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #5eead4;
+  --color-accent-contrast: #0b1512;
+  --color-accent-soft: #12302c;
+  --color-success: #4ade80;
+  --color-success-soft: #13291b;
+  --color-warning: #facc15;
+  --color-warning-soft: #2e2810;
+  --color-danger: #f87171;
+  --color-danger-soft: #331716;
+  --color-focus: #60a5fa;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+}

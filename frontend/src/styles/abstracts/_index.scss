@@ -1,0 +1,5 @@
+// Import in component modules with: @use '@/styles/abstracts' as *;
+// Emits no CSS on its own: variables and mixins only.
+@forward 'tokens';
+@forward 'breakpoints';
+@forward 'mixins';

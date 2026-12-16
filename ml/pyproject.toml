@@ -1,0 +1,26 @@
+[project]
+name = "mba-ml"
+version = "0.1.0"
+description = "AI/ML layer: dataset readers, feature extraction, models, training, evaluation and inference"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "torch",
+    "torchvision",
+    # MediaPipe installs opencv-contrib-python, which provides `cv2`.
+    # Do NOT add opencv-python / opencv-python-headless as well: both provide `cv2` and conflict.
+    "mediapipe",
+    "librosa",
+    "soundfile",
+    "pyyaml",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mba_ml"]
