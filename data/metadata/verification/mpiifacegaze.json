@@ -1,6 +1,6 @@
 {
   "dataset": "mpiifacegaze",
-  "checked_at": "2026-12-16T19:51:46",
+  "checked_at": "2026-12-17T18:29:32",
   "archives": {
     "Data.zip": {
       "present": false
@@ -12,5 +12,382 @@
       "present": false
     }
   },
-  "extracted": false
+  "extracted": true,
+  "root": "raw/mpiifacegaze/extracted/Data",
+  "participant_folders": [
+    "p00",
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14"
+  ],
+  "top_level_entries": [
+    "p00",
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14"
+  ],
+  "per_participant": {
+    "p00": {
+      "annotation_file": true,
+      "rows": 2927,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "right": 1427,
+        "left": 1500
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 39,
+      "images_on_disk": 2927,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p01": {
+      "annotation_file": true,
+      "rows": 2904,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "right": 1404,
+        "left": 1500
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 67,
+      "images_on_disk": 2904,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p02": {
+      "annotation_file": true,
+      "rows": 2916,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 1416
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 39,
+      "images_on_disk": 2916,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p03": {
+      "annotation_file": true,
+      "rows": 2929,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 1429
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 65,
+      "images_on_disk": 2929,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p04": {
+      "annotation_file": true,
+      "rows": 2860,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "right": 1360,
+        "left": 1500
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 25,
+      "images_on_disk": 2860,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p05": {
+      "annotation_file": true,
+      "rows": 2870,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 1370
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 38,
+      "images_on_disk": 2870,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p06": {
+      "annotation_file": true,
+      "rows": 2877,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 1377
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 62,
+      "images_on_disk": 2877,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p07": {
+      "annotation_file": true,
+      "rows": 2843,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "right": 1343,
+        "left": 1500
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 56,
+      "images_on_disk": 2843,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p08": {
+      "annotation_file": true,
+      "rows": 2767,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 1267
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 47,
+      "images_on_disk": 2767,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p09": {
+      "annotation_file": true,
+      "rows": 2719,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 1219
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 20,
+      "images_on_disk": 2719,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p10": {
+      "annotation_file": true,
+      "rows": 2194,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 694
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 16,
+      "images_on_disk": 2194,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p11": {
+      "annotation_file": true,
+      "rows": 2262,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 762
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 19,
+      "images_on_disk": 2262,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p12": {
+      "annotation_file": true,
+      "rows": 1601,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500,
+        "right": 101
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 7,
+      "images_on_disk": 1601,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p13": {
+      "annotation_file": true,
+      "rows": 1498,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1497,
+        "right": 1
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 12,
+      "images_on_disk": 1498,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    },
+    "p14": {
+      "annotation_file": true,
+      "rows": 1500,
+      "columns": 28,
+      "columns_match_documented_28": true,
+      "non_numeric_or_missing_in_dims_2_27": 0,
+      "eval_eye_values": {
+        "left": 1500
+      },
+      "listed_images_missing_on_disk": 0,
+      "day_folders": 7,
+      "images_on_disk": 1500,
+      "calibration_files": [
+        "Camera.mat",
+        "monitorPose.mat",
+        "screenSize.mat"
+      ],
+      "other_files": [
+        ".DS_Store"
+      ]
+    }
+  },
+  "total_annotated_rows": 37667,
+  "sampled_image_formats": {
+    "JPEG": 313
+  },
+  "sampled_image_sizes": {
+    "1280x720": 313
+  },
+  "sampled_image_modes": {
+    "RGB": 313
+  },
+  "pupil_annotation_candidates": []
 }

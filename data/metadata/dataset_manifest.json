@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "note": "Official dataset facts. Raw data lives in data/raw/<key>/ and is never committed.",
   "datasets": {
     "mpiifacegaze": {

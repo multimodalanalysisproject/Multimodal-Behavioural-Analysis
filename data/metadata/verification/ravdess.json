@@ -1,10 +1,96 @@
 {
   "dataset": "ravdess",
-  "checked_at": "2026-12-16T19:51:46",
+  "checked_at": "2026-12-17T18:29:33",
   "archives": {
     "Audio_Speech_Actors_01-24.zip": {
-      "present": false
+      "present": true,
+      "size_bytes": 208468073,
+      "md5": "bc696df654c87fed845eb13823edef8a",
+      "md5_matches_official": true
     }
   },
-  "extracted": false
+  "extracted": true,
+  "root": "raw/ravdess/extracted",
+  "wav_files": 1440,
+  "unparseable_names": [],
+  "actor_folder_mismatches": [],
+  "files_per_actor": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60,
+    "5": 60,
+    "6": 60,
+    "7": 60,
+    "8": 60,
+    "9": 60,
+    "10": 60,
+    "11": 60,
+    "12": 60,
+    "13": 60,
+    "14": 60,
+    "15": 60,
+    "16": 60,
+    "17": 60,
+    "18": 60,
+    "19": 60,
+    "20": 60,
+    "21": 60,
+    "22": 60,
+    "23": 60,
+    "24": 60
+  },
+  "emotion_counts": {
+    "neutral": 96,
+    "calm": 192,
+    "happy": 192,
+    "sad": 192,
+    "angry": 192,
+    "fearful": 192,
+    "disgust": 192,
+    "surprised": 192
+  },
+  "expected_emotion_counts": {
+    "neutral": 96,
+    "calm": 192,
+    "happy": 192,
+    "sad": 192,
+    "angry": 192,
+    "fearful": 192,
+    "disgust": 192,
+    "surprised": 192
+  },
+  "emotion_counts_match_design": true,
+  "intensity_counts": {
+    "normal": 768,
+    "strong": 672
+  },
+  "modality_values": {
+    "audio-only": 1440
+  },
+  "vocal_channel_values": {
+    "speech": 1440
+  },
+  "actors_by_sex": {
+    "male": 12,
+    "female": 12
+  },
+  "sample_rates_hz": {
+    "48000": 1440
+  },
+  "channels": {
+    "1": 1435,
+    "2": 5
+  },
+  "subtypes": {
+    "PCM_16": 1440
+  },
+  "duration_s": {
+    "n": 1440,
+    "min": 2.9363,
+    "median": 3.6703,
+    "mean": 3.7007,
+    "max": 5.2719
+  },
+  "total_duration_min": 88.82
 }

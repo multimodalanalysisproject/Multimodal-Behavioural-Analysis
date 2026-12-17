@@ -1,10 +1,6867 @@
 {
   "dataset": "multi_tpc",
-  "checked_at": "2026-12-16T19:51:46",
+  "checked_at": "2026-12-17T18:52:36",
   "archives": {
     "Dataset.zip": {
       "present": false
     }
   },
-  "extracted": false
+  "extracted": true,
+  "root": "raw/multi_tpc/extracted",
+  "files_on_disk": 322,
+  "files_expected": 322,
+  "missing_files": [],
+  "unexpected_files": [],
+  "sessions": {
+    "12-15-2021_S1": {
+      "annotation_rows": 36298,
+      "annotation_duration_s_at_60hz": 604.97,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 30688,
+          "1": 5119,
+          "2": 491
+        },
+        "P2 audio": {
+          "1": 22364,
+          "0": 13934
+        },
+        "P3 audio": {
+          "0": 35207,
+          "1": 797,
+          "2": 294
+        },
+        "P1 Gaze": {
+          "0": 30863,
+          "1": 3681,
+          "2": 1754
+        },
+        "P2 Gaze": {
+          "0": 30101,
+          "2": 3496,
+          "1": 2701
+        },
+        "P3 Gaze": {
+          "0": 32907,
+          "1": 2680,
+          "2": 711
+        },
+        "p1_headshaking": {
+          "0": 36298
+        },
+        "p1_nodding": {
+          "0": 36298
+        },
+        "p2_headshaking": {
+          "0": 36298
+        },
+        "p2_nodding": {
+          "0": 36298
+        },
+        "p3_headshaking": {
+          "0": 36147,
+          "1": 151
+        },
+        "p3_nodding": {
+          "0": 36096,
+          "1": 202
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.141,
+          "frac_backchannel": 0.0135,
+          "turn_onsets": 28,
+          "eligible_windows": 964,
+          "positive_windows": 50
+        },
+        "P2 audio": {
+          "frac_speaking": 0.6161,
+          "frac_backchannel": 0.0,
+          "turn_onsets": 90,
+          "eligible_windows": 358,
+          "positive_windows": 121
+        },
+        "P3 audio": {
+          "frac_speaking": 0.022,
+          "frac_backchannel": 0.0081,
+          "turn_onsets": 6,
+          "eligible_windows": 1103,
+          "positive_windows": 11
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p1_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_headshaking": {
+          "episodes": 20,
+          "frac_frames": 0.0042
+        },
+        "p3_nodding": {
+          "episodes": 31,
+          "frac_frames": 0.0056
+        }
+      },
+      "prosody_rows": 36270,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 605.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 36300,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "31.014264786014756",
+              "1.8771218122614237"
+            ],
+            "col0_range": {
+              "n": 36300,
+              "min": -42.1586,
+              "median": -14.9125,
+              "mean": -10.1451,
+              "max": 37.5844
+            },
+            "col1_range": {
+              "n": 36300,
+              "min": -26.9958,
+              "median": -5.5938,
+              "mean": -5.6162,
+              "max": 17.3092
+            },
+            "duration_s_at_60hz": 605.0
+          },
+          "mocap_rows": 36298,
+          "words": {
+            "rows": 314,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 594.8,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 605.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 36301,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-12.244181370269294",
+              "-4.2613870527135935"
+            ],
+            "col0_range": {
+              "n": 36301,
+              "min": -45.2029,
+              "median": -4.096,
+              "mean": -4.1413,
+              "max": 39.4995
+            },
+            "col1_range": {
+              "n": 36301,
+              "min": -44.1662,
+              "median": -8.7726,
+              "mean": -8.9056,
+              "max": 22.803
+            },
+            "duration_s_at_60hz": 605.02
+          },
+          "mocap_rows": 36298,
+          "words": {
+            "rows": 1347,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 604.7,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 605.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 36297,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-61.679719520116514",
+              "-27.645125290038752"
+            ],
+            "col0_range": {
+              "n": 36297,
+              "min": -61.6797,
+              "median": 13.7232,
+              "mean": 6.636,
+              "max": 45.2297
+            },
+            "col1_range": {
+              "n": 36297,
+              "min": -33.2518,
+              "median": -4.5777,
+              "mean": -4.4488,
+              "max": 27.55
+            },
+            "duration_s_at_60hz": 604.95
+          },
+          "mocap_rows": 36298,
+          "words": {
+            "rows": 440,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 604.3,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 36298,
+        "gaze_PC_1": 36300,
+        "mocap_PC_1": 36298,
+        "audio_PC_1_frames60": 36300,
+        "gaze_PC_2": 36301,
+        "mocap_PC_2": 36298,
+        "audio_PC_2_frames60": 36300,
+        "gaze_PC_3": 36297,
+        "mocap_PC_3": 36298,
+        "audio_PC_3_frames60": 36300
+      },
+      "length_spread_frames": 4
+    },
+    "12-15-2021_S2": {
+      "annotation_rows": 37787,
+      "annotation_duration_s_at_60hz": 629.78,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 28350,
+          "1": 8142,
+          "2": 1295
+        },
+        "P2 audio": {
+          "0": 23596,
+          "1": 12660,
+          "2": 1531
+        },
+        "P3 audio": {
+          "1": 19355,
+          "0": 17912,
+          "2": 520
+        },
+        "P1 Gaze": {
+          "0": 22128,
+          "1": 14813,
+          "2": 846
+        },
+        "P2 Gaze": {
+          "0": 30194,
+          "2": 6474,
+          "1": 1119
+        },
+        "P3 Gaze": {
+          "0": 36573,
+          "1": 860,
+          "2": 354
+        },
+        "p1_headshaking": {
+          "0": 37787
+        },
+        "p1_nodding": {
+          "0": 37787
+        },
+        "p2_headshaking": {
+          "0": 37782,
+          "1": 5
+        },
+        "p2_nodding": {
+          "0": 37787
+        },
+        "p3_headshaking": {
+          "0": 37547,
+          "1": 240
+        },
+        "p3_nodding": {
+          "0": 37308,
+          "1": 479
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2155,
+          "frac_backchannel": 0.0343,
+          "turn_onsets": 47,
+          "eligible_windows": 874,
+          "positive_windows": 84
+        },
+        "P2 audio": {
+          "frac_speaking": 0.335,
+          "frac_backchannel": 0.0405,
+          "turn_onsets": 56,
+          "eligible_windows": 702,
+          "positive_windows": 101
+        },
+        "P3 audio": {
+          "frac_speaking": 0.5122,
+          "frac_backchannel": 0.0138,
+          "turn_onsets": 62,
+          "eligible_windows": 519,
+          "positive_windows": 96
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p1_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_headshaking": {
+          "episodes": 1,
+          "frac_frames": 0.0001
+        },
+        "p2_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_headshaking": {
+          "episodes": 30,
+          "frac_frames": 0.0064
+        },
+        "p3_nodding": {
+          "episodes": 74,
+          "frac_frames": 0.0127
+        }
+      },
+      "prosody_rows": 37758,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 630.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 37786,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "20.994518133110276",
+              "-5.20718245927038"
+            ],
+            "col0_range": {
+              "n": 37786,
+              "min": -40.6499,
+              "median": -4.7535,
+              "mean": -6.8882,
+              "max": 39.6895
+            },
+            "col1_range": {
+              "n": 37786,
+              "min": -20.9642,
+              "median": -6.4672,
+              "mean": -6.4495,
+              "max": 7.4708
+            },
+            "duration_s_at_60hz": 629.77
+          },
+          "mocap_rows": 37787,
+          "words": {
+            "rows": 482,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 620.48,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 630.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 37788,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "1.8508621796839404",
+              "-9.131165898793554"
+            ],
+            "col0_range": {
+              "n": 37788,
+              "min": -41.5543,
+              "median": -7.5845,
+              "mean": -5.9995,
+              "max": 38.0211
+            },
+            "col1_range": {
+              "n": 37788,
+              "min": -30.3312,
+              "median": -7.2093,
+              "mean": -7.0334,
+              "max": 25.3597
+            },
+            "duration_s_at_60hz": 629.8
+          },
+          "mocap_rows": 37787,
+          "words": {
+            "rows": 759,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 611.84,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 630.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 37783,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-37.70449333693698",
+              "-8.467698660432793"
+            ],
+            "col0_range": {
+              "n": 37783,
+              "min": -52.0171,
+              "median": 2.3885,
+              "mean": 3.0324,
+              "max": 37.5238
+            },
+            "col1_range": {
+              "n": 37783,
+              "min": -23.3024,
+              "median": -4.2608,
+              "mean": -3.871,
+              "max": 21.5521
+            },
+            "duration_s_at_60hz": 629.72
+          },
+          "mocap_rows": 37787,
+          "words": {
+            "rows": 1165,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 621.98,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 37787,
+        "gaze_PC_1": 37786,
+        "mocap_PC_1": 37787,
+        "audio_PC_1_frames60": 37800,
+        "gaze_PC_2": 37788,
+        "mocap_PC_2": 37787,
+        "audio_PC_2_frames60": 37800,
+        "gaze_PC_3": 37783,
+        "mocap_PC_3": 37787,
+        "audio_PC_3_frames60": 37800
+      },
+      "length_spread_frames": 17
+    },
+    "12-15-2021_S3": {
+      "annotation_rows": 39701,
+      "annotation_duration_s_at_60hz": 661.68,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P3_SID": 78
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 27483,
+          "1": 11506,
+          "2": 712
+        },
+        "P2 audio": {
+          "0": 23835,
+          "1": 15583,
+          "2": 283
+        },
+        "P3 audio": {
+          "0": 26590,
+          "1": 12033,
+          "2": 1078
+        },
+        "P1 Gaze": {
+          "0": 33282,
+          "1": 5032,
+          "2": 1387
+        },
+        "P2 Gaze": {
+          "0": 25967,
+          "1": 9851,
+          "2": 3883
+        },
+        "P3 Gaze": {
+          "0": 38657,
+          "2": 757,
+          "1": 287
+        },
+        "p1_headshaking": {
+          "0": 39701
+        },
+        "p1_nodding": {
+          "0": 39701
+        },
+        "p2_headshaking": {
+          "0": 39701
+        },
+        "p2_nodding": {
+          "0": 39701
+        },
+        "p3_headshaking": {
+          "0": 39389,
+          "1": 312
+        },
+        "p3_nodding": {
+          "0": 39436,
+          "1": 265
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2898,
+          "frac_backchannel": 0.0179,
+          "turn_onsets": 52,
+          "eligible_windows": 851,
+          "positive_windows": 85
+        },
+        "P2 audio": {
+          "frac_speaking": 0.3925,
+          "frac_backchannel": 0.0071,
+          "turn_onsets": 78,
+          "eligible_windows": 700,
+          "positive_windows": 123
+        },
+        "P3 audio": {
+          "frac_speaking": 0.3031,
+          "frac_backchannel": 0.0272,
+          "turn_onsets": 48,
+          "eligible_windows": 820,
+          "positive_windows": 80
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p1_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_headshaking": {
+          "episodes": 38,
+          "frac_frames": 0.0079
+        },
+        "p3_nodding": {
+          "episodes": 41,
+          "frac_frames": 0.0067
+        }
+      },
+      "prosody_rows": 39672,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 662.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 39704,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "5.566785109945202",
+              "-1.2402319345673118"
+            ],
+            "col0_range": {
+              "n": 39704,
+              "min": -47.9593,
+              "median": -12.7996,
+              "mean": -8.561,
+              "max": 39.7375
+            },
+            "col1_range": {
+              "n": 39704,
+              "min": -27.4092,
+              "median": -4.0957,
+              "mean": -4.2024,
+              "max": 19.8882
+            },
+            "duration_s_at_60hz": 661.73
+          },
+          "mocap_rows": 39701,
+          "words": {
+            "rows": 572,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 651.62,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 662.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 39705,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "8.494984409370288",
+              "-10.30716290761706"
+            ],
+            "col0_range": {
+              "n": 39705,
+              "min": -44.8854,
+              "median": -3.6088,
+              "mean": -2.7781,
+              "max": 42.3894
+            },
+            "col1_range": {
+              "n": 39705,
+              "min": -34.2643,
+              "median": -8.7895,
+              "mean": -8.5303,
+              "max": 28.0156
+            },
+            "duration_s_at_60hz": 661.75
+          },
+          "mocap_rows": 39701,
+          "words": {
+            "rows": 1105,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 661.76,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 662.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 39702,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-16.461606932831188",
+              "-14.302086601291483"
+            ],
+            "col0_range": {
+              "n": 39702,
+              "min": -50.5519,
+              "median": 5.5996,
+              "mean": 3.2206,
+              "max": 39.6301
+            },
+            "col1_range": {
+              "n": 39702,
+              "min": -24.5096,
+              "median": -3.6605,
+              "mean": -3.7341,
+              "max": 26.7274
+            },
+            "duration_s_at_60hz": 661.7
+          },
+          "mocap_rows": 39701,
+          "words": {
+            "rows": 721,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 650.96,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 39701,
+        "gaze_PC_1": 39704,
+        "mocap_PC_1": 39701,
+        "audio_PC_1_frames60": 39720,
+        "gaze_PC_2": 39705,
+        "mocap_PC_2": 39701,
+        "audio_PC_2_frames60": 39720,
+        "gaze_PC_3": 39702,
+        "mocap_PC_3": 39701,
+        "audio_PC_3_frames60": 39720
+      },
+      "length_spread_frames": 19
+    },
+    "12-15-2021_S4": {
+      "annotation_rows": 49502,
+      "annotation_duration_s_at_60hz": 825.03,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 31946,
+          "1": 16596,
+          "2": 960
+        },
+        "P2 audio": {
+          "0": 34540,
+          "1": 14334,
+          "2": 628
+        },
+        "P3 audio": {
+          "0": 26889,
+          "1": 20704,
+          "2": 1909
+        },
+        "P1 Gaze": {
+          "0": 35575,
+          "1": 11581,
+          "2": 2346
+        },
+        "P2 Gaze": {
+          "0": 44399,
+          "2": 4068,
+          "1": 1035
+        },
+        "P3 Gaze": {
+          "0": 47609,
+          "1": 1271,
+          "2": 622
+        },
+        "p1_headshaking": {
+          "0": 49502
+        },
+        "p1_nodding": {
+          "0": 49496,
+          "1": 6
+        },
+        "p2_headshaking": {
+          "0": 49502
+        },
+        "p2_nodding": {
+          "0": 49502
+        },
+        "p3_headshaking": {
+          "0": 48939,
+          "1": 563
+        },
+        "p3_nodding": {
+          "0": 48703,
+          "1": 799
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.3353,
+          "frac_backchannel": 0.0194,
+          "turn_onsets": 69,
+          "eligible_windows": 983,
+          "positive_windows": 105
+        },
+        "P2 audio": {
+          "frac_speaking": 0.2896,
+          "frac_backchannel": 0.0127,
+          "turn_onsets": 69,
+          "eligible_windows": 1062,
+          "positive_windows": 117
+        },
+        "P3 audio": {
+          "frac_speaking": 0.4182,
+          "frac_backchannel": 0.0386,
+          "turn_onsets": 67,
+          "eligible_windows": 796,
+          "positive_windows": 106
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p1_nodding": {
+          "episodes": 1,
+          "frac_frames": 0.0001
+        },
+        "p2_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_headshaking": {
+          "episodes": 61,
+          "frac_frames": 0.0114
+        },
+        "p3_nodding": {
+          "episodes": 99,
+          "frac_frames": 0.0161
+        }
+      },
+      "prosody_rows": 49476,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 826.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 49506,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "14.901501637771942",
+              "3.815408688362436"
+            ],
+            "col0_range": {
+              "n": 49506,
+              "min": -53.6689,
+              "median": -7.9095,
+              "mean": -7.1935,
+              "max": 43.1804
+            },
+            "col1_range": {
+              "n": 49506,
+              "min": -37.4996,
+              "median": -2.8051,
+              "mean": -2.9457,
+              "max": 22.343
+            },
+            "duration_s_at_60hz": 825.1
+          },
+          "mocap_rows": 49502,
+          "words": {
+            "rows": 1024,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 815.12,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 826.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 49508,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "7.016428097213238",
+              "-22.212023780527836"
+            ],
+            "col0_range": {
+              "n": 49508,
+              "min": -38.2318,
+              "median": 0.4255,
+              "mean": 1.141,
+              "max": 43.7398
+            },
+            "col1_range": {
+              "n": 49508,
+              "min": -39.0842,
+              "median": -11.7247,
+              "mean": -11.5704,
+              "max": 28.4115
+            },
+            "duration_s_at_60hz": 825.13
+          },
+          "mocap_rows": 49502,
+          "words": {
+            "rows": 1139,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 811.7,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 826.0
+          },
+          "gaze_file": "EyeTracker_data.txt",
+          "gaze": {
+            "rows": 49506,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-35.14998062232687",
+              "-7.7512038386785065"
+            ],
+            "col0_range": {
+              "n": 49506,
+              "min": -50.0953,
+              "median": -0.7004,
+              "mean": 1.2908,
+              "max": 44.3202
+            },
+            "col1_range": {
+              "n": 49506,
+              "min": -36.4709,
+              "median": -4.877,
+              "mean": -4.8499,
+              "max": 28.6957
+            },
+            "duration_s_at_60hz": 825.1
+          },
+          "mocap_rows": 49502,
+          "words": {
+            "rows": 1252,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 816.32,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 49502,
+        "gaze_PC_1": 49506,
+        "mocap_PC_1": 49502,
+        "audio_PC_1_frames60": 49560,
+        "gaze_PC_2": 49508,
+        "mocap_PC_2": 49502,
+        "audio_PC_2_frames60": 49560,
+        "gaze_PC_3": 49506,
+        "mocap_PC_3": 49502,
+        "audio_PC_3_frames60": 49560
+      },
+      "length_spread_frames": 58
+    },
+    "01-28-2022_S1": {
+      "annotation_rows": 19377,
+      "annotation_duration_s_at_60hz": 322.95,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 12193,
+          "1": 6219,
+          "2": 965
+        },
+        "P2 audio": {
+          "0": 12835,
+          "1": 5611,
+          "2": 931
+        },
+        "P3 audio": {
+          "0": 12890,
+          "1": 5378,
+          "2": 1109
+        },
+        "P1 Gaze": {
+          "0": 18814,
+          "1": 501,
+          "2": 62
+        },
+        "P2 Gaze": {
+          "0": 16667,
+          "1": 2133,
+          "2": 577
+        },
+        "P3 Gaze": {
+          "0": 14736,
+          "2": 2974,
+          "1": 1667
+        },
+        "p1_headshaking": {
+          "0": 19320,
+          "1": 57
+        },
+        "p1_nodding": {
+          "0": 19290,
+          "1": 87
+        },
+        "p2_headshaking": {
+          "0": 18755,
+          "1": 622
+        },
+        "p2_nodding": {
+          "0": 19147,
+          "1": 230
+        },
+        "p3_headshaking": {
+          "0": 19349,
+          "1": 28
+        },
+        "p3_nodding": {
+          "0": 19357,
+          "1": 20
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.3209,
+          "frac_backchannel": 0.0498,
+          "turn_onsets": 46,
+          "eligible_windows": 341,
+          "positive_windows": 69
+        },
+        "P2 audio": {
+          "frac_speaking": 0.2896,
+          "frac_backchannel": 0.048,
+          "turn_onsets": 32,
+          "eligible_windows": 374,
+          "positive_windows": 49
+        },
+        "P3 audio": {
+          "frac_speaking": 0.2775,
+          "frac_backchannel": 0.0572,
+          "turn_onsets": 31,
+          "eligible_windows": 385,
+          "positive_windows": 46
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 5,
+          "frac_frames": 0.0029
+        },
+        "p1_nodding": {
+          "episodes": 10,
+          "frac_frames": 0.0045
+        },
+        "p2_headshaking": {
+          "episodes": 35,
+          "frac_frames": 0.0321
+        },
+        "p2_nodding": {
+          "episodes": 23,
+          "frac_frames": 0.0119
+        },
+        "p3_headshaking": {
+          "episodes": 2,
+          "frac_frames": 0.0014
+        },
+        "p3_nodding": {
+          "episodes": 2,
+          "frac_frames": 0.001
+        }
+      },
+      "prosody_rows": 19350,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 323.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 19376,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-20.951983762129927",
+              "-18.168073472902265"
+            ],
+            "col0_range": {
+              "n": 19376,
+              "min": -35.7901,
+              "median": 6.1358,
+              "mean": 3.7267,
+              "max": 50.1086
+            },
+            "col1_range": {
+              "n": 19376,
+              "min": -48.0777,
+              "median": -22.3018,
+              "mean": -23.1783,
+              "max": 0.2407
+            },
+            "duration_s_at_60hz": 322.93
+          },
+          "mocap_rows": 19377,
+          "words": {
+            "rows": 367,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 322.82,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 323.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 19378,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-3.829255556186085",
+              "-0.9530202604359189"
+            ],
+            "col0_range": {
+              "n": 19378,
+              "min": -41.89,
+              "median": 0.2486,
+              "mean": -0.0935,
+              "max": 44.2006
+            },
+            "col1_range": {
+              "n": 19378,
+              "min": -54.3864,
+              "median": -4.8839,
+              "mean": -9.3219,
+              "max": 86.1229
+            },
+            "duration_s_at_60hz": 322.97
+          },
+          "mocap_rows": 19377,
+          "words": {
+            "rows": 415,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 321.74,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 323.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 19377,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "4.260371667267115",
+              "-20.52387360527973"
+            ],
+            "col0_range": {
+              "n": 19377,
+              "min": -43.1965,
+              "median": -4.0557,
+              "mean": -4.4228,
+              "max": 40.5582
+            },
+            "col1_range": {
+              "n": 19377,
+              "min": -54.1333,
+              "median": -21.5643,
+              "mean": -21.9686,
+              "max": 18.1589
+            },
+            "duration_s_at_60hz": 322.95
+          },
+          "mocap_rows": 19377,
+          "words": {
+            "rows": 426,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 322.76,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 19377,
+        "gaze_PC_1": 19376,
+        "mocap_PC_1": 19377,
+        "audio_PC_1_frames60": 19380,
+        "gaze_PC_2": 19378,
+        "mocap_PC_2": 19377,
+        "audio_PC_2_frames60": 19380,
+        "gaze_PC_3": 19377,
+        "mocap_PC_3": 19377,
+        "audio_PC_3_frames60": 19380
+      },
+      "length_spread_frames": 4
+    },
+    "01-28-2022_S2": {
+      "annotation_rows": 33463,
+      "annotation_duration_s_at_60hz": 557.72,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 19564,
+          "1": 12965,
+          "2": 934
+        },
+        "P2 audio": {
+          "0": 27056,
+          "1": 5735,
+          "2": 672
+        },
+        "P3 audio": {
+          "0": 28821,
+          "1": 4218,
+          "2": 424
+        },
+        "P1 Gaze": {
+          "0": 33295,
+          "2": 133,
+          "1": 35
+        },
+        "P2 Gaze": {
+          "0": 27898,
+          "1": 5185,
+          "2": 380
+        },
+        "P3 Gaze": {
+          "0": 26939,
+          "2": 5170,
+          "1": 1354
+        },
+        "p1_headshaking": {
+          "0": 33395,
+          "1": 68
+        },
+        "p1_nodding": {
+          "0": 33288,
+          "1": 175
+        },
+        "p2_headshaking": {
+          "0": 33457,
+          "1": 6
+        },
+        "p2_nodding": {
+          "0": 33463
+        },
+        "p3_headshaking": {
+          "0": 33463
+        },
+        "p3_nodding": {
+          "0": 33457,
+          "1": 6
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.3874,
+          "frac_backchannel": 0.0279,
+          "turn_onsets": 81,
+          "eligible_windows": 546,
+          "positive_windows": 137
+        },
+        "P2 audio": {
+          "frac_speaking": 0.1714,
+          "frac_backchannel": 0.0201,
+          "turn_onsets": 41,
+          "eligible_windows": 835,
+          "positive_windows": 72
+        },
+        "P3 audio": {
+          "frac_speaking": 0.126,
+          "frac_backchannel": 0.0127,
+          "turn_onsets": 28,
+          "eligible_windows": 899,
+          "positive_windows": 54
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 7,
+          "frac_frames": 0.002
+        },
+        "p1_nodding": {
+          "episodes": 21,
+          "frac_frames": 0.0052
+        },
+        "p2_headshaking": {
+          "episodes": 1,
+          "frac_frames": 0.0002
+        },
+        "p2_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_nodding": {
+          "episodes": 1,
+          "frac_frames": 0.0002
+        }
+      },
+      "prosody_rows": 33438,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 558.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 33465,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-22.403130781812806",
+              "-1.7617818030422778"
+            ],
+            "col0_range": {
+              "n": 33465,
+              "min": -43.3413,
+              "median": 11.7623,
+              "mean": 7.1957,
+              "max": 40.4453
+            },
+            "col1_range": {
+              "n": 33465,
+              "min": -23.6169,
+              "median": 4.8216,
+              "mean": 3.2025,
+              "max": 23.6374
+            },
+            "duration_s_at_60hz": 557.75
+          },
+          "mocap_rows": 33463,
+          "words": {
+            "rows": 743,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 551.72,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 557.75
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 33466,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-4.578135670000702",
+              "-3.018478730819783"
+            ],
+            "col0_range": {
+              "n": 33466,
+              "min": -42.1688,
+              "median": 2.2541,
+              "mean": 0.4875,
+              "max": 41.8614
+            },
+            "col1_range": {
+              "n": 33466,
+              "min": -52.4495,
+              "median": -4.7038,
+              "mean": -6.4967,
+              "max": 28.7242
+            },
+            "duration_s_at_60hz": 557.77
+          },
+          "mocap_rows": 33463,
+          "words": {
+            "rows": 297,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 556.38,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 558.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 33464,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "8.353058967075855",
+              "-19.43624249894632"
+            ],
+            "col0_range": {
+              "n": 33464,
+              "min": -43.5939,
+              "median": -4.4785,
+              "mean": -5.3954,
+              "max": 43.9206
+            },
+            "col1_range": {
+              "n": 33464,
+              "min": -56.4153,
+              "median": -20.6807,
+              "mean": -21.4551,
+              "max": 5.0168
+            },
+            "duration_s_at_60hz": 557.73
+          },
+          "mocap_rows": 33463,
+          "words": {
+            "rows": 252,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 547.5,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 33463,
+        "gaze_PC_1": 33465,
+        "mocap_PC_1": 33463,
+        "audio_PC_1_frames60": 33480,
+        "gaze_PC_2": 33466,
+        "mocap_PC_2": 33463,
+        "audio_PC_2_frames60": 33465,
+        "gaze_PC_3": 33464,
+        "mocap_PC_3": 33463,
+        "audio_PC_3_frames60": 33480
+      },
+      "length_spread_frames": 17
+    },
+    "01-28-2022_S3": {
+      "annotation_rows": 21566,
+      "annotation_duration_s_at_60hz": 359.43,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 16558,
+          "1": 4894,
+          "2": 114
+        },
+        "P2 audio": {
+          "0": 12390,
+          "1": 9176
+        },
+        "P3 audio": {
+          "0": 18713,
+          "1": 2483,
+          "2": 370
+        },
+        "P1 Gaze": {
+          "0": 21555,
+          "2": 8,
+          "1": 3
+        },
+        "P2 Gaze": {
+          "0": 18561,
+          "1": 2646,
+          "2": 359
+        },
+        "P3 Gaze": {
+          "0": 16778,
+          "2": 3390,
+          "1": 1398
+        },
+        "p1_headshaking": {
+          "0": 21461,
+          "1": 105
+        },
+        "p1_nodding": {
+          "0": 21385,
+          "1": 181
+        },
+        "p2_headshaking": {
+          "0": 21566
+        },
+        "p2_nodding": {
+          "0": 21560,
+          "1": 6
+        },
+        "p3_headshaking": {
+          "0": 21566
+        },
+        "p3_nodding": {
+          "0": 21566
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2269,
+          "frac_backchannel": 0.0053,
+          "turn_onsets": 25,
+          "eligible_windows": 504,
+          "positive_windows": 45
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4255,
+          "frac_backchannel": 0.0,
+          "turn_onsets": 31,
+          "eligible_windows": 383,
+          "positive_windows": 35
+        },
+        "P3 audio": {
+          "frac_speaking": 0.1151,
+          "frac_backchannel": 0.0172,
+          "turn_onsets": 19,
+          "eligible_windows": 570,
+          "positive_windows": 35
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 13,
+          "frac_frames": 0.0049
+        },
+        "p1_nodding": {
+          "episodes": 15,
+          "frac_frames": 0.0084
+        },
+        "p2_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_nodding": {
+          "episodes": 1,
+          "frac_frames": 0.0003
+        },
+        "p3_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        }
+      },
+      "prosody_rows": 14160,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 236.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 21571,
+            "columns": 2,
+            "missing_values": 188,
+            "rows_with_missing": 94,
+            "all_zero_rows": 0,
+            "first_row": [
+              "nan",
+              "nan"
+            ],
+            "col0_range": {
+              "n": 21477,
+              "min": -48.0543,
+              "median": 11.2494,
+              "mean": 7.507,
+              "max": 37.4853
+            },
+            "col1_range": {
+              "n": 21477,
+              "min": -20.9842,
+              "median": 8.6598,
+              "mean": 7.286,
+              "max": 24.2378
+            },
+            "duration_s_at_60hz": 359.52
+          },
+          "mocap_rows": 21566,
+          "words": {
+            "rows": 330,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 235.1,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 236.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 21567,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-5.690893603038045",
+              "-1.3188936081931792"
+            ],
+            "col0_range": {
+              "n": 21567,
+              "min": -47.3061,
+              "median": 0.7817,
+              "mean": 0.0459,
+              "max": 45.8655
+            },
+            "col1_range": {
+              "n": 21567,
+              "min": -53.8596,
+              "median": 0.0312,
+              "mean": -4.3277,
+              "max": 36.6809
+            },
+            "duration_s_at_60hz": 359.45
+          },
+          "mocap_rows": 21566,
+          "words": {
+            "rows": 494,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 237.86,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 236.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 21563,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "2.22061607185364",
+              "-16.11116322892922"
+            ],
+            "col0_range": {
+              "n": 21563,
+              "min": -42.3056,
+              "median": -6.1933,
+              "mean": -5.8186,
+              "max": 38.9391
+            },
+            "col1_range": {
+              "n": 21563,
+              "min": -55.6793,
+              "median": -18.9247,
+              "mean": -19.6362,
+              "max": 8.8148
+            },
+            "duration_s_at_60hz": 359.38
+          },
+          "mocap_rows": 21566,
+          "words": {
+            "rows": 158,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 214.2,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 21566,
+        "gaze_PC_1": 21571,
+        "mocap_PC_1": 21566,
+        "audio_PC_1_frames60": 14160,
+        "gaze_PC_2": 21567,
+        "mocap_PC_2": 21566,
+        "audio_PC_2_frames60": 14160,
+        "gaze_PC_3": 21563,
+        "mocap_PC_3": 21566,
+        "audio_PC_3_frames60": 14160
+      },
+      "length_spread_frames": 7411
+    },
+    "01-28-2022_S4": {
+      "annotation_rows": 36625,
+      "annotation_duration_s_at_60hz": 610.42,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 28001,
+          "1": 8267,
+          "2": 357
+        },
+        "P2 audio": {
+          "0": 20524,
+          "1": 16101
+        },
+        "P3 audio": {
+          "0": 24961,
+          "1": 9741,
+          "2": 1923
+        },
+        "P1 Gaze": {
+          "0": 33101,
+          "1": 3330,
+          "2": 194
+        },
+        "P2 Gaze": {
+          "0": 32481,
+          "1": 2793,
+          "2": 1351
+        },
+        "P3 Gaze": {
+          "0": 35515,
+          "2": 608,
+          "1": 502
+        },
+        "p1_headshaking": {
+          "0": 36221,
+          "1": 404
+        },
+        "p1_nodding": {
+          "0": 36219,
+          "1": 406
+        },
+        "p2_headshaking": {
+          "0": 36294,
+          "1": 331
+        },
+        "p2_nodding": {
+          "0": 36377,
+          "1": 248
+        },
+        "p3_headshaking": {
+          "0": 35356,
+          "1": 1269
+        },
+        "p3_nodding": {
+          "0": 34909,
+          "1": 1716
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2257,
+          "frac_backchannel": 0.0097,
+          "turn_onsets": 35,
+          "eligible_windows": 881,
+          "positive_windows": 57
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4396,
+          "frac_backchannel": 0.0,
+          "turn_onsets": 69,
+          "eligible_windows": 600,
+          "positive_windows": 106
+        },
+        "P3 audio": {
+          "frac_speaking": 0.266,
+          "frac_backchannel": 0.0525,
+          "turn_onsets": 42,
+          "eligible_windows": 762,
+          "positive_windows": 72
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 40,
+          "frac_frames": 0.011
+        },
+        "p1_nodding": {
+          "episodes": 52,
+          "frac_frames": 0.0111
+        },
+        "p2_headshaking": {
+          "episodes": 38,
+          "frac_frames": 0.009
+        },
+        "p2_nodding": {
+          "episodes": 33,
+          "frac_frames": 0.0068
+        },
+        "p3_headshaking": {
+          "episodes": 107,
+          "frac_frames": 0.0346
+        },
+        "p3_nodding": {
+          "episodes": 186,
+          "frac_frames": 0.0469
+        }
+      },
+      "prosody_rows": 36600,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 611.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 36627,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-21.52778710976813",
+              "-2.7722644666806415"
+            ],
+            "col0_range": {
+              "n": 36627,
+              "min": -50.27,
+              "median": 7.6081,
+              "mean": 3.2777,
+              "max": 46.8612
+            },
+            "col1_range": {
+              "n": 36627,
+              "min": -24.0922,
+              "median": 4.0726,
+              "mean": 2.3958,
+              "max": 31.7605
+            },
+            "duration_s_at_60hz": 610.45
+          },
+          "mocap_rows": 36625,
+          "words": {
+            "rows": 722,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 610.28,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 611.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 36629,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "3.3351327294158963",
+              "-3.689205463911498"
+            ],
+            "col0_range": {
+              "n": 36629,
+              "min": -45.4666,
+              "median": 1.8295,
+              "mean": 2.2648,
+              "max": 46.0875
+            },
+            "col1_range": {
+              "n": 36629,
+              "min": -45.6231,
+              "median": -6.1037,
+              "mean": -9.2365,
+              "max": 31.5052
+            },
+            "duration_s_at_60hz": 610.48
+          },
+          "mocap_rows": 36625,
+          "words": {
+            "rows": 915,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 607.82,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 611.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 36627,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "9.497842114741001",
+              "-9.57406363865862"
+            ],
+            "col0_range": {
+              "n": 36627,
+              "min": -44.4319,
+              "median": -6.5486,
+              "mean": -5.505,
+              "max": 44.5846
+            },
+            "col1_range": {
+              "n": 36627,
+              "min": -45.4347,
+              "median": -16.477,
+              "mean": -16.6764,
+              "max": 27.1674
+            },
+            "duration_s_at_60hz": 610.45
+          },
+          "mocap_rows": 36625,
+          "words": {
+            "rows": 651,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 608.54,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 36625,
+        "gaze_PC_1": 36627,
+        "mocap_PC_1": 36625,
+        "audio_PC_1_frames60": 36660,
+        "gaze_PC_2": 36629,
+        "mocap_PC_2": 36625,
+        "audio_PC_2_frames60": 36660,
+        "gaze_PC_3": 36627,
+        "mocap_PC_3": 36625,
+        "audio_PC_3_frames60": 36660
+      },
+      "length_spread_frames": 35
+    },
+    "01-28-2022_S5": {
+      "annotation_rows": 25730,
+      "annotation_duration_s_at_60hz": 428.83,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 20683,
+          "1": 4585,
+          "2": 462
+        },
+        "P2 audio": {
+          "0": 15111,
+          "1": 10577,
+          "2": 42
+        },
+        "P3 audio": {
+          "0": 19428,
+          "1": 6170,
+          "2": 132
+        },
+        "P1 Gaze": {
+          "0": 25593,
+          "2": 106,
+          "1": 31
+        },
+        "P2 Gaze": {
+          "0": 23564,
+          "1": 1960,
+          "2": 206
+        },
+        "P3 Gaze": {
+          "0": 21610,
+          "1": 2368,
+          "2": 1752
+        },
+        "p1_headshaking": {
+          "0": 25530,
+          "1": 200
+        },
+        "p1_nodding": {
+          "0": 25610,
+          "1": 120
+        },
+        "p2_headshaking": {
+          "0": 24960,
+          "1": 770
+        },
+        "p2_nodding": {
+          "0": 25305,
+          "1": 425
+        },
+        "p3_headshaking": {
+          "0": 25730
+        },
+        "p3_nodding": {
+          "0": 25730
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.1782,
+          "frac_backchannel": 0.018,
+          "turn_onsets": 22,
+          "eligible_windows": 649,
+          "positive_windows": 34
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4111,
+          "frac_backchannel": 0.0016,
+          "turn_onsets": 47,
+          "eligible_windows": 457,
+          "positive_windows": 67
+        },
+        "P3 audio": {
+          "frac_speaking": 0.2398,
+          "frac_backchannel": 0.0051,
+          "turn_onsets": 21,
+          "eligible_windows": 607,
+          "positive_windows": 33
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 18,
+          "frac_frames": 0.0078
+        },
+        "p1_nodding": {
+          "episodes": 16,
+          "frac_frames": 0.0047
+        },
+        "p2_headshaking": {
+          "episodes": 82,
+          "frac_frames": 0.0299
+        },
+        "p2_nodding": {
+          "episodes": 41,
+          "frac_frames": 0.0165
+        },
+        "p3_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        }
+      },
+      "prosody_rows": 21480,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 358.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 25730,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-15.804125640277666",
+              "1.748077582024432"
+            ],
+            "col0_range": {
+              "n": 25730,
+              "min": -50.8922,
+              "median": 7.789,
+              "mean": 3.5866,
+              "max": 40.7516
+            },
+            "col1_range": {
+              "n": 25730,
+              "min": -21.2754,
+              "median": 6.2117,
+              "mean": 4.5067,
+              "max": 20.7349
+            },
+            "duration_s_at_60hz": 428.83
+          },
+          "mocap_rows": 25730,
+          "words": {
+            "rows": 429,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 357.8,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 358.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 25732,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-1.7780216678782659",
+              "-9.165284083018587"
+            ],
+            "col0_range": {
+              "n": 25732,
+              "min": -42.9781,
+              "median": -0.0903,
+              "mean": -0.1102,
+              "max": 45.027
+            },
+            "col1_range": {
+              "n": 25732,
+              "min": -46.7852,
+              "median": -6.9793,
+              "mean": -11.1237,
+              "max": 30.8044
+            },
+            "duration_s_at_60hz": 428.87
+          },
+          "mocap_rows": 25730,
+          "words": {
+            "rows": 731,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 351.32,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 358.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 25729,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "6.112949148456074",
+              "-7.526636077340922"
+            ],
+            "col0_range": {
+              "n": 25729,
+              "min": -46.2403,
+              "median": -8.7718,
+              "mean": -6.1973,
+              "max": 41.5608
+            },
+            "col1_range": {
+              "n": 25729,
+              "min": -46.9431,
+              "median": -16.3885,
+              "mean": -16.9627,
+              "max": 16.538
+            },
+            "duration_s_at_60hz": 428.82
+          },
+          "mocap_rows": 25730,
+          "words": {
+            "rows": 351,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 355.46,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 25730,
+        "gaze_PC_1": 25730,
+        "mocap_PC_1": 25730,
+        "audio_PC_1_frames60": 21480,
+        "gaze_PC_2": 25732,
+        "mocap_PC_2": 25730,
+        "audio_PC_2_frames60": 21480,
+        "gaze_PC_3": 25729,
+        "mocap_PC_3": 25730,
+        "audio_PC_3_frames60": 21480
+      },
+      "length_spread_frames": 4252
+    },
+    "01-28-2022_S6": {
+      "annotation_rows": 19681,
+      "annotation_duration_s_at_60hz": 328.02,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 17559,
+          "1": 2001,
+          "2": 121
+        },
+        "P2 audio": {
+          "0": 10661,
+          "1": 9020
+        },
+        "P3 audio": {
+          "0": 12761,
+          "1": 6001,
+          "2": 919
+        },
+        "P1 Gaze": {
+          "0": 19590,
+          "1": 55,
+          "2": 36
+        },
+        "P2 Gaze": {
+          "0": 15784,
+          "1": 2776,
+          "2": 1121
+        },
+        "P3 Gaze": {
+          "0": 16767,
+          "1": 1863,
+          "2": 1051
+        },
+        "p1_headshaking": {
+          "0": 19607,
+          "1": 74
+        },
+        "p1_nodding": {
+          "0": 19619,
+          "1": 62
+        },
+        "p2_headshaking": {
+          "0": 19681
+        },
+        "p2_nodding": {
+          "0": 19675,
+          "1": 6
+        },
+        "p3_headshaking": {
+          "0": 19644,
+          "1": 37
+        },
+        "p3_nodding": {
+          "0": 19675,
+          "1": 6
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.1017,
+          "frac_backchannel": 0.0061,
+          "turn_onsets": 7,
+          "eligible_windows": 570,
+          "positive_windows": 10
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4583,
+          "frac_backchannel": 0.0,
+          "turn_onsets": 32,
+          "eligible_windows": 319,
+          "positive_windows": 46
+        },
+        "P3 audio": {
+          "frac_speaking": 0.3049,
+          "frac_backchannel": 0.0467,
+          "turn_onsets": 21,
+          "eligible_windows": 381,
+          "positive_windows": 27
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 6,
+          "frac_frames": 0.0038
+        },
+        "p1_nodding": {
+          "episodes": 9,
+          "frac_frames": 0.0032
+        },
+        "p2_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_nodding": {
+          "episodes": 1,
+          "frac_frames": 0.0003
+        },
+        "p3_headshaking": {
+          "episodes": 2,
+          "frac_frames": 0.0019
+        },
+        "p3_nodding": {
+          "episodes": 1,
+          "frac_frames": 0.0003
+        }
+      },
+      "prosody_rows": 19656,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 329.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 19682,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-21.117227271019722",
+              "5.690847761816039"
+            ],
+            "col0_range": {
+              "n": 19682,
+              "min": -40.7729,
+              "median": 6.729,
+              "mean": 3.9969,
+              "max": 39.6015
+            },
+            "col1_range": {
+              "n": 19682,
+              "min": -22.378,
+              "median": 7.2602,
+              "mean": 6.254,
+              "max": 24.9224
+            },
+            "duration_s_at_60hz": 328.03
+          },
+          "mocap_rows": 19681,
+          "words": {
+            "rows": 296,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 330.82,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 329.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 19683,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-0.5946618640992464",
+              "-8.041400735598703"
+            ],
+            "col0_range": {
+              "n": 19683,
+              "min": -40.9097,
+              "median": 4.6137,
+              "mean": 3.977,
+              "max": 45.9628
+            },
+            "col1_range": {
+              "n": 19683,
+              "min": -49.1673,
+              "median": -7.8785,
+              "mean": -11.1485,
+              "max": 36.3191
+            },
+            "duration_s_at_60hz": 328.05
+          },
+          "mocap_rows": 19681,
+          "words": {
+            "rows": 709,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 321.44,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 329.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 19681,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "6.263190329100235",
+              "-12.207127581680602"
+            ],
+            "col0_range": {
+              "n": 19681,
+              "min": -47.5884,
+              "median": -11.8398,
+              "mean": -8.4358,
+              "max": 42.3036
+            },
+            "col1_range": {
+              "n": 19681,
+              "min": -51.0254,
+              "median": -15.8409,
+              "mean": -17.2981,
+              "max": 19.0377
+            },
+            "duration_s_at_60hz": 328.02
+          },
+          "mocap_rows": 19681,
+          "words": {
+            "rows": 435,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 328.92,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 19681,
+        "gaze_PC_1": 19682,
+        "mocap_PC_1": 19681,
+        "audio_PC_1_frames60": 19740,
+        "gaze_PC_2": 19683,
+        "mocap_PC_2": 19681,
+        "audio_PC_2_frames60": 19740,
+        "gaze_PC_3": 19681,
+        "mocap_PC_3": 19681,
+        "audio_PC_3_frames60": 19740
+      },
+      "length_spread_frames": 59
+    },
+    "02-11-2022_S2": {
+      "annotation_rows": 43968,
+      "annotation_duration_s_at_60hz": 732.8,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "1": 27547,
+          "0": 16300,
+          "2": 121
+        },
+        "P2 audio": {
+          "0": 36093,
+          "1": 7257,
+          "2": 618
+        },
+        "P3 audio": {
+          "0": 25864,
+          "1": 16741,
+          "2": 1363
+        },
+        "P1 Gaze": {
+          "0": 35492,
+          "1": 6217,
+          "2": 2259
+        },
+        "P2 Gaze": {
+          "0": 43796,
+          "1": 118,
+          "2": 54
+        },
+        "P3 Gaze": {
+          "0": 41544,
+          "1": 1488,
+          "2": 936
+        },
+        "p1_headshaking": {
+          "0": 43968
+        },
+        "p1_nodding": {
+          "0": 43968
+        },
+        "p2_headshaking": {
+          "0": 43932,
+          "1": 36
+        },
+        "p2_nodding": {
+          "0": 43968
+        },
+        "p3_headshaking": {
+          "0": 43884,
+          "1": 84
+        },
+        "p3_nodding": {
+          "0": 43938,
+          "1": 30
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.6265,
+          "frac_backchannel": 0.0028,
+          "turn_onsets": 116,
+          "eligible_windows": 431,
+          "positive_windows": 135
+        },
+        "P2 audio": {
+          "frac_speaking": 0.1651,
+          "frac_backchannel": 0.0141,
+          "turn_onsets": 44,
+          "eligible_windows": 1137,
+          "positive_windows": 67
+        },
+        "P3 audio": {
+          "frac_speaking": 0.3808,
+          "frac_backchannel": 0.031,
+          "turn_onsets": 79,
+          "eligible_windows": 754,
+          "positive_windows": 121
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p1_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_headshaking": {
+          "episodes": 1,
+          "frac_frames": 0.0008
+        },
+        "p2_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_headshaking": {
+          "episodes": 4,
+          "frac_frames": 0.0019
+        },
+        "p3_nodding": {
+          "episodes": 2,
+          "frac_frames": 0.0007
+        }
+      },
+      "prosody_rows": 43944,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 16000,
+            "channels": 1,
+            "subtype": "PCM_16",
+            "duration_s": 926.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 33465,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-22.403130781812806",
+              "-1.7617818030422778"
+            ],
+            "col0_range": {
+              "n": 33465,
+              "min": -43.3413,
+              "median": 11.7623,
+              "mean": 7.1957,
+              "max": 40.4453
+            },
+            "col1_range": {
+              "n": 33465,
+              "min": -23.6169,
+              "median": 4.8216,
+              "mean": 3.2025,
+              "max": 23.6374
+            },
+            "duration_s_at_60hz": 557.75
+          },
+          "mocap_rows": 55534,
+          "words": {
+            "rows": 1897,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 922.16,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 16000,
+            "channels": 1,
+            "subtype": "PCM_16",
+            "duration_s": 926.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 33466,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-4.578135670000702",
+              "-3.018478730819783"
+            ],
+            "col0_range": {
+              "n": 33466,
+              "min": -42.1688,
+              "median": 2.2541,
+              "mean": 0.4875,
+              "max": 41.8614
+            },
+            "col1_range": {
+              "n": 33466,
+              "min": -52.4495,
+              "median": -4.7038,
+              "mean": -6.4967,
+              "max": 28.7242
+            },
+            "duration_s_at_60hz": 557.77
+          },
+          "mocap_rows": 55534,
+          "words": {
+            "rows": 1087,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 927.83,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 16000,
+            "channels": 1,
+            "subtype": "PCM_16",
+            "duration_s": 926.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 33464,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "8.353058967075855",
+              "-19.43624249894632"
+            ],
+            "col0_range": {
+              "n": 33464,
+              "min": -43.5939,
+              "median": -4.4785,
+              "mean": -5.3954,
+              "max": 43.9206
+            },
+            "col1_range": {
+              "n": 33464,
+              "min": -56.4153,
+              "median": -20.6807,
+              "mean": -21.4551,
+              "max": 5.0168
+            },
+            "duration_s_at_60hz": 557.73
+          },
+          "mocap_rows": 55534,
+          "words": {
+            "rows": 1629,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 925.64,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 43968,
+        "gaze_PC_1": 33465,
+        "mocap_PC_1": 55534,
+        "audio_PC_1_frames60": 55560,
+        "gaze_PC_2": 33466,
+        "mocap_PC_2": 55534,
+        "audio_PC_2_frames60": 55560,
+        "gaze_PC_3": 33464,
+        "mocap_PC_3": 55534,
+        "audio_PC_3_frames60": 55560
+      },
+      "length_spread_frames": 22096
+    },
+    "02-11-2022_S3": {
+      "annotation_rows": 68872,
+      "annotation_duration_s_at_60hz": 1147.87,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P1_SID": 165
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "1": 40733,
+          "0": 27553,
+          "2": 586
+        },
+        "P2 audio": {
+          "0": 57388,
+          "1": 10702,
+          "2": 782
+        },
+        "P3 audio": {
+          "0": 45994,
+          "1": 21286,
+          "2": 1592
+        },
+        "P1 Gaze": {
+          "0": 59440,
+          "2": 5625,
+          "1": 3807
+        },
+        "P2 Gaze": {
+          "0": 68777,
+          "1": 54,
+          "2": 41
+        },
+        "P3 Gaze": {
+          "0": 62334,
+          "1": 4385,
+          "2": 2153
+        },
+        "p1_headshaking": {
+          "0": 68872
+        },
+        "p1_nodding": {
+          "0": 68872
+        },
+        "p2_headshaking": {
+          "0": 68847,
+          "1": 25
+        },
+        "p2_nodding": {
+          "0": 68865,
+          "1": 7
+        },
+        "p3_headshaking": {
+          "0": 68591,
+          "1": 281
+        },
+        "p3_nodding": {
+          "0": 68390,
+          "1": 482
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.5914,
+          "frac_backchannel": 0.0085,
+          "turn_onsets": 191,
+          "eligible_windows": 721,
+          "positive_windows": 205
+        },
+        "P2 audio": {
+          "frac_speaking": 0.1554,
+          "frac_backchannel": 0.0114,
+          "turn_onsets": 61,
+          "eligible_windows": 1828,
+          "positive_windows": 93
+        },
+        "P3 audio": {
+          "frac_speaking": 0.3091,
+          "frac_backchannel": 0.0231,
+          "turn_onsets": 118,
+          "eligible_windows": 1383,
+          "positive_windows": 168
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p1_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_headshaking": {
+          "episodes": 3,
+          "frac_frames": 0.0004
+        },
+        "p2_nodding": {
+          "episodes": 1,
+          "frac_frames": 0.0001
+        },
+        "p3_headshaking": {
+          "episodes": 29,
+          "frac_frames": 0.0041
+        },
+        "p3_nodding": {
+          "episodes": 47,
+          "frac_frames": 0.007
+        }
+      },
+      "prosody_rows": 68844,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 16000,
+            "channels": 1,
+            "subtype": "PCM_16",
+            "duration_s": 1153.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 69117,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "17.090094725357428",
+              "3.7904913894374745"
+            ],
+            "col0_range": {
+              "n": 69117,
+              "min": -65.6591,
+              "median": 2.9728,
+              "mean": 1.1395,
+              "max": 59.5623
+            },
+            "col1_range": {
+              "n": 69117,
+              "min": -50.1276,
+              "median": 6.8129,
+              "mean": 5.3942,
+              "max": 61.971
+            },
+            "duration_s_at_60hz": 1151.95
+          },
+          "mocap_rows": 68872,
+          "words": {
+            "rows": 2362,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1147.16,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 16000,
+            "channels": 1,
+            "subtype": "PCM_16",
+            "duration_s": 1153.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 69120,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "8.8894504924215",
+              "-15.314935188397863"
+            ],
+            "col0_range": {
+              "n": 69120,
+              "min": -48.5685,
+              "median": 14.7369,
+              "mean": 7.5194,
+              "max": 53.4071
+            },
+            "col1_range": {
+              "n": 69120,
+              "min": -38.9662,
+              "median": -7.6656,
+              "mean": -7.5474,
+              "max": 29.7833
+            },
+            "duration_s_at_60hz": 1152.0
+          },
+          "mocap_rows": 68872,
+          "words": {
+            "rows": 1669,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1149.08,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 16000,
+            "channels": 1,
+            "subtype": "PCM_16",
+            "duration_s": 1153.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 69116,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-13.062747795481457",
+              "-4.712024571331913"
+            ],
+            "col0_range": {
+              "n": 69116,
+              "min": -41.3308,
+              "median": -4.0861,
+              "mean": -4.289,
+              "max": 37.7147
+            },
+            "col1_range": {
+              "n": 69116,
+              "min": -44.2397,
+              "median": -1.2773,
+              "mean": -2.3122,
+              "max": 29.0368
+            },
+            "duration_s_at_60hz": 1151.93
+          },
+          "mocap_rows": 68872,
+          "words": {
+            "rows": 1885,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1154.84,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 68872,
+        "gaze_PC_1": 69117,
+        "mocap_PC_1": 68872,
+        "audio_PC_1_frames60": 69180,
+        "gaze_PC_2": 69120,
+        "mocap_PC_2": 68872,
+        "audio_PC_2_frames60": 69180,
+        "gaze_PC_3": 69116,
+        "mocap_PC_3": 68872,
+        "audio_PC_3_frames60": 69180
+      },
+      "length_spread_frames": 308
+    },
+    "03-04-2022_S1": {
+      "annotation_rows": 47308,
+      "annotation_duration_s_at_60hz": 788.47,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P1_SID": 71,
+        "P2_SID": 80,
+        "P3_SID": 297
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 39965,
+          "1": 6995,
+          "2": 348
+        },
+        "P2 audio": {
+          "0": 25863,
+          "1": 21308,
+          "2": 137
+        },
+        "P3 audio": {
+          "0": 31992,
+          "1": 15215,
+          "2": 101
+        },
+        "P1 Gaze": {
+          "0": 36310,
+          "2": 7714,
+          "1": 3284
+        },
+        "P2 Gaze": {
+          "0": 41856,
+          "1": 4883,
+          "2": 569
+        },
+        "P3 Gaze": {
+          "0": 46654,
+          "1": 387,
+          "2": 267
+        },
+        "p1_headshaking": {
+          "0": 47127,
+          "1": 181
+        },
+        "p1_nodding": {
+          "0": 47067,
+          "1": 241
+        },
+        "p2_headshaking": {
+          "0": 47237,
+          "1": 71
+        },
+        "p2_nodding": {
+          "0": 47222,
+          "1": 86
+        },
+        "p3_headshaking": {
+          "0": 47213,
+          "1": 95
+        },
+        "p3_nodding": {
+          "0": 46976,
+          "1": 332
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.1479,
+          "frac_backchannel": 0.0074,
+          "turn_onsets": 33,
+          "eligible_windows": 1276,
+          "positive_windows": 47
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4504,
+          "frac_backchannel": 0.0029,
+          "turn_onsets": 104,
+          "eligible_windows": 756,
+          "positive_windows": 147
+        },
+        "P3 audio": {
+          "frac_speaking": 0.3216,
+          "frac_backchannel": 0.0021,
+          "turn_onsets": 64,
+          "eligible_windows": 988,
+          "positive_windows": 106
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 9,
+          "frac_frames": 0.0038
+        },
+        "p1_nodding": {
+          "episodes": 18,
+          "frac_frames": 0.0051
+        },
+        "p2_headshaking": {
+          "episodes": 2,
+          "frac_frames": 0.0015
+        },
+        "p2_nodding": {
+          "episodes": 3,
+          "frac_frames": 0.0018
+        },
+        "p3_headshaking": {
+          "episodes": 15,
+          "frac_frames": 0.002
+        },
+        "p3_nodding": {
+          "episodes": 45,
+          "frac_frames": 0.007
+        }
+      },
+      "prosody_rows": 47280,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 803.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 48116,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "21.72176326014524",
+              "-0.059124069152834816"
+            ],
+            "col0_range": {
+              "n": 48116,
+              "min": -45.6395,
+              "median": -9.2655,
+              "mean": -7.1889,
+              "max": 46.5629
+            },
+            "col1_range": {
+              "n": 48116,
+              "min": -42.4038,
+              "median": -9.9541,
+              "mean": -11.7739,
+              "max": 13.9425
+            },
+            "duration_s_at_60hz": 801.93
+          },
+          "mocap_rows": 47308,
+          "words": {
+            "rows": 1459,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 792.92,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 803.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 48118,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-4.99246179128987",
+              "6.456998027512703"
+            ],
+            "col0_range": {
+              "n": 48118,
+              "min": -48.0044,
+              "median": -10.6462,
+              "mean": -7.5525,
+              "max": 34.8191
+            },
+            "col1_range": {
+              "n": 48118,
+              "min": -39.2676,
+              "median": 13.2917,
+              "mean": 11.0863,
+              "max": 36.665
+            },
+            "duration_s_at_60hz": 801.97
+          },
+          "mocap_rows": 47308,
+          "words": {
+            "rows": 1696,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 796.98,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 803.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 48115,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-24.678179336361453",
+              "-6.842665073598843"
+            ],
+            "col0_range": {
+              "n": 48115,
+              "min": -45.6894,
+              "median": 6.3307,
+              "mean": 3.3935,
+              "max": 43.6974
+            },
+            "col1_range": {
+              "n": 48115,
+              "min": -49.7983,
+              "median": -0.8065,
+              "mean": 0.1122,
+              "max": 47.5116
+            },
+            "duration_s_at_60hz": 801.92
+          },
+          "mocap_rows": 47308,
+          "words": {
+            "rows": 1464,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 794.0,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 47308,
+        "gaze_PC_1": 48116,
+        "mocap_PC_1": 47308,
+        "audio_PC_1_frames60": 48180,
+        "gaze_PC_2": 48118,
+        "mocap_PC_2": 47308,
+        "audio_PC_2_frames60": 48180,
+        "gaze_PC_3": 48115,
+        "mocap_PC_3": 47308,
+        "audio_PC_3_frames60": 48180
+      },
+      "length_spread_frames": 872
+    },
+    "03-04-2022_S2": {
+      "annotation_rows": 49953,
+      "annotation_duration_s_at_60hz": 832.55,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P2_SID": 1167,
+        "P3_SID": 149
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 38402,
+          "1": 11486,
+          "2": 65
+        },
+        "P2 audio": {
+          "0": 30403,
+          "1": 19423,
+          "2": 127
+        },
+        "P3 audio": {
+          "0": 34019,
+          "1": 14685,
+          "2": 1249
+        },
+        "P1 Gaze": {
+          "0": 36950,
+          "2": 7606,
+          "1": 5397
+        },
+        "P2 Gaze": {
+          "0": 45708,
+          "1": 3680,
+          "2": 565
+        },
+        "P3 Gaze": {
+          "0": 49497,
+          "1": 302,
+          "2": 154
+        },
+        "p1_headshaking": {
+          "0": 49921,
+          "1": 32
+        },
+        "p1_nodding": {
+          "0": 49851,
+          "1": 102
+        },
+        "p2_headshaking": {
+          "0": 49947,
+          "1": 6
+        },
+        "p2_nodding": {
+          "0": 49918,
+          "1": 35
+        },
+        "p3_headshaking": {
+          "0": 49833,
+          "1": 120
+        },
+        "p3_nodding": {
+          "0": 49474,
+          "1": 479
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2299,
+          "frac_backchannel": 0.0013,
+          "turn_onsets": 45,
+          "eligible_windows": 1207,
+          "positive_windows": 51
+        },
+        "P2 audio": {
+          "frac_speaking": 0.3888,
+          "frac_backchannel": 0.0025,
+          "turn_onsets": 97,
+          "eligible_windows": 919,
+          "positive_windows": 122
+        },
+        "P3 audio": {
+          "frac_speaking": 0.294,
+          "frac_backchannel": 0.025,
+          "turn_onsets": 57,
+          "eligible_windows": 1047,
+          "positive_windows": 90
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 1,
+          "frac_frames": 0.0006
+        },
+        "p1_nodding": {
+          "episodes": 5,
+          "frac_frames": 0.002
+        },
+        "p2_headshaking": {
+          "episodes": 1,
+          "frac_frames": 0.0001
+        },
+        "p2_nodding": {
+          "episodes": 2,
+          "frac_frames": 0.0007
+        },
+        "p3_headshaking": {
+          "episodes": 15,
+          "frac_frames": 0.0024
+        },
+        "p3_nodding": {
+          "episodes": 62,
+          "frac_frames": 0.0096
+        }
+      },
+      "prosody_rows": 49926,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 847.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 50761,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "19.10946687290067",
+              "-0.819734585422943"
+            ],
+            "col0_range": {
+              "n": 50761,
+              "min": -60.267,
+              "median": -8.7855,
+              "mean": -8.8926,
+              "max": 34.9949
+            },
+            "col1_range": {
+              "n": 50761,
+              "min": -48.9676,
+              "median": -13.3796,
+              "mean": -15.7961,
+              "max": 15.3771
+            },
+            "duration_s_at_60hz": 846.02
+          },
+          "mocap_rows": 49953,
+          "words": {
+            "rows": 1569,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 839.0,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 847.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 50764,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-8.036929144492278",
+              "5.861766612493077"
+            ],
+            "col0_range": {
+              "n": 50764,
+              "min": -45.0958,
+              "median": -8.1314,
+              "mean": -5.72,
+              "max": 44.43
+            },
+            "col1_range": {
+              "n": 50764,
+              "min": -35.5158,
+              "median": 13.1398,
+              "mean": 11.4653,
+              "max": 37.1245
+            },
+            "duration_s_at_60hz": 846.07
+          },
+          "mocap_rows": 49953,
+          "words": {
+            "rows": 1605,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 834.5,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 847.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 50761,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-17.082645861469032",
+              "-8.118237452189264"
+            ],
+            "col0_range": {
+              "n": 50761,
+              "min": -75.7434,
+              "median": 2.1835,
+              "mean": 0.09,
+              "max": 57.3554
+            },
+            "col1_range": {
+              "n": 50761,
+              "min": -42.4232,
+              "median": -0.0201,
+              "mean": 1.7303,
+              "max": 63.0449
+            },
+            "duration_s_at_60hz": 846.02
+          },
+          "mocap_rows": 49953,
+          "words": {
+            "rows": 1555,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 833.0,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 49953,
+        "gaze_PC_1": 50761,
+        "mocap_PC_1": 49953,
+        "audio_PC_1_frames60": 50820,
+        "gaze_PC_2": 50764,
+        "mocap_PC_2": 49953,
+        "audio_PC_2_frames60": 50820,
+        "gaze_PC_3": 50761,
+        "mocap_PC_3": 49953,
+        "audio_PC_3_frames60": 50820
+      },
+      "length_spread_frames": 867
+    },
+    "03-04-2022_S3": {
+      "annotation_rows": 50484,
+      "annotation_duration_s_at_60hz": 841.4,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P2_SID": 235,
+        "P3_SID": 658
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 44893,
+          "1": 5290,
+          "2": 301
+        },
+        "P2 audio": {
+          "0": 27528,
+          "1": 22292,
+          "2": 664
+        },
+        "P3 audio": {
+          "0": 31120,
+          "1": 18886,
+          "2": 478
+        },
+        "P1 Gaze": {
+          "0": 36404,
+          "2": 8865,
+          "1": 5215
+        },
+        "P2 Gaze": {
+          "0": 45549,
+          "1": 4620,
+          "2": 315
+        },
+        "P3 Gaze": {
+          "0": 50018,
+          "1": 296,
+          "2": 170
+        },
+        "p1_headshaking": {
+          "0": 50366,
+          "1": 118
+        },
+        "p1_nodding": {
+          "0": 50317,
+          "1": 167
+        },
+        "p2_headshaking": {
+          "0": 50394,
+          "1": 90
+        },
+        "p2_nodding": {
+          "0": 50478,
+          "1": 6
+        },
+        "p3_headshaking": {
+          "0": 50398,
+          "1": 86
+        },
+        "p3_nodding": {
+          "0": 50103,
+          "1": 381
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.1048,
+          "frac_backchannel": 0.006,
+          "turn_onsets": 31,
+          "eligible_windows": 1439,
+          "positive_windows": 48
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4416,
+          "frac_backchannel": 0.0132,
+          "turn_onsets": 117,
+          "eligible_windows": 783,
+          "positive_windows": 143
+        },
+        "P3 audio": {
+          "frac_speaking": 0.3741,
+          "frac_backchannel": 0.0095,
+          "turn_onsets": 85,
+          "eligible_windows": 926,
+          "positive_windows": 125
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 5,
+          "frac_frames": 0.0023
+        },
+        "p1_nodding": {
+          "episodes": 10,
+          "frac_frames": 0.0033
+        },
+        "p2_headshaking": {
+          "episodes": 3,
+          "frac_frames": 0.0018
+        },
+        "p2_nodding": {
+          "episodes": 1,
+          "frac_frames": 0.0001
+        },
+        "p3_headshaking": {
+          "episodes": 12,
+          "frac_frames": 0.0017
+        },
+        "p3_nodding": {
+          "episodes": 51,
+          "frac_frames": 0.0075
+        }
+      },
+      "prosody_rows": 50460,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 857.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 51388,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "29.359248646300088",
+              "1.577662688432714"
+            ],
+            "col0_range": {
+              "n": 51388,
+              "min": -53.2162,
+              "median": -9.9172,
+              "mean": -8.4254,
+              "max": 44.6023
+            },
+            "col1_range": {
+              "n": 51388,
+              "min": -46.0471,
+              "median": -14.3006,
+              "mean": -16.1498,
+              "max": 12.4109
+            },
+            "duration_s_at_60hz": 856.47
+          },
+          "mocap_rows": 50484,
+          "words": {
+            "rows": 1438,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 850.34,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 857.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 51390,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-4.116041681668226",
+              "13.87130719254959"
+            ],
+            "col0_range": {
+              "n": 51390,
+              "min": -49.7507,
+              "median": -14.006,
+              "mean": -9.7509,
+              "max": 46.1091
+            },
+            "col1_range": {
+              "n": 51390,
+              "min": -27.6375,
+              "median": 13.0821,
+              "mean": 11.6171,
+              "max": 36.8681
+            },
+            "duration_s_at_60hz": 856.5
+          },
+          "mocap_rows": 50484,
+          "words": {
+            "rows": 1735,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 850.28,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 857.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 51385,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-19.04246214675834",
+              "-2.790780257874448"
+            ],
+            "col0_range": {
+              "n": 51385,
+              "min": -48.4062,
+              "median": 5.1783,
+              "mean": 3.068,
+              "max": 43.1837
+            },
+            "col1_range": {
+              "n": 51385,
+              "min": -47.2166,
+              "median": -0.0795,
+              "mean": 0.7446,
+              "max": 48.7367
+            },
+            "duration_s_at_60hz": 856.42
+          },
+          "mocap_rows": 50484,
+          "words": {
+            "rows": 1731,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 844.1,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 50484,
+        "gaze_PC_1": 51388,
+        "mocap_PC_1": 50484,
+        "audio_PC_1_frames60": 51420,
+        "gaze_PC_2": 51390,
+        "mocap_PC_2": 50484,
+        "audio_PC_2_frames60": 51420,
+        "gaze_PC_3": 51385,
+        "mocap_PC_3": 50484,
+        "audio_PC_3_frames60": 51420
+      },
+      "length_spread_frames": 936
+    },
+    "03-05-2022_S1": {
+      "annotation_rows": 50646,
+      "annotation_duration_s_at_60hz": 844.1,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P1_SID": 38,
+        "P2_SID": 128,
+        "P3_SID": 95
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 27391,
+          "1": 22482,
+          "2": 773
+        },
+        "P2 audio": {
+          "0": 34001,
+          "1": 15733,
+          "2": 912
+        },
+        "P3 audio": {
+          "0": 34470,
+          "1": 15700,
+          "2": 476
+        },
+        "P1 Gaze": {
+          "0": 49438,
+          "2": 1069,
+          "1": 139
+        },
+        "P2 Gaze": {
+          "0": 49444,
+          "2": 871,
+          "1": 331
+        },
+        "P3 Gaze": {
+          "0": 48441,
+          "2": 1521,
+          "1": 684
+        },
+        "p1_headshaking": {
+          "0": 49341,
+          "1": 1305
+        },
+        "p1_nodding": {
+          "0": 49927,
+          "1": 719
+        },
+        "p2_headshaking": {
+          "0": 50165,
+          "1": 481
+        },
+        "p2_nodding": {
+          "0": 50392,
+          "1": 254
+        },
+        "p3_headshaking": {
+          "0": 50593,
+          "1": 53
+        },
+        "p3_nodding": {
+          "0": 50607,
+          "1": 39
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.4439,
+          "frac_backchannel": 0.0153,
+          "turn_onsets": 96,
+          "eligible_windows": 797,
+          "positive_windows": 126
+        },
+        "P2 audio": {
+          "frac_speaking": 0.3106,
+          "frac_backchannel": 0.018,
+          "turn_onsets": 75,
+          "eligible_windows": 1023,
+          "positive_windows": 108
+        },
+        "P3 audio": {
+          "frac_speaking": 0.31,
+          "frac_backchannel": 0.0094,
+          "turn_onsets": 70,
+          "eligible_windows": 1074,
+          "positive_windows": 107
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 121,
+          "frac_frames": 0.0258
+        },
+        "p1_nodding": {
+          "episodes": 84,
+          "frac_frames": 0.0142
+        },
+        "p2_headshaking": {
+          "episodes": 38,
+          "frac_frames": 0.0095
+        },
+        "p2_nodding": {
+          "episodes": 29,
+          "frac_frames": 0.005
+        },
+        "p3_headshaking": {
+          "episodes": 4,
+          "frac_frames": 0.001
+        },
+        "p3_nodding": {
+          "episodes": 4,
+          "frac_frames": 0.0008
+        }
+      },
+      "prosody_rows": 50622,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 845.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 50649,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "28.38852346564603",
+              "15.087445785876723"
+            ],
+            "col0_range": {
+              "n": 50649,
+              "min": -46.9523,
+              "median": -5.6497,
+              "mean": -4.3059,
+              "max": 53.1644
+            },
+            "col1_range": {
+              "n": 50649,
+              "min": -37.6332,
+              "median": -0.5058,
+              "mean": -1.8211,
+              "max": 30.6897
+            },
+            "duration_s_at_60hz": 844.15
+          },
+          "mocap_rows": 50646,
+          "words": {
+            "rows": 1520,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 841.7,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 845.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 50651,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-3.537364902968624",
+              "2.0355224304569344"
+            ],
+            "col0_range": {
+              "n": 50651,
+              "min": -56.5313,
+              "median": -2.0844,
+              "mean": -3.3319,
+              "max": 44.5633
+            },
+            "col1_range": {
+              "n": 50651,
+              "min": -45.5903,
+              "median": 9.3579,
+              "mean": 7.5096,
+              "max": 37.2182
+            },
+            "duration_s_at_60hz": 844.18
+          },
+          "mocap_rows": 50646,
+          "words": {
+            "rows": 1250,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 838.1,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 845.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 50649,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-39.16356669814645",
+              "5.800937107650868"
+            ],
+            "col0_range": {
+              "n": 50649,
+              "min": -44.451,
+              "median": -6.0087,
+              "mean": -3.5014,
+              "max": 43.9831
+            },
+            "col1_range": {
+              "n": 50649,
+              "min": -54.7637,
+              "median": 4.0426,
+              "mean": 7.2279,
+              "max": 54.186
+            },
+            "duration_s_at_60hz": 844.15
+          },
+          "mocap_rows": 50646,
+          "words": {
+            "rows": 1399,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 830.72,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 50646,
+        "gaze_PC_1": 50649,
+        "mocap_PC_1": 50646,
+        "audio_PC_1_frames60": 50700,
+        "gaze_PC_2": 50651,
+        "mocap_PC_2": 50646,
+        "audio_PC_2_frames60": 50700,
+        "gaze_PC_3": 50649,
+        "mocap_PC_3": 50646,
+        "audio_PC_3_frames60": 50700
+      },
+      "length_spread_frames": 54
+    },
+    "03-05-2022_S2": {
+      "annotation_rows": 54309,
+      "annotation_duration_s_at_60hz": 905.15,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P1_SID": 567,
+        "P2_SID": 348,
+        "P3_SID": 972
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 40318,
+          "1": 13149,
+          "2": 842
+        },
+        "P2 audio": {
+          "0": 37987,
+          "1": 15063,
+          "2": 1259
+        },
+        "P3 audio": {
+          "0": 27940,
+          "1": 26206,
+          "2": 163
+        },
+        "P1 Gaze": {
+          "0": 52156,
+          "2": 1600,
+          "1": 553
+        },
+        "P2 Gaze": {
+          "0": 53200,
+          "2": 1066,
+          "1": 43
+        },
+        "P3 Gaze": {
+          "0": 53962,
+          "2": 308,
+          "1": 39
+        },
+        "p1_headshaking": {
+          "0": 52083,
+          "1": 2226
+        },
+        "p1_nodding": {
+          "0": 52915,
+          "1": 1394
+        },
+        "p2_headshaking": {
+          "0": 54268,
+          "1": 41
+        },
+        "p2_nodding": {
+          "0": 54235,
+          "1": 74
+        },
+        "p3_headshaking": {
+          "0": 54303,
+          "1": 6
+        },
+        "p3_nodding": {
+          "0": 54309
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2421,
+          "frac_backchannel": 0.0155,
+          "turn_onsets": 51,
+          "eligible_windows": 1262,
+          "positive_windows": 75
+        },
+        "P2 audio": {
+          "frac_speaking": 0.2774,
+          "frac_backchannel": 0.0232,
+          "turn_onsets": 62,
+          "eligible_windows": 1168,
+          "positive_windows": 79
+        },
+        "P3 audio": {
+          "frac_speaking": 0.4825,
+          "frac_backchannel": 0.003,
+          "turn_onsets": 65,
+          "eligible_windows": 854,
+          "positive_windows": 73
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 177,
+          "frac_frames": 0.041
+        },
+        "p1_nodding": {
+          "episodes": 141,
+          "frac_frames": 0.0257
+        },
+        "p2_headshaking": {
+          "episodes": 5,
+          "frac_frames": 0.0008
+        },
+        "p2_nodding": {
+          "episodes": 8,
+          "frac_frames": 0.0014
+        },
+        "p3_headshaking": {
+          "episodes": 1,
+          "frac_frames": 0.0001
+        },
+        "p3_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        }
+      },
+      "prosody_rows": 54282,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 906.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 54312,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "9.971161443475543",
+              "13.953735228642888"
+            ],
+            "col0_range": {
+              "n": 54312,
+              "min": -51.2047,
+              "median": -0.8213,
+              "mean": -4.1834,
+              "max": 53.5305
+            },
+            "col1_range": {
+              "n": 54312,
+              "min": -30.8282,
+              "median": 3.8288,
+              "mean": 2.5068,
+              "max": 29.0548
+            },
+            "duration_s_at_60hz": 905.2
+          },
+          "mocap_rows": 54309,
+          "words": {
+            "rows": 1436,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 899.6,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 906.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 54313,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-13.35991802074256",
+              "-5.850112525339593"
+            ],
+            "col0_range": {
+              "n": 54313,
+              "min": -54.1477,
+              "median": -8.0141,
+              "mean": -4.8237,
+              "max": 47.3094
+            },
+            "col1_range": {
+              "n": 54313,
+              "min": -44.2165,
+              "median": 12.7615,
+              "mean": 9.5425,
+              "max": 39.5654
+            },
+            "duration_s_at_60hz": 905.22
+          },
+          "mocap_rows": 54309,
+          "words": {
+            "rows": 1782,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 897.68,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 906.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 54312,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-31.287151828257883",
+              "30.78536189973194"
+            ],
+            "col0_range": {
+              "n": 54312,
+              "min": -50.8442,
+              "median": -1.5699,
+              "mean": 0.3056,
+              "max": 39.6144
+            },
+            "col1_range": {
+              "n": 54312,
+              "min": -35.9955,
+              "median": 37.715,
+              "mean": 34.7667,
+              "max": 56.1522
+            },
+            "duration_s_at_60hz": 905.2
+          },
+          "mocap_rows": 54309,
+          "words": {
+            "rows": 1706,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 899.66,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 54309,
+        "gaze_PC_1": 54312,
+        "mocap_PC_1": 54309,
+        "audio_PC_1_frames60": 54360,
+        "gaze_PC_2": 54313,
+        "mocap_PC_2": 54309,
+        "audio_PC_2_frames60": 54360,
+        "gaze_PC_3": 54312,
+        "mocap_PC_3": 54309,
+        "audio_PC_3_frames60": 54360
+      },
+      "length_spread_frames": 51
+    },
+    "03-11-2022_S1": {
+      "annotation_rows": 37874,
+      "annotation_duration_s_at_60hz": 631.23,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 29173,
+          "1": 6790,
+          "2": 1911
+        },
+        "P2 audio": {
+          "1": 24906,
+          "0": 11954,
+          "2": 1014
+        },
+        "P3 audio": {
+          "0": 28239,
+          "1": 9251,
+          "2": 384
+        },
+        "P1 Gaze": {
+          "0": 31004,
+          "2": 3810,
+          "1": 3060
+        },
+        "P2 Gaze": {
+          "0": 36697,
+          "2": 854,
+          "1": 323
+        },
+        "P3 Gaze": {
+          "0": 32705,
+          "1": 5140,
+          "2": 29
+        },
+        "p1_headshaking": {
+          "0": 37447,
+          "1": 427
+        },
+        "p1_nodding": {
+          "0": 37474,
+          "1": 400
+        },
+        "p2_headshaking": {
+          "0": 37867,
+          "1": 7
+        },
+        "p2_nodding": {
+          "0": 37874
+        },
+        "p3_headshaking": {
+          "0": 37874
+        },
+        "p3_nodding": {
+          "0": 37874
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.1793,
+          "frac_backchannel": 0.0505,
+          "turn_onsets": 34,
+          "eligible_windows": 903,
+          "positive_windows": 56
+        },
+        "P2 audio": {
+          "frac_speaking": 0.6576,
+          "frac_backchannel": 0.0268,
+          "turn_onsets": 54,
+          "eligible_windows": 323,
+          "positive_windows": 69
+        },
+        "P3 audio": {
+          "frac_speaking": 0.2443,
+          "frac_backchannel": 0.0101,
+          "turn_onsets": 12,
+          "eligible_windows": 909,
+          "positive_windows": 21
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 40,
+          "frac_frames": 0.0113
+        },
+        "p1_nodding": {
+          "episodes": 55,
+          "frac_frames": 0.0106
+        },
+        "p2_headshaking": {
+          "episodes": 1,
+          "frac_frames": 0.0002
+        },
+        "p2_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        }
+      },
+      "prosody_rows": 37848,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 632.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 37877,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "27.53587076083167",
+              "-3.9713404610836975"
+            ],
+            "col0_range": {
+              "n": 37877,
+              "min": -55.006,
+              "median": -15.1099,
+              "mean": -14.8621,
+              "max": 45.0066
+            },
+            "col1_range": {
+              "n": 37877,
+              "min": -45.5802,
+              "median": -14.7692,
+              "mean": -15.0044,
+              "max": 16.9123
+            },
+            "duration_s_at_60hz": 631.28
+          },
+          "mocap_rows": 37874,
+          "words": {
+            "rows": 664,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 605.42,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 632.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 37878,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "5.066119886001537",
+              "0.33759875920381505"
+            ],
+            "col0_range": {
+              "n": 37878,
+              "min": -52.2778,
+              "median": 5.7328,
+              "mean": 9.886,
+              "max": 67.3597
+            },
+            "col1_range": {
+              "n": 37878,
+              "min": -53.5313,
+              "median": 29.3393,
+              "mean": 29.0804,
+              "max": 68.5554
+            },
+            "duration_s_at_60hz": 631.3
+          },
+          "mocap_rows": 37874,
+          "words": {
+            "rows": 1494,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 624.32,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 632.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 37876,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-13.154674190035376",
+              "11.020003968340378"
+            ],
+            "col0_range": {
+              "n": 37876,
+              "min": -50.2183,
+              "median": 19.0306,
+              "mean": 9.604,
+              "max": 52.7558
+            },
+            "col1_range": {
+              "n": 37876,
+              "min": -15.7746,
+              "median": 6.9859,
+              "mean": 8.1722,
+              "max": 31.9719
+            },
+            "duration_s_at_60hz": 631.27
+          },
+          "mocap_rows": 37874,
+          "words": {
+            "rows": 768,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 618.74,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 37874,
+        "gaze_PC_1": 37877,
+        "mocap_PC_1": 37874,
+        "audio_PC_1_frames60": 37920,
+        "gaze_PC_2": 37878,
+        "mocap_PC_2": 37874,
+        "audio_PC_2_frames60": 37920,
+        "gaze_PC_3": 37876,
+        "mocap_PC_3": 37874,
+        "audio_PC_3_frames60": 37920
+      },
+      "length_spread_frames": 46
+    },
+    "03-11-2022_S2": {
+      "annotation_rows": 61129,
+      "annotation_duration_s_at_60hz": 1018.82,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 38798,
+          "1": 21056,
+          "2": 1275
+        },
+        "P2 audio": {
+          "1": 30510,
+          "0": 27954,
+          "2": 2665
+        },
+        "P3 audio": {
+          "0": 43218,
+          "1": 16351,
+          "2": 1560
+        },
+        "P1 Gaze": {
+          "0": 47864,
+          "2": 10758,
+          "1": 2507
+        },
+        "P2 Gaze": {
+          "0": 55047,
+          "1": 4434,
+          "2": 1648
+        },
+        "P3 Gaze": {
+          "0": 54571,
+          "1": 4094,
+          "2": 2464
+        },
+        "p1_headshaking": {
+          "0": 59125,
+          "1": 2004
+        },
+        "p1_nodding": {
+          "0": 56919,
+          "1": 4210
+        },
+        "p2_headshaking": {
+          "0": 60090,
+          "1": 1039
+        },
+        "p2_nodding": {
+          "0": 59523,
+          "1": 1606
+        },
+        "p3_headshaking": {
+          "0": 61129
+        },
+        "p3_nodding": {
+          "0": 61129
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.3445,
+          "frac_backchannel": 0.0209,
+          "turn_onsets": 82,
+          "eligible_windows": 1176,
+          "positive_windows": 111
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4991,
+          "frac_backchannel": 0.0436,
+          "turn_onsets": 86,
+          "eligible_windows": 814,
+          "positive_windows": 129
+        },
+        "P3 audio": {
+          "frac_speaking": 0.2675,
+          "frac_backchannel": 0.0255,
+          "turn_onsets": 59,
+          "eligible_windows": 1357,
+          "positive_windows": 99
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 213,
+          "frac_frames": 0.0328
+        },
+        "p1_nodding": {
+          "episodes": 504,
+          "frac_frames": 0.0689
+        },
+        "p2_headshaking": {
+          "episodes": 126,
+          "frac_frames": 0.017
+        },
+        "p2_nodding": {
+          "episodes": 229,
+          "frac_frames": 0.0263
+        },
+        "p3_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p3_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        }
+      },
+      "prosody_rows": 61104,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 1019.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 61133,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "19.069834339638795",
+              "-0.535933603281458"
+            ],
+            "col0_range": {
+              "n": 61133,
+              "min": -48.2322,
+              "median": -8.2716,
+              "mean": -7.5129,
+              "max": 33.5079
+            },
+            "col1_range": {
+              "n": 61133,
+              "min": -47.3297,
+              "median": -11.5011,
+              "mean": -11.8815,
+              "max": 18.5571
+            },
+            "duration_s_at_60hz": 1018.88
+          },
+          "mocap_rows": 61129,
+          "words": {
+            "rows": 1685,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1010.83,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 1019.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 61135,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-1.9662518000853526",
+              "3.69641811609244"
+            ],
+            "col0_range": {
+              "n": 61135,
+              "min": -62.7336,
+              "median": 6.1648,
+              "mean": 11.0168,
+              "max": 72.775
+            },
+            "col1_range": {
+              "n": 61135,
+              "min": -29.6406,
+              "median": 12.4534,
+              "mean": 13.3396,
+              "max": 57.7669
+            },
+            "duration_s_at_60hz": 1018.92
+          },
+          "mocap_rows": 61129,
+          "words": {
+            "rows": 1852,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1017.44,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 1019.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 61134,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-15.901045712803292",
+              "8.163323441660491"
+            ],
+            "col0_range": {
+              "n": 61134,
+              "min": -50.9527,
+              "median": 9.8353,
+              "mean": 7.1621,
+              "max": 56.8201
+            },
+            "col1_range": {
+              "n": 61134,
+              "min": -11.6306,
+              "median": 10.5144,
+              "mean": 10.8122,
+              "max": 41.5869
+            },
+            "duration_s_at_60hz": 1018.9
+          },
+          "mocap_rows": 61129,
+          "words": {
+            "rows": 1258,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1013.94,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 61129,
+        "gaze_PC_1": 61133,
+        "mocap_PC_1": 61129,
+        "audio_PC_1_frames60": 61140,
+        "gaze_PC_2": 61135,
+        "mocap_PC_2": 61129,
+        "audio_PC_2_frames60": 61140,
+        "gaze_PC_3": 61134,
+        "mocap_PC_3": 61129,
+        "audio_PC_3_frames60": 61140
+      },
+      "length_spread_frames": 11
+    },
+    "03-11-2022_S3": {
+      "annotation_rows": 58781,
+      "annotation_duration_s_at_60hz": 979.68,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {},
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 36608,
+          "1": 20572,
+          "2": 1601
+        },
+        "P2 audio": {
+          "0": 29124,
+          "1": 27111,
+          "2": 2546
+        },
+        "P3 audio": {
+          "0": 42392,
+          "1": 15153,
+          "2": 1236
+        },
+        "P1 Gaze": {
+          "0": 40489,
+          "2": 11289,
+          "1": 7003
+        },
+        "P2 Gaze": {
+          "0": 53651,
+          "2": 3328,
+          "1": 1802
+        },
+        "P3 Gaze": {
+          "0": 53161,
+          "2": 3476,
+          "1": 2144
+        },
+        "p1_headshaking": {
+          "0": 58781
+        },
+        "p1_nodding": {
+          "0": 58781
+        },
+        "p2_headshaking": {
+          "0": 56403,
+          "1": 2378
+        },
+        "p2_nodding": {
+          "0": 56683,
+          "1": 2098
+        },
+        "p3_headshaking": {
+          "0": 56855,
+          "1": 1926
+        },
+        "p3_nodding": {
+          "0": 56083,
+          "1": 2698
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.35,
+          "frac_backchannel": 0.0272,
+          "turn_onsets": 79,
+          "eligible_windows": 1125,
+          "positive_windows": 110
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4612,
+          "frac_backchannel": 0.0433,
+          "turn_onsets": 96,
+          "eligible_windows": 842,
+          "positive_windows": 145
+        },
+        "P3 audio": {
+          "frac_speaking": 0.2578,
+          "frac_backchannel": 0.021,
+          "turn_onsets": 46,
+          "eligible_windows": 1340,
+          "positive_windows": 69
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p1_nodding": {
+          "episodes": 0,
+          "frac_frames": 0.0
+        },
+        "p2_headshaking": {
+          "episodes": 254,
+          "frac_frames": 0.0405
+        },
+        "p2_nodding": {
+          "episodes": 266,
+          "frac_frames": 0.0357
+        },
+        "p3_headshaking": {
+          "episodes": 200,
+          "frac_frames": 0.0328
+        },
+        "p3_nodding": {
+          "episodes": 334,
+          "frac_frames": 0.0459
+        }
+      },
+      "prosody_rows": 58752,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 980.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 58785,
+            "columns": 2,
+            "missing_values": 1528,
+            "rows_with_missing": 764,
+            "all_zero_rows": 0,
+            "first_row": [
+              "nan",
+              "nan"
+            ],
+            "col0_range": {
+              "n": 58021,
+              "min": -49.6782,
+              "median": -6.3151,
+              "mean": -6.5524,
+              "max": 43.0342
+            },
+            "col1_range": {
+              "n": 58021,
+              "min": -51.1762,
+              "median": -10.1012,
+              "mean": -11.1429,
+              "max": 21.1506
+            },
+            "duration_s_at_60hz": 979.75
+          },
+          "mocap_rows": 58781,
+          "words": {
+            "rows": 1471,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 971.96,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 980.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 58787,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "0.38290585913418546",
+              "13.781463288842497"
+            ],
+            "col0_range": {
+              "n": 58787,
+              "min": -57.4865,
+              "median": 2.2126,
+              "mean": 2.1654,
+              "max": 72.2622
+            },
+            "col1_range": {
+              "n": 58787,
+              "min": -47.9472,
+              "median": 12.3122,
+              "mean": 12.412,
+              "max": 59.4112
+            },
+            "duration_s_at_60hz": 979.78
+          },
+          "mocap_rows": 58781,
+          "words": {
+            "rows": 1772,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 972.68,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 980.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 58785,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-24.250581795883523",
+              "14.53016282115739"
+            ],
+            "col0_range": {
+              "n": 58785,
+              "min": -42.3501,
+              "median": 6.6488,
+              "mean": 7.9128,
+              "max": 53.0811
+            },
+            "col1_range": {
+              "n": 58785,
+              "min": -8.472,
+              "median": 12.408,
+              "mean": 12.5648,
+              "max": 31.3051
+            },
+            "duration_s_at_60hz": 979.75
+          },
+          "mocap_rows": 58781,
+          "words": {
+            "rows": 1378,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 979.58,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 58781,
+        "gaze_PC_1": 58785,
+        "mocap_PC_1": 58781,
+        "audio_PC_1_frames60": 58800,
+        "gaze_PC_2": 58787,
+        "mocap_PC_2": 58781,
+        "audio_PC_2_frames60": 58800,
+        "gaze_PC_3": 58785,
+        "mocap_PC_3": 58781,
+        "audio_PC_3_frames60": 58800
+      },
+      "length_spread_frames": 19
+    },
+    "03-12-2022_S1": {
+      "annotation_rows": 58875,
+      "annotation_duration_s_at_60hz": 981.25,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P1_SID": 621,
+        "P2_SID": 1106,
+        "P3_SID": 1592
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 44861,
+          "1": 12631,
+          "2": 1383
+        },
+        "P2 audio": {
+          "0": 31761,
+          "1": 26546,
+          "2": 568
+        },
+        "P3 audio": {
+          "0": 32928,
+          "1": 25221,
+          "2": 726
+        },
+        "P1 Gaze": {
+          "0": 53545,
+          "2": 5173,
+          "1": 157
+        },
+        "P2 Gaze": {
+          "0": 56962,
+          "1": 1364,
+          "2": 549
+        },
+        "P3 Gaze": {
+          "0": 54795,
+          "1": 3070,
+          "2": 1010
+        },
+        "p1_headshaking": {
+          "0": 58683,
+          "1": 192
+        },
+        "p1_nodding": {
+          "0": 58795,
+          "1": 80
+        },
+        "p2_headshaking": {
+          "0": 56824,
+          "1": 2051
+        },
+        "p2_nodding": {
+          "0": 56219,
+          "1": 2656
+        },
+        "p3_headshaking": {
+          "0": 58832,
+          "1": 43
+        },
+        "p3_nodding": {
+          "0": 58684,
+          "1": 191
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2145,
+          "frac_backchannel": 0.0235,
+          "turn_onsets": 78,
+          "eligible_windows": 1387,
+          "positive_windows": 129
+        },
+        "P2 audio": {
+          "frac_speaking": 0.4509,
+          "frac_backchannel": 0.0096,
+          "turn_onsets": 137,
+          "eligible_windows": 914,
+          "positive_windows": 194
+        },
+        "P3 audio": {
+          "frac_speaking": 0.4284,
+          "frac_backchannel": 0.0123,
+          "turn_onsets": 123,
+          "eligible_windows": 968,
+          "positive_windows": 166
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 10,
+          "frac_frames": 0.0033
+        },
+        "p1_nodding": {
+          "episodes": 8,
+          "frac_frames": 0.0014
+        },
+        "p2_headshaking": {
+          "episodes": 200,
+          "frac_frames": 0.0348
+        },
+        "p2_nodding": {
+          "episodes": 303,
+          "frac_frames": 0.0451
+        },
+        "p3_headshaking": {
+          "episodes": 5,
+          "frac_frames": 0.0007
+        },
+        "p3_nodding": {
+          "episodes": 27,
+          "frac_frames": 0.0032
+        }
+      },
+      "prosody_rows": 58848,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 982.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 58879,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "20.865407313184324",
+              "-6.202873328371837"
+            ],
+            "col0_range": {
+              "n": 58879,
+              "min": -41.945,
+              "median": 3.1729,
+              "mean": -0.5004,
+              "max": 40.2359
+            },
+            "col1_range": {
+              "n": 58879,
+              "min": -27.9453,
+              "median": -5.7495,
+              "mean": -5.8345,
+              "max": 16.7697
+            },
+            "duration_s_at_60hz": 981.32
+          },
+          "mocap_rows": 58875,
+          "words": {
+            "rows": 752,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 946.2,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 982.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 58881,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "0.7180530737477122",
+              "-8.484873584513702"
+            ],
+            "col0_range": {
+              "n": 58881,
+              "min": -50.646,
+              "median": -17.44,
+              "mean": -12.1562,
+              "max": 36.846
+            },
+            "col1_range": {
+              "n": 58881,
+              "min": -50.3695,
+              "median": -5.9503,
+              "mean": -6.8553,
+              "max": 25.9122
+            },
+            "duration_s_at_60hz": 981.35
+          },
+          "mocap_rows": 58875,
+          "words": {
+            "rows": 2505,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 972.98,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 982.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 58877,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-22.897407020256892",
+              "2.8027784414854198"
+            ],
+            "col0_range": {
+              "n": 58877,
+              "min": -47.9756,
+              "median": 19.4374,
+              "mean": 10.8205,
+              "max": 56.0213
+            },
+            "col1_range": {
+              "n": 58877,
+              "min": -39.2555,
+              "median": 3.4242,
+              "mean": 1.9652,
+              "max": 33.105
+            },
+            "duration_s_at_60hz": 981.28
+          },
+          "mocap_rows": 58875,
+          "words": {
+            "rows": 1892,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 959.54,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 58875,
+        "gaze_PC_1": 58879,
+        "mocap_PC_1": 58875,
+        "audio_PC_1_frames60": 58920,
+        "gaze_PC_2": 58881,
+        "mocap_PC_2": 58875,
+        "audio_PC_2_frames60": 58920,
+        "gaze_PC_3": 58877,
+        "mocap_PC_3": 58875,
+        "audio_PC_3_frames60": 58920
+      },
+      "length_spread_frames": 45
+    },
+    "03-12-2022_S2": {
+      "annotation_rows": 52719,
+      "annotation_duration_s_at_60hz": 878.65,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P1_SID": 49,
+        "P2_SID": 426,
+        "P3_SID": 450
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 39870,
+          "1": 11687,
+          "2": 1162
+        },
+        "P2 audio": {
+          "1": 35903,
+          "0": 16638,
+          "2": 178
+        },
+        "P3 audio": {
+          "0": 43532,
+          "1": 8860,
+          "2": 327
+        },
+        "P1 Gaze": {
+          "0": 40385,
+          "2": 10572,
+          "1": 1762
+        },
+        "P2 Gaze": {
+          "0": 41456,
+          "1": 9394,
+          "2": 1869
+        },
+        "P3 Gaze": {
+          "0": 49364,
+          "1": 2506,
+          "2": 849
+        },
+        "p1_headshaking": {
+          "0": 52630,
+          "1": 89
+        },
+        "p1_nodding": {
+          "0": 52596,
+          "1": 123
+        },
+        "p2_headshaking": {
+          "0": 51281,
+          "1": 1438
+        },
+        "p2_nodding": {
+          "0": 51667,
+          "1": 1052
+        },
+        "p3_headshaking": {
+          "0": 51684,
+          "1": 1035
+        },
+        "p3_nodding": {
+          "0": 51794,
+          "1": 925
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2217,
+          "frac_backchannel": 0.022,
+          "turn_onsets": 79,
+          "eligible_windows": 1220,
+          "positive_windows": 132
+        },
+        "P2 audio": {
+          "frac_speaking": 0.681,
+          "frac_backchannel": 0.0034,
+          "turn_onsets": 136,
+          "eligible_windows": 420,
+          "positive_windows": 161
+        },
+        "P3 audio": {
+          "frac_speaking": 0.1681,
+          "frac_backchannel": 0.0062,
+          "turn_onsets": 53,
+          "eligible_windows": 1373,
+          "positive_windows": 81
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 9,
+          "frac_frames": 0.0017
+        },
+        "p1_nodding": {
+          "episodes": 15,
+          "frac_frames": 0.0023
+        },
+        "p2_headshaking": {
+          "episodes": 109,
+          "frac_frames": 0.0273
+        },
+        "p2_nodding": {
+          "episodes": 119,
+          "frac_frames": 0.02
+        },
+        "p3_headshaking": {
+          "episodes": 73,
+          "frac_frames": 0.0196
+        },
+        "p3_nodding": {
+          "episodes": 97,
+          "frac_frames": 0.0175
+        }
+      },
+      "prosody_rows": 52692,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 879.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 52722,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "32.149259362550296",
+              "-8.202634580671797"
+            ],
+            "col0_range": {
+              "n": 52722,
+              "min": -38.8701,
+              "median": -9.9132,
+              "mean": -3.8662,
+              "max": 40.6864
+            },
+            "col1_range": {
+              "n": 52722,
+              "min": -40.8319,
+              "median": -10.4978,
+              "mean": -10.4327,
+              "max": 22.0794
+            },
+            "duration_s_at_60hz": 878.7
+          },
+          "mocap_rows": 52719,
+          "words": {
+            "rows": 872,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 870.5,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 879.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 52724,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-2.203481623758549",
+              "-6.493231889237383"
+            ],
+            "col0_range": {
+              "n": 52724,
+              "min": -56.9925,
+              "median": -13.0765,
+              "mean": -9.8002,
+              "max": 42.6877
+            },
+            "col1_range": {
+              "n": 52724,
+              "min": -51.8866,
+              "median": -7.2237,
+              "mean": -8.8929,
+              "max": 27.3117
+            },
+            "duration_s_at_60hz": 878.73
+          },
+          "mocap_rows": 52719,
+          "words": {
+            "rows": 2593,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 876.32,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 879.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 52720,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-18.572038094756152",
+              "6.179898276366616"
+            ],
+            "col0_range": {
+              "n": 52720,
+              "min": -48.7182,
+              "median": 17.0983,
+              "mean": 12.0708,
+              "max": 54.7845
+            },
+            "col1_range": {
+              "n": 52720,
+              "min": -39.47,
+              "median": 5.1031,
+              "mean": 3.6487,
+              "max": 32.3192
+            },
+            "duration_s_at_60hz": 878.67
+          },
+          "mocap_rows": 52719,
+          "words": {
+            "rows": 1892,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 857.6,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 52719,
+        "gaze_PC_1": 52722,
+        "mocap_PC_1": 52719,
+        "audio_PC_1_frames60": 52740,
+        "gaze_PC_2": 52724,
+        "mocap_PC_2": 52719,
+        "audio_PC_2_frames60": 52740,
+        "gaze_PC_3": 52720,
+        "mocap_PC_3": 52719,
+        "audio_PC_3_frames60": 52740
+      },
+      "length_spread_frames": 21
+    },
+    "03-12-2022_S3": {
+      "annotation_rows": 60370,
+      "annotation_duration_s_at_60hz": 1006.17,
+      "annotation_columns": [
+        "P1 audio",
+        "P2 audio",
+        "P3 audio",
+        "P1 Gaze",
+        "P2 Gaze",
+        "P3 Gaze",
+        "P1_SID",
+        "P2_SID",
+        "P3_SID",
+        "p1_headshaking",
+        "p1_nodding",
+        "p2_headshaking",
+        "p2_nodding",
+        "p3_headshaking",
+        "p3_nodding"
+      ],
+      "annotation_missing_per_column": {
+        "P1_SID": 825,
+        "P2_SID": 796,
+        "P3_SID": 1346
+      },
+      "annotation_value_counts": {
+        "P1 audio": {
+          "0": 45450,
+          "1": 14441,
+          "2": 479
+        },
+        "P2 audio": {
+          "1": 31377,
+          "0": 28549,
+          "2": 444
+        },
+        "P3 audio": {
+          "0": 39656,
+          "1": 20389,
+          "2": 325
+        },
+        "P1 Gaze": {
+          "0": 58564,
+          "1": 1579,
+          "2": 227
+        },
+        "P2 Gaze": {
+          "0": 53187,
+          "1": 3902,
+          "2": 3281
+        },
+        "P3 Gaze": {
+          "0": 50885,
+          "2": 5404,
+          "1": 4081
+        },
+        "p1_headshaking": {
+          "0": 59963,
+          "1": 407
+        },
+        "p1_nodding": {
+          "0": 60004,
+          "1": 366
+        },
+        "p2_headshaking": {
+          "0": 60268,
+          "1": 102
+        },
+        "p2_nodding": {
+          "0": 60118,
+          "1": 252
+        },
+        "p3_headshaking": {
+          "0": 59147,
+          "1": 1223
+        },
+        "p3_nodding": {
+          "0": 59563,
+          "1": 807
+        }
+      },
+      "turn_taking_provisional": {
+        "P1 audio": {
+          "frac_speaking": 0.2392,
+          "frac_backchannel": 0.0079,
+          "turn_onsets": 93,
+          "eligible_windows": 1399,
+          "positive_windows": 155
+        },
+        "P2 audio": {
+          "frac_speaking": 0.5197,
+          "frac_backchannel": 0.0074,
+          "turn_onsets": 134,
+          "eligible_windows": 805,
+          "positive_windows": 179
+        },
+        "P3 audio": {
+          "frac_speaking": 0.3377,
+          "frac_backchannel": 0.0054,
+          "turn_onsets": 73,
+          "eligible_windows": 1224,
+          "positive_windows": 108
+        }
+      },
+      "gesture_episodes": {
+        "p1_headshaking": {
+          "episodes": 23,
+          "frac_frames": 0.0067
+        },
+        "p1_nodding": {
+          "episodes": 37,
+          "frac_frames": 0.0061
+        },
+        "p2_headshaking": {
+          "episodes": 14,
+          "frac_frames": 0.0017
+        },
+        "p2_nodding": {
+          "episodes": 32,
+          "frac_frames": 0.0042
+        },
+        "p3_headshaking": {
+          "episodes": 107,
+          "frac_frames": 0.0203
+        },
+        "p3_nodding": {
+          "episodes": 98,
+          "frac_frames": 0.0134
+        }
+      },
+      "prosody_rows": 60342,
+      "prosody_columns": [
+        "Unnamed: 0",
+        "p1_pitch",
+        "p2_pitch",
+        "p3_pitch",
+        "p1_intensity",
+        "p2_intensity",
+        "p3_intensity"
+      ],
+      "prosody_missing_per_column": {},
+      "participants": {
+        "PC_1": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 1007.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 60373,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "24.28145481700997",
+              "0.004674613843740589"
+            ],
+            "col0_range": {
+              "n": 60373,
+              "min": -46.565,
+              "median": -2.023,
+              "mean": 0.6143,
+              "max": 36.0371
+            },
+            "col1_range": {
+              "n": 60373,
+              "min": -19.6067,
+              "median": 1.891,
+              "mean": 1.978,
+              "max": 23.8173
+            },
+            "duration_s_at_60hz": 1006.22
+          },
+          "mocap_rows": 60370,
+          "words": {
+            "rows": 1349,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1008.19,
+            "unparseable_times": 0
+          }
+        },
+        "PC_2": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 1007.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 60376,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "6.547318638776848",
+              "-2.513535676494608"
+            ],
+            "col0_range": {
+              "n": 60376,
+              "min": -52.6115,
+              "median": -16.664,
+              "mean": -12.0953,
+              "max": 43.1527
+            },
+            "col1_range": {
+              "n": 60376,
+              "min": -46.1774,
+              "median": -5.4648,
+              "mean": -6.5467,
+              "max": 25.4227
+            },
+            "duration_s_at_60hz": 1006.27
+          },
+          "mocap_rows": 60370,
+          "words": {
+            "rows": 2621,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 1008.74,
+            "unparseable_times": 0
+          }
+        },
+        "PC_3": {
+          "audio": {
+            "samplerate": 48000,
+            "channels": 2,
+            "subtype": "PCM_16",
+            "duration_s": 1007.0
+          },
+          "gaze_file": "EyeTracker_data_gapfilled.txt",
+          "gaze": {
+            "rows": 60372,
+            "columns": 2,
+            "missing_values": 0,
+            "rows_with_missing": 0,
+            "all_zero_rows": 0,
+            "first_row": [
+              "-13.636303669356755",
+              "7.216050699258275"
+            ],
+            "col0_range": {
+              "n": 60372,
+              "min": -49.028,
+              "median": 18.7932,
+              "mean": 11.7614,
+              "max": 55.8401
+            },
+            "col1_range": {
+              "n": 60372,
+              "min": -40.3435,
+              "median": 7.3349,
+              "mean": 4.7416,
+              "max": 41.1544
+            },
+            "duration_s_at_60hz": 1006.2
+          },
+          "mocap_rows": 60370,
+          "words": {
+            "rows": 2147,
+            "columns": [
+              "id",
+              "start",
+              "end",
+              "word",
+              "SID"
+            ],
+            "last_end_s": 999.32,
+            "unparseable_times": 0
+          }
+        }
+      },
+      "length_frames": {
+        "annotation": 60370,
+        "gaze_PC_1": 60373,
+        "mocap_PC_1": 60370,
+        "audio_PC_1_frames60": 60420,
+        "gaze_PC_2": 60376,
+        "mocap_PC_2": 60370,
+        "audio_PC_2_frames60": 60420,
+        "gaze_PC_3": 60372,
+        "mocap_PC_3": 60370,
+        "audio_PC_3_frames60": 60420
+      },
+      "length_spread_frames": 50
+    }
+  },
+  "distinct_annotation_headers": [
+    [
+      "P1 audio",
+      "P2 audio",
+      "P3 audio",
+      "P1 Gaze",
+      "P2 Gaze",
+      "P3 Gaze",
+      "P1_SID",
+      "P2_SID",
+      "P3_SID",
+      "p1_headshaking",
+      "p1_nodding",
+      "p2_headshaking",
+      "p2_nodding",
+      "p3_headshaking",
+      "p3_nodding"
+    ]
+  ],
+  "turn_taking_totals": {
+    "eligible_windows": 60067,
+    "positive_windows": 6423,
+    "turn_onsets": 4417
+  }
 }
