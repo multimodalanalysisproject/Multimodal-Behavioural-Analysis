@@ -1,0 +1,102 @@
+{
+  "dataset": "mpiifacegaze",
+  "recorded": "2026-12-21",
+  "recorded_by": "project owner (instruction of 2026-12-21)",
+  "source": "documentation/MPIIFACEGAZE_REVIEW_DECISIONS.md",
+  "decisions": {
+    "V1": {
+      "status": "approved",
+      "outcome": "normalisation settings",
+      "params": {
+        "focal_px": 960.0,
+        "distance_mm": 600.0,
+        "size_px": 224
+      },
+      "undistort": false,
+      "approved_by": "project owner",
+      "approved": "2026-12-24",
+      "recorded": "2026-12-24",
+      "previous_status": "provisionally_approved (2026-12-21)",
+      "basis": "authors' public code (ETH-XGaze demo.py: focal_norm = 960, distance_norm = 600, roiSize = (224, 224); no cv2.undistort) and the project's crop-alignment measurements",
+      "deviations": [
+        "224 px instead of the paper's 448 px, covering the same 140 mm of face",
+        "settings taken from the authors' code, not stated in the paper",
+        "the unknown pixel space of the annotations"
+      ],
+      "uncertainties": {
+        "focal_px": "None worth noting. 960 is the authors' value in every face-normalisation code path found.",
+        "distance_mm": "The paper gives no value for the distance. 600 mm with 224 px comes from the authors' later ETH-XGaze code, not from the MPIIFaceGaze paper itself.",
+        "size_px": "The original paper and the official normalised release use 448x448. At 224 px each eye is about half as many pixels wide. That may cost some accuracy, but it has not been measured. 448 px would take about 4x the compute and storage (about 22 GB instead of 5.5 GB).",
+        "undistort": "Neither the paper nor the dataset page says whether the landmarks and head poses were computed on distorted or undistorted images. The paper's warp uses only the camera matrix. Camera calibrations (Camera.mat, including distortion coefficients) are provided, so the choice is deliberate, not forced. The effect was measured on the source images, not on the crops."
+      },
+      "evidence": "data/metadata/verification/mpiifacegaze_v1_signoff.json"
+    },
+    "V2": {
+      "status": "confirmed",
+      "outcome": "human visual confirmation of gaze-arrow direction",
+      "result": "visual review passed",
+      "reviewed_by": "project owner",
+      "reviewed": "2026-12-24",
+      "recorded": "2026-12-24",
+      "scope": "all 15 participants (p00-p14): original and normalised review sheets (30 sheets)",
+      "limitations": "7 dark tiles could not be judged as shown and 4 only for the vertical direction; they are recorded as not assessed (or partly assessed), not as passed",
+      "evidence": "data/metadata/verification/mpiifacegaze_v2_review.json"
+    },
+    "V3": {
+      "status": "approved",
+      "outcome": "exclude 7 p01 day14 images"
+    },
+    "V4": {
+      "status": "approved",
+      "outcome": "retain p13 day03/0070 flagged"
+    },
+    "V5": {
+      "status": "approved",
+      "outcome": "exclude 3 severe landmark-order images"
+    },
+    "V6": {
+      "status": "approved",
+      "outcome": "exclude 8 swapped-mouth-corner images from primary training and evaluation",
+      "annotations": "original annotations preserved; head poses not replaced with estimates",
+      "revised": "2026-12-21, after the V6 head-pose investigation (previously: retain flagged)"
+    },
+    "V6b": {
+      "status": "approved",
+      "outcome": "retain 2 coincident-mouth-corner images flagged"
+    },
+    "V7": {
+      "status": "approved",
+      "outcome": "coverage report-only",
+      "threshold": 0.8,
+      "passes": "coverage >= 0.8",
+      "enforced": false
+    },
+    "V8": {
+      "status": "approved",
+      "outcome": "landmark-order rule in integrity checks",
+      "mouth_coincident_px": 3.0,
+      "precedence": [
+        "severe",
+        "minor",
+        "moderate"
+      ]
+    },
+    "V9": {
+      "status": "approved",
+      "recorded": "2026-12-23",
+      "outcome": "exclude 1,007 images with off-screen gaze targets (open issue O1) from primary training and evaluation",
+      "excluded": {
+        "p07": 985,
+        "p02": 5,
+        "p10": 17
+      },
+      "scope": {
+        "p07": "all images of the 18 days with gaze points beyond the calibrated 1440x900 screen",
+        "p02": "first 5 images of day21",
+        "p10": "17-image session-start segment of day05 (0001-0019)"
+      },
+      "annotations": "original annotations and gaze labels preserved; no label is rescaled or rewritten",
+      "sensitivity_only": "the 1920x1080 p07 frame correction is a sensitivity-analysis hypothesis, never primary ground truth"
+    }
+  }
+}

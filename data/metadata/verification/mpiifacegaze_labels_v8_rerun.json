@@ -1,0 +1,40 @@
+{
+  "dataset": "mpiifacegaze",
+  "date": "2026-12-21",
+  "action": "preprocessing rerun with V8 landmark-order checks (labels only; no review sheets, no crops)",
+  "approved_by": "project owner (instruction of 2026-12-21)",
+  "archive": "~/mba-data/interim/eye/mpiifacegaze/archive/pre_v8_rerun_2026-12-21 (read-only copies + SHA256SUMS)",
+  "labels_csv": {
+    "before_sha256": "efafc01de100ec1c4e6726d6090c39f5fc41e1642bdaf174632f79c160c1eebc",
+    "after_sha256": "e8220e8c9e15782aa9e5139da712f5e261029d4f358b2289d24219bad780473e",
+    "rows": 37667
+  },
+  "checks": {
+    "gaze_and_all_non_flag_columns_identical": true,
+    "previous_flags_preserved": true,
+    "rows_with_changed_flags": 13,
+    "landmark_order_flags_match_reviewed_13": true,
+    "flagged_rows_before_after": [
+      8,
+      21
+    ],
+    "split_sha256_unchanged": true,
+    "split_sha256": "54ab80709f8bddd610a62c572b400e48d56e96003c709c0a4156eb28b015ea87",
+    "raw_files_modified": 0
+  },
+  "landmark_order_flagged": {
+    "p07/day18/0124.jpg": "landmark_order_severe",
+    "p08/day07/0115.jpg": "landmark_order_moderate",
+    "p08/day10/0288.jpg": "landmark_order_moderate",
+    "p08/day19/0034.jpg": "landmark_order_moderate",
+    "p08/day21/0081.jpg": "landmark_order_severe",
+    "p08/day22/0319.jpg": "landmark_order_moderate",
+    "p08/day23/0053.jpg": "landmark_order_moderate",
+    "p08/day26/0023.jpg": "landmark_order_moderate",
+    "p08/day39/0217.jpg": "landmark_order_moderate",
+    "p08/day46/0056.jpg": "landmark_order_moderate",
+    "p10/day08/0058.jpg": "landmark_order_severe",
+    "p12/day05/0356.jpg": "landmark_order_minor",
+    "p13/day10/0125.jpg": "landmark_order_minor"
+  }
+}

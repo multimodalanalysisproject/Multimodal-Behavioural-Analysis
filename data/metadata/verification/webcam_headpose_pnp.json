@@ -1,0 +1,49 @@
+{
+  "purpose": "webcam head pose: 6-point PnP vs the MPIIFaceGaze annotated pose and fc",
+  "read_only": true,
+  "face_model": "data/metadata/verification/mpiifacegaze_v6_headpose.json (model_mm)",
+  "sample": {
+    "step": 61,
+    "images": 625,
+    "pnp_failed": 0
+  },
+  "fc_from_model_vs_annotated_mm": {
+    "median": 0.024,
+    "p95": 0.024,
+    "p99": 0.024,
+    "max": 0.024
+  },
+  "pnp_vs_annotated": {
+    "head_rotation_deg": {
+      "median": 2.652,
+      "p95": 44.65,
+      "p99": 57.363,
+      "max": 71.843
+    },
+    "normalisation_rotation_deg": {
+      "median": 0.112,
+      "p95": 0.561,
+      "p99": 1.234,
+      "max": 2.033
+    },
+    "face_center_mm": {
+      "median": 2.121,
+      "p95": 6.813,
+      "p99": 12.288,
+      "max": 15.624
+    },
+    "gaze_camera_frame_deg_if_cnn_perfect": {
+      "median": 0.03,
+      "p95": 0.256,
+      "p99": 0.447,
+      "max": 0.769
+    },
+    "reprojection_rms_px": {
+      "median": 1.832,
+      "p95": 5.436,
+      "p99": 8.92,
+      "max": 10.308
+    }
+  },
+  "conclusion": "Head yaw/pitch from 6 near-coplanar points is ambiguous (large head_rotation_deg tail); the normalisation rotation and the de-normalised gaze are not. Use the pose for normalisation only."
+}

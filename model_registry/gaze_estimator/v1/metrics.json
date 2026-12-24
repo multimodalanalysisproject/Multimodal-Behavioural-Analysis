@@ -1,0 +1,11 @@
+{
+ "name": "gaze_estimator",
+ "version": "v1",
+ "task": "Gaze estimation: normalised face crop (224x224 RGB) -> (pitch, yaw) in degrees, normalised camera frame",
+ "architecture": "resnet18 regression head (mba_ml.models.gaze_net)",
+ "status": "not_evaluated",
+ "metrics": null,
+ "evaluation": null,
+ "weights": null,
+ "note": "Skeleton created 2026-12-23. No model has been trained or evaluated. Metrics are written only by mba_ml.inference.registry.register_gaze_estimator from a completed LOPO run that passes every check in documentation/GAZE_MODEL_REGISTRATION.md, never by hand. V1 was approved and V2 confirmed on 2026-12-24; the first LOPO run (20261224T101247Z) was stopped at 0/45 and is unusable."
+}

@@ -1,0 +1,84 @@
+{
+  "purpose": "Record of the V1 sign-off (MPIIFaceGaze normalisation settings)",
+  "decision": "V1",
+  "result": "approved",
+  "approved_by": "project owner",
+  "approval_date": "2026-12-24",
+  "recorded": "2026-12-24",
+  "owner_statement": "I approve V1 with the following final settings: Focal length: 960 px; Normalised camera distance: 600 mm; Crop size: 224x224; Lens undistortion: disabled. Record all three known deviations and uncertainties exactly as described in the V1 sign-off report.",
+  "settings": {
+    "params": {
+      "focal_px": 960.0,
+      "distance_mm": 600.0,
+      "size_px": 224
+    },
+    "undistort": false
+  },
+  "supersedes": {
+    "status": "provisionally_approved",
+    "recorded": "2026-12-21",
+    "v1_canonical_sha256": "f4f9924d22b2f3740be14b99da6e66aeb32646d4c2322cc8310d4101e97c1598"
+  },
+  "v1_canonical_sha256": "179341da52a71b89e467666226c9e6fe3ee6a38dd886e5c5fc4cb4324af7ccb7",
+  "applies_to": "training crops, evaluation and webcam inference",
+  "sources": [
+    {
+      "source": "ETH-XGaze demo.py (authors' code), https://github.com/xucong-zhang/ETH-XGaze",
+      "states": "focal_norm = 960, distance_norm = 600, roiSize = (224, 224); no cv2.undistort or cv2.undistortPoints call"
+    },
+    {
+      "source": "ETH-XGaze normalization_example.py (authors' code)",
+      "states": "face: focal_norm = 960, distance_norm = 300, roiSize = (448, 448); is_distor = False ('distortion is disable since it cost too much time, and the face is always in the center of image')"
+    },
+    {
+      "source": "Zhang et al., It's Written All Over Your Face (CVPRW 2017), https://arxiv.org/abs/1611.08860, Sections 3.2 and 4.2",
+      "states": "normalised camera (d_s, C_s) defined symbolically only; input face image 448x448; face centre = centre of the six 3D landmarks; undistortion not mentioned"
+    },
+    {
+      "source": "MPIIFaceGaze dataset page (MPI-INF)",
+      "states": "normalised images 448x448; fc = average 3D location of the 6-landmark face model; Camera.mat with cameraMatrix and distCoeffs provided; no normalisation values and no statement on undistortion"
+    },
+    {
+      "source": "GazeHub data rectification, https://phi-ai.buaa.edu.cn/Gazehub/rectification/",
+      "states": "norm(..., newfocal=960, newdistance=600); example imsize = (224, 224)"
+    }
+  ],
+  "evidence": {
+    "physical_extent": "crop width covers 224 x 600 / 960 = 140 mm of face, the same as the authors' 448 px setting (448 x 300 / 960 = 140 mm), at half the resolution",
+    "crop_alignment_all_37667_images": {
+      "median_abs_eye_line_tilt_deg_per_participant": "0.12-0.36",
+      "landmark_centroid_offset_from_crop_centre_px": "0.6-1.4",
+      "outer_eye_corner_span_px": "131.9-147.3",
+      "source": "MPIIFACEGAZE_REVIEW_DECISIONS.md section 2 V1 (review package geometry_all_images.json, outside git)"
+    },
+    "undistortion_effect_on_annotated_landmarks_px_1280x720": {
+      "median": 0.21,
+      "p95": 1.71,
+      "p99": 3.12,
+      "max": 8.2
+    },
+    "v2": "confirmed 2026-12-24 on sheets made with exactly these settings (data/metadata/verification/mpiifacegaze_v2_review.json)",
+    "labels": "gaze labels depend only on the normalisation rotation (head pose and face centre), not on V1"
+  },
+  "face_centre_note": "The dataset's fc (average 3D location of the six-landmark face model) is used, matching the paper (Section 4.2) and the dataset page. ETH-XGaze builds its face centre from eyes and nose because its landmark detector differs; this does not affect us.",
+  "deviations": [
+    "224 px instead of the paper's 448 px, covering the same 140 mm of face",
+    "settings taken from the authors' code, not stated in the paper",
+    "the unknown pixel space of the annotations"
+  ],
+  "uncertainties": {
+    "focal_px": "None worth noting. 960 is the authors' value in every face-normalisation code path found.",
+    "distance_mm": "The paper gives no value for the distance. 600 mm with 224 px comes from the authors' later ETH-XGaze code, not from the MPIIFaceGaze paper itself.",
+    "size_px": "The original paper and the official normalised release use 448x448. At 224 px each eye is about half as many pixels wide. That may cost some accuracy, but it has not been measured. 448 px would take about 4x the compute and storage (about 22 GB instead of 5.5 GB).",
+    "undistort": "Neither the paper nor the dataset page says whether the landmarks and head poses were computed on distorted or undistorted images. The paper's warp uses only the camera matrix. Camera calibrations (Camera.mat, including distortion coefficients) are provided, so the choice is deliberate, not forced. The effect was measured on the source images, not on the crops."
+  },
+  "consequences": [
+    "crop generation (36,642 crops, about 5.5 GB) and LOPO training pass the gate; each still needs an explicit run",
+    "if V1 is ever revised, all crops must be regenerated and V2 reviewed again"
+  ],
+  "does_not_change": [
+    "the settings themselves (identical to the provisional V1 of 2026-12-21)",
+    "V2 and its evidence record (its review-time V1 hash is kept as recorded)",
+    "exclusions, split, labels.csv, raw data, model registry"
+  ]
+}

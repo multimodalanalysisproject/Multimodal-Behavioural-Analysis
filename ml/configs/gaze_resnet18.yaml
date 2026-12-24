@@ -1,0 +1,29 @@
+# Gaze CNN, LOPO on MPIIFaceGaze (MODEL_EVALUATION_PLAN.md §1-§4). Read by mba_ml.training.train_gaze.
+# Training refuses to start until V1 is approved and V2 is confirmed (MPIIFACEGAZE_REVIEW_DECISIONS.md).
+# Values below are starting settings, not tuned; tuning uses validation participants only.
+arch: resnet18
+pretrained: true          # torchvision ImageNet weights
+image_size: 224           # PREPROCESSING_STRATEGY.md §1.4
+epochs: 20
+batch_size: 64
+learning_rate: 0.0001
+weight_decay: 0.0001
+loss: l1                  # on (pitch, yaw) in degrees
+early_stopping_patience: 3
+seeds: [13, 42, 2024]     # MODEL_EVALUATION_PLAN.md §1
+device: auto              # mps when available, else cpu
+num_workers: 0
+save_checkpoints: true
+augment:                  # §1.7, training only; never a horizontal flip
+  brightness: 0.2
+  contrast: 0.2
+  saturation: 0.2
+  blur_probability: 0.3
+  blur_sigma: [0.1, 1.0]
+# Relative to the data root (MBA_DATA_DIR), outside the repository:
+crops_dir: processed/eye/mpiifacegaze
+runs_dir: runs/gaze_estimator
+# Relative to the repository root:
+split_path: data/splits/eye/mpiifacegaze_lopo.json
+exclusions_path: data/metadata/mpiifacegaze_exclusions.json
+decisions_path: data/metadata/mpiifacegaze_decisions.json

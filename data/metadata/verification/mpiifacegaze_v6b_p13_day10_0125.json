@@ -1,0 +1,182 @@
+{
+ "dataset": "mpiifacegaze",
+ "date": "2026-12-23",
+ "decision_ref": "V6b (MPIIFACEGAZE_REVIEW_DECISIONS.md \u00a72)",
+ "image": {
+  "participant": "p13",
+  "image_path": "day10/0125.jpg",
+  "sheet_tile": 17,
+  "annotation_row_index": 1279
+ },
+ "flag": "landmark_order_minor",
+ "read_only": {
+  "raw_files_modified": 0,
+  "sha256_checked_before_and_after": [
+   "p13/day10/0125.jpg",
+   "p13/p13.txt"
+  ]
+ },
+ "method": "Same criteria for both V6b images (review-package script scripts/v6b_check.py): annotation row re-read with read_annotations; V8 rule re-applied; landmarks checked against the image; image viewed with landmarks overlaid; 224x224 crop rebuilt with the provisional V1 settings (960 px, 600 mm, no undistortion); dataset pose reproduced by 6-point PnP with the MPIIGaze generic model; head pose refitted with cv2.solvePnP (with distortion) using the V6 least-squares face model (mpiifacegaze_v6_headpose.json model_mm), from the annotated pose and from EPnP/SQPnP, on eye corners + point 5, eye corners + point 6, and eye corners only. Face-to-camera angle and reprojection RMS ranked against every image of the same participant. Coordinates and images stay in the review package.",
+ "landmark_checks": {
+  "all_six_inside_image": true,
+  "image_size": "1280x720",
+  "eye_corners_strictly_x_ordered": true,
+  "mouth_below_all_eye_corners": true,
+  "mouth_corner_dx_px": 0.0,
+  "mouth_corner_dy_px": 11.0,
+  "mouth_line_angle_deg": 90.0,
+  "eye_line_tilt_deg": -6.8,
+  "mouth_to_eye_span_ratio": 0.065,
+  "p13_mouth_to_eye_span_ratio": {
+   "median": 0.552,
+   "p1": 0.48,
+   "this_rank_from_bottom": "1 of 1498"
+  },
+  "v8_severity_reproduced": "minor"
+ },
+ "visual_inspection": {
+  "eye_corners": "points 1-4 sit on the four visible eye corners",
+  "mouth_corners": "points 5 and 6 are both on the image-left mouth corner, one above the other; the image-right mouth corner carries no landmark",
+  "face": "near-frontal, mouth fully visible and unoccluded; nothing in the image explains the placement",
+  "crop_224": "upright, centred, consistent scale; looks like the other p13 crops"
+ },
+ "crop_224": {
+  "eye_line_tilt_deg": 0.05,
+  "p13_abs_eye_tilt_deg": {
+   "median": 0.36,
+   "p99": 1.8
+  },
+  "landmark_centroid_offset_px": [
+   -0.5,
+   -1.7
+  ],
+  "outer_eye_corner_distance_px": 133.6
+ },
+ "head_pose": {
+  "dataset_pose_reproduced_by_6_point_pnp_on_these_landmarks": {
+   "rotation_diff_deg": 0.003,
+   "translation_diff_mm": 0.012
+  },
+  "annotated": {
+   "reprojection_rms_px": 24.63,
+   "face_to_camera_deg": 50.2,
+   "label_norm_pitch_yaw_deg": [
+    -12.18,
+    -11.62
+   ]
+  },
+  "p13_reference": {
+   "reprojection_rms_px_median": 2.56,
+   "reprojection_rms_px_p95": 6.52,
+   "this_rms_rank": "1 of 1498 (1 = worst)",
+   "face_to_camera_deg_median": 18.0,
+   "face_to_camera_deg_p99": 30.6,
+   "this_face_to_camera_rank": "1 of 1498 (1 = most turned)"
+  },
+  "refits": [
+   {
+    "points": "eye_corners_plus_point5",
+    "start": "annotated",
+    "reprojection_rms_px": 4.85,
+    "face_to_camera_deg": 15.1,
+    "head_rotation_change_deg": 44.5,
+    "face_centre_change_mm": 75.5,
+    "label_change_deg": {
+     "pitch": 1.34,
+     "yaw": 1.53,
+     "angular": 2.01
+    },
+    "normalisation_rotation_change_deg": 0.9
+   },
+   {
+    "points": "eye_corners_plus_point5",
+    "start": "epnp",
+    "reprojection_rms_px": 4.77,
+    "face_to_camera_deg": 24.7,
+    "head_rotation_change_deg": 62.0,
+    "face_centre_change_mm": 54.1,
+    "label_change_deg": {
+     "pitch": 1.1,
+     "yaw": 1.0,
+     "angular": 1.47
+    },
+    "normalisation_rotation_change_deg": 0.9
+   },
+   {
+    "points": "eye_corners_plus_point6",
+    "start": "annotated",
+    "reprojection_rms_px": 3.41,
+    "face_to_camera_deg": 63.0,
+    "head_rotation_change_deg": 17.2,
+    "face_centre_change_mm": 144.0,
+    "label_change_deg": {
+     "pitch": -4.88,
+     "yaw": -3.38,
+     "angular": 5.88
+    },
+    "normalisation_rotation_change_deg": 3.1
+   },
+   {
+    "points": "eye_corners_plus_point6",
+    "start": "epnp",
+    "reprojection_rms_px": 3.41,
+    "face_to_camera_deg": 63.0,
+    "head_rotation_change_deg": 17.2,
+    "face_centre_change_mm": 144.0,
+    "label_change_deg": {
+     "pitch": -4.88,
+     "yaw": -3.38,
+     "angular": 5.88
+    },
+    "normalisation_rotation_change_deg": 3.1
+   },
+   {
+    "points": "eye_corners_only",
+    "start": "annotated",
+    "reprojection_rms_px": 3.63,
+    "face_to_camera_deg": 85.4,
+    "head_rotation_change_deg": 55.9,
+    "face_centre_change_mm": 238.6,
+    "label_change_deg": {
+     "pitch": -8.67,
+     "yaw": -8.16,
+     "angular": 11.67
+    },
+    "normalisation_rotation_change_deg": 3.5
+   },
+   {
+    "points": "eye_corners_only",
+    "start": "epnp",
+    "reprojection_rms_px": 3.63,
+    "face_to_camera_deg": 85.2,
+    "head_rotation_change_deg": 55.4,
+    "face_centre_change_mm": 238.5,
+    "label_change_deg": {
+     "pitch": -8.69,
+     "yaw": -8.14,
+     "angular": 11.67
+    },
+    "normalisation_rotation_change_deg": 3.5
+   }
+  ],
+  "refit_note": "With one mouth corner missing, each single-mouth-point refit is weakly constrained. Eye-corner-only refits are ill-conditioned (near-collinear points) and are not used as evidence. A refit is called plausible if its face-to-camera angle is within the participant's 99th percentile.",
+  "temporal_neighbours": "not used as evidence: consecutive p13 images differ by a median 13.3 deg in head rotation (p99 50.7 deg)"
+ },
+ "conclusion": {
+  "warning_is": "genuine landmark annotation defect, not a false positive",
+  "defect": "landmark 6 (second mouth corner) was placed on the same mouth corner as landmark 5",
+  "rule_behaviour": "the V8 rule fired correctly; 'minor' is the defined class for this geometry",
+  "effect_on_crop": "small: normalisation rotation changes by 0.9-3.1 deg across the refits; crop upright (eye tilt 0.05 deg)",
+  "effect_on_gaze_label": "1.5-2.0 deg angular with the plausible refit (eye corners + point 5, face 15-25 deg from camera); 5.9 deg with eye corners + point 6, whose pose (63 deg from camera) is implausible",
+  "effect_on_head_pose": "dataset pose fitted to the defective points: 50.2 deg from the camera, worst reprojection in p13; the plausible refit differs by 45-62 deg; the stored normalised head pose is wrong by tens of degrees",
+  "same_failure_class_as": "V6 (head pose fitted to wrong mouth corners; V6 label change 0.9-4.1 deg)",
+  "correction_2026_12_23": "the first version of this record gave only the point-5 refit (1.5-2.0 deg); the point-6 refit was added when the same check was run on p12"
+ },
+ "decision": {
+  "by": "project owner",
+  "date": "2026-12-23",
+  "outcome": "KEEP: retained under V6b, landmark_order_minor flag preserved, not added to the exclusion list",
+  "files_changed_by_decision": "none (matches the recorded V6b outcome; decisions/exclusions files and pinned hashes unchanged)"
+ },
+ "open": []
+}

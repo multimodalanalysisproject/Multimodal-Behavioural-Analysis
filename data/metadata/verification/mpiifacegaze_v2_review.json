@@ -1,0 +1,253 @@
+{
+  "purpose": "Record of the V2 human visual review (gaze-arrow direction) of the MPIIFaceGaze review sheets",
+  "decision": "V2",
+  "result": "passed",
+  "reviewer": "project owner",
+  "review_date": "2026-12-24",
+  "recorded": "2026-12-24",
+  "owner_statement": "V2 visual inspection is complete. I reviewed the images and they look good.",
+  "scope": {
+    "participants": [
+      "p00",
+      "p01",
+      "p02",
+      "p03",
+      "p04",
+      "p05",
+      "p06",
+      "p07",
+      "p08",
+      "p09",
+      "p10",
+      "p11",
+      "p12",
+      "p13",
+      "p14"
+    ],
+    "sheets": 30,
+    "sheet_kinds": [
+      "original",
+      "normalized"
+    ],
+    "tiles_per_participant": 20,
+    "sample_seed": 20261221
+  },
+  "checks_on_the_review_page": [
+    "arrow direction matches the visible eye direction",
+    "eye correspondence between original and normalised crop",
+    "face alignment in the normalised crop",
+    "crop orientation (upright, not mirrored)"
+  ],
+  "reviewed_normalisation": {
+    "params": {
+      "focal_px": 960.0,
+      "distance_mm": 600.0,
+      "size_px": 224
+    },
+    "undistort": false,
+    "v1_canonical_sha256": "f4f9924d22b2f3740be14b99da6e66aeb32646d4c2322cc8310d4101e97c1598",
+    "note": "V2 confirms the gaze-arrow convention for these settings. It does not sign off V1; if V1 is revised, V2 must be reviewed again on new sheets."
+  },
+  "review_package": {
+    "location": "MBA_DATA_DIR/interim/eye/mpiifacegaze/visual_check/ (licensed-data derivatives, outside git)",
+    "page": "review_package/V2_REVIEW.html",
+    "page_sha256": "5218dd29efc35bb682e474c12e638bc69409ab1796f2fce6d98ec4584b95ae5c",
+    "index_sha256": "e70a11142710b9a1d049c2faa8d1c494658d1ff773f621f481915bf2f75c82b6"
+  },
+  "sheets_sha256": {
+    "p00_original.png": "2e1817d7edbf81477a2e0a804fd9d30714d549515d3708ef44d376a4a79490c5",
+    "p00_normalized.png": "ae0d260e8c6391032a5ea36d9148e913c727cef1f4932f10d1efcecf48b5b36e",
+    "p01_original.png": "cf152a3a439401cfd6f7638087a75c69ac808672760a8a87f5901bbaad910395",
+    "p01_normalized.png": "a7a4e1267e4c3906179695f37a7de2728f0eea5dae7ddbd0763d089377e54d4e",
+    "p02_original.png": "0442bf7eaabcaab7622c9525a338d905d8de36556e73e9002338b85cdcb1c53e",
+    "p02_normalized.png": "13a577d12d525ef546de822ef9e0a807b9c795de6f7ed2a6e03b2358891822d6",
+    "p03_original.png": "8b0bcfca416a787ff89abb72571f9527b0fa41e3195675917bf07e4b1321f917",
+    "p03_normalized.png": "58e8907d597980dd425ebbf7729e247bc1cfb9b88b97047a27b0b48ec2fda940",
+    "p04_original.png": "c8e08e13310e7c599bbe3487fd96ee6d330fc3dfc4dc62b9738d79abc87bc725",
+    "p04_normalized.png": "a08f036b9d26c4c3c8c839f9f70f981d58fb9365202af670bc53f1510710edce",
+    "p05_original.png": "30101cf2df93bc8d8d788ccb8a67be7af6d8e2b55231f45e646730d9aaf63d33",
+    "p05_normalized.png": "fd34df853fffb813eb401c0bd354b19d7be1a2d11ba424ec390505ded498f7c1",
+    "p06_original.png": "d99a197cc39916ba7ce93384ae4e14e2c681e1685eefe1a2f16bc0bc5cf79c68",
+    "p06_normalized.png": "5d0db141a7587620c1a3748d97385ccd93c2502e38bc573373b7b704c52546f7",
+    "p07_original.png": "af7a900142ec1f2f3b52fb60c126e390a1a8b644198268251da046de8f768cf4",
+    "p07_normalized.png": "bb0845b0e1c74f81b74629049dc0ba97e70d4f49f3a3621fab6daae8c0661e53",
+    "p08_original.png": "d40caec3df4f45f76316c9106d1fceafe0e26e5e46caef0b60c5bacd55efe87f",
+    "p08_normalized.png": "eeba22753f3a2f8379e0f79a5b9fbe438d6fc3a4dc7988c6d7c8cf551643db3f",
+    "p09_original.png": "4b90bb7296b5e7258b8c2a8a4b66d14a5790d75c82f7cded8ef05523d2492acd",
+    "p09_normalized.png": "26beba6311f30fa0b0bc985492c468e611c5b4a4cf27797e0d4ca2713f592f62",
+    "p10_original.png": "b80a0063c716a1c0680f977ee57657d7aac2a88e1fcdebbb1150d5085cf1cc65",
+    "p10_normalized.png": "88256a1423a75d738dc0a1cb34cb067ad03e06509db13e430f8dbe56262eb544",
+    "p11_original.png": "7bd172b3733d0f311df4e07a0e1703b28f094f322ca6ec058fe9b2af6372a385",
+    "p11_normalized.png": "f6d8f210896d8164ddb5402eaf47344973599b1b000f871abbe7258abe16dfc0",
+    "p12_original.png": "ff75ecd4dc045698a2ff23a8d471ec69272d84b6ba2e6d4b9a1ac652407fd651",
+    "p12_normalized.png": "8e7e35abfe388281bf9e6634217cd29c9b36e8709e69305d7ab1486386d2e771",
+    "p13_original.png": "40927d35bbabe7f0a47c78dde47e6395465b04eb8656750970b9211fd83064e0",
+    "p13_normalized.png": "faf657e5f9ccf046de843992ec37d5e8652f4174c809707f510285de2a7b18b6",
+    "p14_original.png": "216b111e28d2c451cd3b000c1f70e65156288742e0a7918631ede3e0e96b4301",
+    "p14_normalized.png": "def835a9b965c4ec424cb93472dde31f52d72e349e43c7a8922376ed2e5c26ff"
+  },
+  "sheet_checksums_verified": "2026-12-24: all 30 sheets on disk match the SHA-256 values listed on the review page",
+  "dark_tile_reconciliation": {
+    "why": "An earlier assistant pass flagged these 15 tiles as too dark to judge. The owner's statement does not say whether they could be judged, so each was re-examined before recording V2, and none is counted as passed by assumption.",
+    "assessed_by": "Claude (AI assistant), 2026-12-24, at the owner's request; accepted by the owner when this record is applied",
+    "method": "Each tile cut from the review sheets exactly as shown (no enhancement), viewed whole and with the eye region at 3x; the eye-band brightness of the normalised tile measured (these 15: 14-43 of 255; median of all 300 tiles: 101). A brightened copy was made for diagnosis only and does not count as review evidence.",
+    "categories": {
+      "yes": "the eyes show the gaze direction; compared with the arrow",
+      "vertical_only": "lowered lids show a downward look; the horizontal part cannot be judged",
+      "no": "the eyes cannot be seen well enough to judge; no evidence either way"
+    },
+    "counts": {
+      "yes": 4,
+      "vertical_only": 4,
+      "no": 7
+    },
+    "contradictions_found": 0,
+    "tiles": [
+      {
+        "participant": "p06",
+        "tile": 4,
+        "image": "day13/0132.jpg",
+        "v9_excluded": false,
+        "arrow": "short, slightly to image left (near frontal)",
+        "judgeable_as_shown": "no",
+        "observed": "Eye regions are dark; iris and pupil cannot be told apart from the socket shading."
+      },
+      {
+        "participant": "p06",
+        "tile": 14,
+        "image": "day35/0047.jpg",
+        "v9_excluded": false,
+        "arrow": "down",
+        "judgeable_as_shown": "vertical_only",
+        "observed": "Lowered lids are visible, consistent with a downward look; irises not visible."
+      },
+      {
+        "participant": "p06",
+        "tile": 17,
+        "image": "day45/0083.jpg",
+        "v9_excluded": false,
+        "arrow": "to image right, slightly down",
+        "judgeable_as_shown": "no",
+        "observed": "Irises are faint; their horizontal position cannot be resolved reliably."
+      },
+      {
+        "participant": "p06",
+        "tile": 18,
+        "image": "day48/0276.jpg",
+        "v9_excluded": false,
+        "arrow": "to image right",
+        "judgeable_as_shown": "no",
+        "observed": "Irises are faint; their horizontal position cannot be resolved reliably."
+      },
+      {
+        "participant": "p07",
+        "tile": 2,
+        "image": "day13/0072.jpg",
+        "v9_excluded": true,
+        "arrow": "down and to image left",
+        "judgeable_as_shown": "yes",
+        "observed": "Irises visible through the glasses, looking down and to image left; consistent with the arrow."
+      },
+      {
+        "participant": "p07",
+        "tile": 12,
+        "image": "day33/0346.jpg",
+        "v9_excluded": false,
+        "arrow": "very short (near frontal)",
+        "judgeable_as_shown": "no",
+        "observed": "Eyes not visible (also not in a brightened diagnostic copy)."
+      },
+      {
+        "participant": "p10",
+        "tile": 19,
+        "image": "day16/0151.jpg",
+        "v9_excluded": false,
+        "arrow": "down",
+        "judgeable_as_shown": "no",
+        "observed": "Eyes behind the glasses are too dark to see."
+      },
+      {
+        "participant": "p11",
+        "tile": 1,
+        "image": "day01/0024.jpg",
+        "v9_excluded": false,
+        "arrow": "short, down",
+        "judgeable_as_shown": "yes",
+        "observed": "Irises visible, near frontal and slightly down; consistent with the arrow."
+      },
+      {
+        "participant": "p11",
+        "tile": 2,
+        "image": "day01/0158.jpg",
+        "v9_excluded": false,
+        "arrow": "down",
+        "judgeable_as_shown": "no",
+        "observed": "Eyes too dark to see."
+      },
+      {
+        "participant": "p11",
+        "tile": 18,
+        "image": "day15/0261.jpg",
+        "v9_excluded": false,
+        "arrow": "down",
+        "judgeable_as_shown": "vertical_only",
+        "observed": "Lowered lids are visible, consistent with a downward look; irises not visible."
+      },
+      {
+        "participant": "p11",
+        "tile": 19,
+        "image": "day16/0118.jpg",
+        "v9_excluded": false,
+        "arrow": "to image right",
+        "judgeable_as_shown": "yes",
+        "observed": "The image-left eye is clearly visible with the iris towards image right; the other eye is in shadow. Consistent with the arrow."
+      },
+      {
+        "participant": "p13",
+        "tile": 1,
+        "image": "day01/0039.jpg",
+        "v9_excluded": false,
+        "arrow": "to image left",
+        "judgeable_as_shown": "yes",
+        "observed": "The image-left eye is clearly visible with the iris towards image left; consistent with the arrow."
+      },
+      {
+        "participant": "p13",
+        "tile": 9,
+        "image": "day05/0172.jpg",
+        "v9_excluded": false,
+        "arrow": "down and to image right",
+        "judgeable_as_shown": "no",
+        "observed": "Eyes not discernible."
+      },
+      {
+        "participant": "p13",
+        "tile": 10,
+        "image": "day05/0182.jpg",
+        "v9_excluded": false,
+        "arrow": "down",
+        "judgeable_as_shown": "vertical_only",
+        "observed": "Lowered lids are visible, consistent with a downward look; irises not visible."
+      },
+      {
+        "participant": "p13",
+        "tile": 11,
+        "image": "day05/0225.jpg",
+        "v9_excluded": false,
+        "arrow": "down and to image left",
+        "judgeable_as_shown": "vertical_only",
+        "observed": "Lowered lids are visible, consistent with the downward part; the horizontal part cannot be resolved."
+      }
+    ]
+  },
+  "evidence_basis": "293 of 300 tiles can contribute (4 of them for the vertical direction only); 7 dark tiles are not assessed. Every participant keeps at least 17 assessable tiles. The tiles not flagged as dark were not re-assessed tile by tile in this reconciliation.",
+  "not_reconciled": "Earlier flags of other kinds (occlusion by hands or phone, e.g. p12 #14 with the eyes partly hidden; glare; black wedges where the crop runs past the image) were not part of this reconciliation.",
+  "notes": [
+    "p07 tiles #2, #3, #4, #13 and #15 show images excluded under V9 (2026-12-23), decided after the sheets were made; the page's statement that no excluded image is in the sample predates V9. The exclusion stands; it is unrelated to arrow direction."
+  ],
+  "does_not_change": [
+    "V1 status (provisionally_approved) and V1 hash",
+    "exclusions, split, labels.csv, raw data",
+    "crop generation and training stay refused until V1 is signed off"
+  ]
+}

@@ -1,0 +1,28 @@
+# REVISED, compute-reduced gaze method (approved 2026-12-24; deviations in
+# documentation/GAZE_FROZEN_HEAD_METHOD.md). The approved fine-tuning config
+# gaze_resnet18.yaml is unchanged and remains the original plan.
+# Read by mba_ml.training.extract_gaze_features and mba_ml.training.train_gaze_head.
+arch: resnet18_frozen_mlp
+backbone: resnet18        # torchvision ImageNet IMAGENET1K_V1, frozen, eval() (BatchNorm frozen)
+image_size: 224           # PREPROCESSING_STRATEGY.md §1.4 (same crops as the approved method)
+extract_device: mps       # feature extraction; falls back to cpu if MPS is unavailable
+extract_batch_size: 256
+head_hidden: 256
+head_dropout: 0.1
+epochs: 50                # maximum; early stopping on validation mean angular error
+early_stopping_patience: 5
+batch_size: 256
+learning_rate: 0.001
+weight_decay: 0.0001
+loss: l1                  # on (pitch, yaw) in degrees, as in the approved method
+seed: 13                  # single seed (first of the approved seeds)
+head_device: cpu
+augmentation: none        # features are cached once; no colour jitter, blur or flip
+# Relative to the data root (MBA_DATA_DIR), outside the repository:
+crops_dir: processed/eye/mpiifacegaze
+features_dir: processed/eye/mpiifacegaze_features_resnet18
+runs_dir: runs/gaze_estimator_frozen_head
+# Relative to the repository root:
+split_path: data/splits/eye/mpiifacegaze_lopo.json
+exclusions_path: data/metadata/mpiifacegaze_exclusions.json
+decisions_path: data/metadata/mpiifacegaze_decisions.json

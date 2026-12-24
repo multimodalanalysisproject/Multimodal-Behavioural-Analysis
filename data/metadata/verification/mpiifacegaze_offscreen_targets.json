@@ -1,0 +1,2739 @@
+{
+ "dataset": "mpiifacegaze",
+ "date": "2026-12-23",
+ "investigation": "normalised yaw outliers p02 day21/0024 (44.90 deg) and p10 day05/0011 (43.44 deg)",
+ "read_only": {
+  "raw_files_modified": 0,
+  "labels_csv_modified": false
+ },
+ "check": "on-screen gaze point (annotation dims 2-3) outside [0, width] x [0, height] of screenSize.mat",
+ "finding": "Both outliers have on-screen gaze points far outside the calibrated screen; gt is consistent with them (gt_from_screen error <= 1e-6 mm), so the 3D target is off the monitor. Landmarks and head pose of both images are normal. The existing integrity checks test gt against the screen point, not whether the point is on the screen.",
+ "outliers": {
+  "p02/day21/0024.jpg": {
+   "screen_px": [
+    2809,
+    780
+   ],
+   "screen_size_px": [
+    1280,
+    800
+   ],
+   "gt_x_mm": -485.2,
+   "screen_x_extent_mm": [
+    -144.5,
+    141.8
+   ],
+   "yaw_cam_deg": 45.26,
+   "face_to_camera_deg": 4.7,
+   "reprojection_rms_px": 0.97,
+   "pattern": "first 5 images of day21 are off-screen; all later day21 images are on-screen"
+  },
+  "p10/day05/0011.jpg": {
+   "screen_px": [
+    3035,
+    965
+   ],
+   "screen_size_px": [
+    1440,
+    900
+   ],
+   "gt_x_mm": -458.4,
+   "screen_x_extent_mm": [
+    -141.2,
+    145.2
+   ],
+   "yaw_cam_deg": 39.63,
+   "face_to_camera_deg": 12.2,
+   "reprojection_rms_px": 1.75,
+   "pattern": "10 of the first 17 images of day05 are off-screen; all later day05 images are on-screen"
+  }
+ },
+ "visual": "In both images the eyes look toward image-left, matching the label's sign, but the head is near-frontal and the eye rotation does not look like 40-45 deg. Supporting only; needs human confirmation.",
+ "totals": {
+  "off_screen_images": 243,
+  "participants": {
+   "p02": 5,
+   "p07": 228,
+   "p10": 10
+  },
+  "excluded_already": 0
+ },
+ "per_participant": {
+  "p00": {
+   "screen_px": [
+    1280,
+    800
+   ],
+   "screen_x_max": 1278.0,
+   "screen_y_max": 799.0,
+   "off_screen": 0,
+   "rows": 2927
+  },
+  "p01": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 1439.0,
+   "screen_y_max": 899.0,
+   "off_screen": 0,
+   "rows": 2904
+  },
+  "p02": {
+   "screen_px": [
+    1280,
+    800
+   ],
+   "screen_x_max": 2809.0,
+   "screen_y_max": 910.0,
+   "off_screen": 5,
+   "rows": 2916,
+   "off_screen_by_day": {
+    "day21": 5
+   },
+   "off_screen_images": [
+    {
+     "image_path": "day21/0008.jpg",
+     "screen_px": [
+      296.0,
+      910.0
+     ],
+     "yaw_norm_deg": -9.11,
+     "pitch_norm_deg": -21.46,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0014.jpg",
+     "screen_px": [
+      1836.0,
+      729.0
+     ],
+     "yaw_norm_deg": 26.99,
+     "pitch_norm_deg": -20.41,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0019.jpg",
+     "screen_px": [
+      1425.0,
+      391.0
+     ],
+     "yaw_norm_deg": 20.6,
+     "pitch_norm_deg": -11.01,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0020.jpg",
+     "screen_px": [
+      1853.0,
+      862.0
+     ],
+     "yaw_norm_deg": 28.48,
+     "pitch_norm_deg": -21.98,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0024.jpg",
+     "screen_px": [
+      2809.0,
+      780.0
+     ],
+     "yaw_norm_deg": 44.9,
+     "pitch_norm_deg": -18.75,
+     "excluded": false
+    }
+   ]
+  },
+  "p03": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 1439.0,
+   "screen_y_max": 899.0,
+   "off_screen": 0,
+   "rows": 2929
+  },
+  "p04": {
+   "screen_px": [
+    1280,
+    800
+   ],
+   "screen_x_max": 1279.0,
+   "screen_y_max": 799.0,
+   "off_screen": 0,
+   "rows": 2860
+  },
+  "p05": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 1439.0,
+   "screen_y_max": 898.0,
+   "off_screen": 0,
+   "rows": 2870
+  },
+  "p06": {
+   "screen_px": [
+    1680,
+    1050
+   ],
+   "screen_x_max": 1678.0,
+   "screen_y_max": 1049.0,
+   "off_screen": 0,
+   "rows": 2877
+  },
+  "p07": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 1906.0,
+   "screen_y_max": 1079.0,
+   "off_screen": 228,
+   "rows": 2843,
+   "off_screen_by_day": {
+    "day02": 11,
+    "day04": 6,
+    "day06": 16,
+    "day07": 5,
+    "day11": 15,
+    "day12": 28,
+    "day13": 5,
+    "day14": 8,
+    "day15": 18,
+    "day17": 9,
+    "day19": 17,
+    "day21": 4,
+    "day23": 9,
+    "day38": 31,
+    "day47": 11,
+    "day50": 16,
+    "day55": 8,
+    "day56": 11
+   },
+   "off_screen_images": [
+    {
+     "image_path": "day02/0006.jpg",
+     "screen_px": [
+      1443.0,
+      9.0
+     ],
+     "yaw_norm_deg": 17.82,
+     "pitch_norm_deg": -0.18,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0011.jpg",
+     "screen_px": [
+      927.0,
+      954.0
+     ],
+     "yaw_norm_deg": 6.38,
+     "pitch_norm_deg": -22.69,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0036.jpg",
+     "screen_px": [
+      1402.0,
+      1050.0
+     ],
+     "yaw_norm_deg": 19.79,
+     "pitch_norm_deg": -24.25,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0039.jpg",
+     "screen_px": [
+      1615.0,
+      323.0
+     ],
+     "yaw_norm_deg": 23.01,
+     "pitch_norm_deg": -6.8,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0040.jpg",
+     "screen_px": [
+      1376.0,
+      992.0
+     ],
+     "yaw_norm_deg": 19.05,
+     "pitch_norm_deg": -23.13,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0042.jpg",
+     "screen_px": [
+      593.0,
+      1033.0
+     ],
+     "yaw_norm_deg": -2.6,
+     "pitch_norm_deg": -25.82,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0080.jpg",
+     "screen_px": [
+      645.0,
+      991.0
+     ],
+     "yaw_norm_deg": 0.63,
+     "pitch_norm_deg": -24.09,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0090.jpg",
+     "screen_px": [
+      1568.0,
+      851.0
+     ],
+     "yaw_norm_deg": 23.24,
+     "pitch_norm_deg": -19.78,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0092.jpg",
+     "screen_px": [
+      1698.0,
+      172.0
+     ],
+     "yaw_norm_deg": 24.78,
+     "pitch_norm_deg": -3.48,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0097.jpg",
+     "screen_px": [
+      1469.0,
+      58.0
+     ],
+     "yaw_norm_deg": 19.49,
+     "pitch_norm_deg": -1.13,
+     "excluded": false
+    },
+    {
+     "image_path": "day02/0098.jpg",
+     "screen_px": [
+      1506.0,
+      119.0
+     ],
+     "yaw_norm_deg": 20.52,
+     "pitch_norm_deg": -2.51,
+     "excluded": false
+    },
+    {
+     "image_path": "day04/0363.jpg",
+     "screen_px": [
+      1605.0,
+      993.0
+     ],
+     "yaw_norm_deg": 21.48,
+     "pitch_norm_deg": -20.19,
+     "excluded": false
+    },
+    {
+     "image_path": "day04/0369.jpg",
+     "screen_px": [
+      1460.0,
+      283.0
+     ],
+     "yaw_norm_deg": 16.58,
+     "pitch_norm_deg": -5.97,
+     "excluded": false
+    },
+    {
+     "image_path": "day04/0377.jpg",
+     "screen_px": [
+      1807.0,
+      1028.0
+     ],
+     "yaw_norm_deg": 24.69,
+     "pitch_norm_deg": -20.38,
+     "excluded": false
+    },
+    {
+     "image_path": "day04/0396.jpg",
+     "screen_px": [
+      1640.0,
+      959.0
+     ],
+     "yaw_norm_deg": 22.19,
+     "pitch_norm_deg": -20.05,
+     "excluded": false
+    },
+    {
+     "image_path": "day04/0414.jpg",
+     "screen_px": [
+      1716.0,
+      428.0
+     ],
+     "yaw_norm_deg": 21.7,
+     "pitch_norm_deg": -8.74,
+     "excluded": false
+    },
+    {
+     "image_path": "day04/0437.jpg",
+     "screen_px": [
+      592.0,
+      1042.0
+     ],
+     "yaw_norm_deg": -3.31,
+     "pitch_norm_deg": -24.1,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0012.jpg",
+     "screen_px": [
+      1509.0,
+      49.0
+     ],
+     "yaw_norm_deg": 15.74,
+     "pitch_norm_deg": -1.0,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0055.jpg",
+     "screen_px": [
+      1724.0,
+      1042.0
+     ],
+     "yaw_norm_deg": 23.11,
+     "pitch_norm_deg": -21.68,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0065.jpg",
+     "screen_px": [
+      1313.0,
+      958.0
+     ],
+     "yaw_norm_deg": 16.2,
+     "pitch_norm_deg": -22.58,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0080.jpg",
+     "screen_px": [
+      1698.0,
+      685.0
+     ],
+     "yaw_norm_deg": 24.98,
+     "pitch_norm_deg": -14.77,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0117.jpg",
+     "screen_px": [
+      1052.0,
+      946.0
+     ],
+     "yaw_norm_deg": 8.23,
+     "pitch_norm_deg": -21.8,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0130.jpg",
+     "screen_px": [
+      1848.0,
+      160.0
+     ],
+     "yaw_norm_deg": 24.8,
+     "pitch_norm_deg": -2.85,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0156.jpg",
+     "screen_px": [
+      1899.0,
+      15.0
+     ],
+     "yaw_norm_deg": 26.39,
+     "pitch_norm_deg": -0.81,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0159.jpg",
+     "screen_px": [
+      1738.0,
+      485.0
+     ],
+     "yaw_norm_deg": 23.66,
+     "pitch_norm_deg": -11.09,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0169.jpg",
+     "screen_px": [
+      1767.0,
+      556.0
+     ],
+     "yaw_norm_deg": 24.53,
+     "pitch_norm_deg": -13.63,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0180.jpg",
+     "screen_px": [
+      388.0,
+      1050.0
+     ],
+     "yaw_norm_deg": -8.76,
+     "pitch_norm_deg": -23.98,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0209.jpg",
+     "screen_px": [
+      1826.0,
+      790.0
+     ],
+     "yaw_norm_deg": 26.96,
+     "pitch_norm_deg": -16.02,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0250.jpg",
+     "screen_px": [
+      1700.0,
+      870.0
+     ],
+     "yaw_norm_deg": 22.54,
+     "pitch_norm_deg": -15.68,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0258.jpg",
+     "screen_px": [
+      1866.0,
+      482.0
+     ],
+     "yaw_norm_deg": 24.31,
+     "pitch_norm_deg": -7.89,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0279.jpg",
+     "screen_px": [
+      1680.0,
+      738.0
+     ],
+     "yaw_norm_deg": 21.98,
+     "pitch_norm_deg": -15.23,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0280.jpg",
+     "screen_px": [
+      591.0,
+      1078.0
+     ],
+     "yaw_norm_deg": -2.2,
+     "pitch_norm_deg": -23.95,
+     "excluded": false
+    },
+    {
+     "image_path": "day06/0303.jpg",
+     "screen_px": [
+      1444.0,
+      443.0
+     ],
+     "yaw_norm_deg": 16.04,
+     "pitch_norm_deg": -7.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day07/0006.jpg",
+     "screen_px": [
+      1814.0,
+      266.0
+     ],
+     "yaw_norm_deg": 25.87,
+     "pitch_norm_deg": -5.04,
+     "excluded": false
+    },
+    {
+     "image_path": "day07/0010.jpg",
+     "screen_px": [
+      514.0,
+      919.0
+     ],
+     "yaw_norm_deg": -3.0,
+     "pitch_norm_deg": -21.15,
+     "excluded": false
+    },
+    {
+     "image_path": "day07/0029.jpg",
+     "screen_px": [
+      1857.0,
+      887.0
+     ],
+     "yaw_norm_deg": 27.68,
+     "pitch_norm_deg": -18.26,
+     "excluded": false
+    },
+    {
+     "image_path": "day07/0034.jpg",
+     "screen_px": [
+      1297.0,
+      974.0
+     ],
+     "yaw_norm_deg": 15.95,
+     "pitch_norm_deg": -22.19,
+     "excluded": false
+    },
+    {
+     "image_path": "day07/0036.jpg",
+     "screen_px": [
+      467.0,
+      958.0
+     ],
+     "yaw_norm_deg": -4.88,
+     "pitch_norm_deg": -22.95,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0005.jpg",
+     "screen_px": [
+      1659.0,
+      336.0
+     ],
+     "yaw_norm_deg": 18.04,
+     "pitch_norm_deg": -6.3,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0010.jpg",
+     "screen_px": [
+      854.0,
+      905.0
+     ],
+     "yaw_norm_deg": 2.82,
+     "pitch_norm_deg": -17.45,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0015.jpg",
+     "screen_px": [
+      1606.0,
+      835.0
+     ],
+     "yaw_norm_deg": 17.23,
+     "pitch_norm_deg": -15.75,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0018.jpg",
+     "screen_px": [
+      1823.0,
+      501.0
+     ],
+     "yaw_norm_deg": 21.41,
+     "pitch_norm_deg": -9.37,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0023.jpg",
+     "screen_px": [
+      1795.0,
+      406.0
+     ],
+     "yaw_norm_deg": 20.99,
+     "pitch_norm_deg": -7.4,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0035.jpg",
+     "screen_px": [
+      960.0,
+      964.0
+     ],
+     "yaw_norm_deg": 5.97,
+     "pitch_norm_deg": -18.51,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0047.jpg",
+     "screen_px": [
+      1133.0,
+      977.0
+     ],
+     "yaw_norm_deg": 8.39,
+     "pitch_norm_deg": -18.51,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0062.jpg",
+     "screen_px": [
+      1663.0,
+      805.0
+     ],
+     "yaw_norm_deg": 19.52,
+     "pitch_norm_deg": -15.44,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0089.jpg",
+     "screen_px": [
+      1555.0,
+      797.0
+     ],
+     "yaw_norm_deg": 17.67,
+     "pitch_norm_deg": -15.14,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0091.jpg",
+     "screen_px": [
+      1481.0,
+      729.0
+     ],
+     "yaw_norm_deg": 16.05,
+     "pitch_norm_deg": -13.82,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0093.jpg",
+     "screen_px": [
+      1451.0,
+      146.0
+     ],
+     "yaw_norm_deg": 14.77,
+     "pitch_norm_deg": -2.87,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0094.jpg",
+     "screen_px": [
+      1658.0,
+      64.0
+     ],
+     "yaw_norm_deg": 18.44,
+     "pitch_norm_deg": -0.94,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0109.jpg",
+     "screen_px": [
+      1827.0,
+      507.0
+     ],
+     "yaw_norm_deg": 22.59,
+     "pitch_norm_deg": -9.95,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0145.jpg",
+     "screen_px": [
+      1373.0,
+      1024.0
+     ],
+     "yaw_norm_deg": 14.61,
+     "pitch_norm_deg": -20.77,
+     "excluded": false
+    },
+    {
+     "image_path": "day11/0148.jpg",
+     "screen_px": [
+      1537.0,
+      897.0
+     ],
+     "yaw_norm_deg": 17.9,
+     "pitch_norm_deg": -18.08,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0153.jpg",
+     "screen_px": [
+      1454.0,
+      499.0
+     ],
+     "yaw_norm_deg": 14.53,
+     "pitch_norm_deg": -10.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0163.jpg",
+     "screen_px": [
+      1716.0,
+      967.0
+     ],
+     "yaw_norm_deg": 20.57,
+     "pitch_norm_deg": -19.37,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0167.jpg",
+     "screen_px": [
+      617.0,
+      966.0
+     ],
+     "yaw_norm_deg": -1.96,
+     "pitch_norm_deg": -19.94,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0187.jpg",
+     "screen_px": [
+      1691.0,
+      654.0
+     ],
+     "yaw_norm_deg": 20.88,
+     "pitch_norm_deg": -13.08,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0198.jpg",
+     "screen_px": [
+      1798.0,
+      1012.0
+     ],
+     "yaw_norm_deg": 23.4,
+     "pitch_norm_deg": -19.86,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0202.jpg",
+     "screen_px": [
+      1519.0,
+      871.0
+     ],
+     "yaw_norm_deg": 17.79,
+     "pitch_norm_deg": -19.27,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0213.jpg",
+     "screen_px": [
+      1876.0,
+      424.0
+     ],
+     "yaw_norm_deg": 25.57,
+     "pitch_norm_deg": -9.65,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0218.jpg",
+     "screen_px": [
+      1496.0,
+      556.0
+     ],
+     "yaw_norm_deg": 17.91,
+     "pitch_norm_deg": -12.87,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0220.jpg",
+     "screen_px": [
+      1618.0,
+      158.0
+     ],
+     "yaw_norm_deg": 16.37,
+     "pitch_norm_deg": -4.63,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0226.jpg",
+     "screen_px": [
+      140.0,
+      998.0
+     ],
+     "yaw_norm_deg": -11.87,
+     "pitch_norm_deg": -20.25,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0282.jpg",
+     "screen_px": [
+      1856.0,
+      179.0
+     ],
+     "yaw_norm_deg": 23.41,
+     "pitch_norm_deg": -2.8,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0289.jpg",
+     "screen_px": [
+      1640.0,
+      511.0
+     ],
+     "yaw_norm_deg": 19.85,
+     "pitch_norm_deg": -9.79,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0310.jpg",
+     "screen_px": [
+      1720.0,
+      308.0
+     ],
+     "yaw_norm_deg": 15.46,
+     "pitch_norm_deg": -5.04,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0351.jpg",
+     "screen_px": [
+      1536.0,
+      364.0
+     ],
+     "yaw_norm_deg": 17.05,
+     "pitch_norm_deg": -6.89,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0353.jpg",
+     "screen_px": [
+      1611.0,
+      112.0
+     ],
+     "yaw_norm_deg": 18.22,
+     "pitch_norm_deg": -1.84,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0369.jpg",
+     "screen_px": [
+      1456.0,
+      665.0
+     ],
+     "yaw_norm_deg": 16.18,
+     "pitch_norm_deg": -14.61,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0372.jpg",
+     "screen_px": [
+      1622.0,
+      337.0
+     ],
+     "yaw_norm_deg": 19.3,
+     "pitch_norm_deg": -7.55,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0373.jpg",
+     "screen_px": [
+      1514.0,
+      422.0
+     ],
+     "yaw_norm_deg": 17.27,
+     "pitch_norm_deg": -9.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0382.jpg",
+     "screen_px": [
+      1906.0,
+      927.0
+     ],
+     "yaw_norm_deg": 26.03,
+     "pitch_norm_deg": -18.16,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0389.jpg",
+     "screen_px": [
+      1512.0,
+      10.0
+     ],
+     "yaw_norm_deg": 17.66,
+     "pitch_norm_deg": 0.12,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0424.jpg",
+     "screen_px": [
+      1530.0,
+      99.0
+     ],
+     "yaw_norm_deg": 17.04,
+     "pitch_norm_deg": -2.38,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0431.jpg",
+     "screen_px": [
+      1620.0,
+      100.0
+     ],
+     "yaw_norm_deg": 18.81,
+     "pitch_norm_deg": -2.18,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0472.jpg",
+     "screen_px": [
+      1827.0,
+      1063.0
+     ],
+     "yaw_norm_deg": 24.96,
+     "pitch_norm_deg": -21.76,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0474.jpg",
+     "screen_px": [
+      1645.0,
+      934.0
+     ],
+     "yaw_norm_deg": 20.4,
+     "pitch_norm_deg": -19.51,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0497.jpg",
+     "screen_px": [
+      889.0,
+      925.0
+     ],
+     "yaw_norm_deg": 3.78,
+     "pitch_norm_deg": -19.24,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0505.jpg",
+     "screen_px": [
+      618.0,
+      1035.0
+     ],
+     "yaw_norm_deg": -1.28,
+     "pitch_norm_deg": -17.45,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0506.jpg",
+     "screen_px": [
+      404.0,
+      986.0
+     ],
+     "yaw_norm_deg": -4.68,
+     "pitch_norm_deg": -16.68,
+     "excluded": false
+    },
+    {
+     "image_path": "day12/0554.jpg",
+     "screen_px": [
+      180.0,
+      910.0
+     ],
+     "yaw_norm_deg": -9.54,
+     "pitch_norm_deg": -17.85,
+     "excluded": false
+    },
+    {
+     "image_path": "day13/0009.jpg",
+     "screen_px": [
+      1777.0,
+      192.0
+     ],
+     "yaw_norm_deg": 20.24,
+     "pitch_norm_deg": -3.93,
+     "excluded": false
+    },
+    {
+     "image_path": "day13/0030.jpg",
+     "screen_px": [
+      1850.0,
+      846.0
+     ],
+     "yaw_norm_deg": 23.11,
+     "pitch_norm_deg": -16.27,
+     "excluded": false
+    },
+    {
+     "image_path": "day13/0036.jpg",
+     "screen_px": [
+      1513.0,
+      470.0
+     ],
+     "yaw_norm_deg": 16.3,
+     "pitch_norm_deg": -9.57,
+     "excluded": false
+    },
+    {
+     "image_path": "day13/0061.jpg",
+     "screen_px": [
+      1844.0,
+      286.0
+     ],
+     "yaw_norm_deg": 23.71,
+     "pitch_norm_deg": -5.69,
+     "excluded": false
+    },
+    {
+     "image_path": "day13/0072.jpg",
+     "screen_px": [
+      1570.0,
+      701.0
+     ],
+     "yaw_norm_deg": 18.52,
+     "pitch_norm_deg": -13.96,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0039.jpg",
+     "screen_px": [
+      1558.0,
+      839.0
+     ],
+     "yaw_norm_deg": 16.37,
+     "pitch_norm_deg": -14.53,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0049.jpg",
+     "screen_px": [
+      1733.0,
+      664.0
+     ],
+     "yaw_norm_deg": 20.61,
+     "pitch_norm_deg": -12.47,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0052.jpg",
+     "screen_px": [
+      842.0,
+      1041.0
+     ],
+     "yaw_norm_deg": 3.97,
+     "pitch_norm_deg": -20.95,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0054.jpg",
+     "screen_px": [
+      1796.0,
+      813.0
+     ],
+     "yaw_norm_deg": 22.73,
+     "pitch_norm_deg": -14.53,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0060.jpg",
+     "screen_px": [
+      1493.0,
+      797.0
+     ],
+     "yaw_norm_deg": 16.3,
+     "pitch_norm_deg": -15.11,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0064.jpg",
+     "screen_px": [
+      1507.0,
+      168.0
+     ],
+     "yaw_norm_deg": 16.23,
+     "pitch_norm_deg": -3.09,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0078.jpg",
+     "screen_px": [
+      726.0,
+      921.0
+     ],
+     "yaw_norm_deg": 2.07,
+     "pitch_norm_deg": -20.01,
+     "excluded": false
+    },
+    {
+     "image_path": "day14/0116.jpg",
+     "screen_px": [
+      1620.0,
+      500.0
+     ],
+     "yaw_norm_deg": 19.18,
+     "pitch_norm_deg": -10.58,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0007.jpg",
+     "screen_px": [
+      737.0,
+      910.0
+     ],
+     "yaw_norm_deg": 1.69,
+     "pitch_norm_deg": -20.69,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0028.jpg",
+     "screen_px": [
+      292.0,
+      1016.0
+     ],
+     "yaw_norm_deg": -6.55,
+     "pitch_norm_deg": -19.53,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0041.jpg",
+     "screen_px": [
+      1803.0,
+      1041.0
+     ],
+     "yaw_norm_deg": 21.85,
+     "pitch_norm_deg": -17.42,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0043.jpg",
+     "screen_px": [
+      1664.0,
+      870.0
+     ],
+     "yaw_norm_deg": 19.14,
+     "pitch_norm_deg": -15.27,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0077.jpg",
+     "screen_px": [
+      1704.0,
+      946.0
+     ],
+     "yaw_norm_deg": 22.57,
+     "pitch_norm_deg": -19.36,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0082.jpg",
+     "screen_px": [
+      964.0,
+      976.0
+     ],
+     "yaw_norm_deg": 4.26,
+     "pitch_norm_deg": -17.19,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0093.jpg",
+     "screen_px": [
+      1569.0,
+      181.0
+     ],
+     "yaw_norm_deg": 15.63,
+     "pitch_norm_deg": -4.59,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0094.jpg",
+     "screen_px": [
+      1546.0,
+      364.0
+     ],
+     "yaw_norm_deg": 15.05,
+     "pitch_norm_deg": -7.81,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0140.jpg",
+     "screen_px": [
+      1614.0,
+      775.0
+     ],
+     "yaw_norm_deg": 17.69,
+     "pitch_norm_deg": -14.81,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0142.jpg",
+     "screen_px": [
+      1118.0,
+      1013.0
+     ],
+     "yaw_norm_deg": 7.99,
+     "pitch_norm_deg": -19.03,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0164.jpg",
+     "screen_px": [
+      1778.0,
+      669.0
+     ],
+     "yaw_norm_deg": 20.8,
+     "pitch_norm_deg": -12.6,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0180.jpg",
+     "screen_px": [
+      1897.0,
+      264.0
+     ],
+     "yaw_norm_deg": 23.5,
+     "pitch_norm_deg": -5.58,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0183.jpg",
+     "screen_px": [
+      1810.0,
+      779.0
+     ],
+     "yaw_norm_deg": 18.31,
+     "pitch_norm_deg": -12.52,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0215.jpg",
+     "screen_px": [
+      1281.0,
+      1014.0
+     ],
+     "yaw_norm_deg": 12.51,
+     "pitch_norm_deg": -20.68,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0220.jpg",
+     "screen_px": [
+      1453.0,
+      101.0
+     ],
+     "yaw_norm_deg": 16.22,
+     "pitch_norm_deg": -2.6,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0244.jpg",
+     "screen_px": [
+      1896.0,
+      610.0
+     ],
+     "yaw_norm_deg": 24.76,
+     "pitch_norm_deg": -10.57,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0257.jpg",
+     "screen_px": [
+      1831.0,
+      181.0
+     ],
+     "yaw_norm_deg": 22.7,
+     "pitch_norm_deg": -3.13,
+     "excluded": false
+    },
+    {
+     "image_path": "day15/0260.jpg",
+     "screen_px": [
+      971.0,
+      903.0
+     ],
+     "yaw_norm_deg": 6.91,
+     "pitch_norm_deg": -18.18,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0026.jpg",
+     "screen_px": [
+      1588.0,
+      583.0
+     ],
+     "yaw_norm_deg": 17.79,
+     "pitch_norm_deg": -11.51,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0035.jpg",
+     "screen_px": [
+      1501.0,
+      893.0
+     ],
+     "yaw_norm_deg": 17.14,
+     "pitch_norm_deg": -17.63,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0037.jpg",
+     "screen_px": [
+      1721.0,
+      104.0
+     ],
+     "yaw_norm_deg": 20.32,
+     "pitch_norm_deg": -1.98,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0051.jpg",
+     "screen_px": [
+      1450.0,
+      261.0
+     ],
+     "yaw_norm_deg": 14.73,
+     "pitch_norm_deg": -5.17,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0056.jpg",
+     "screen_px": [
+      1641.0,
+      921.0
+     ],
+     "yaw_norm_deg": 18.69,
+     "pitch_norm_deg": -16.92,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0086.jpg",
+     "screen_px": [
+      1296.0,
+      1057.0
+     ],
+     "yaw_norm_deg": 12.27,
+     "pitch_norm_deg": -18.99,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0094.jpg",
+     "screen_px": [
+      1112.0,
+      1017.0
+     ],
+     "yaw_norm_deg": 9.3,
+     "pitch_norm_deg": -18.93,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0097.jpg",
+     "screen_px": [
+      1897.0,
+      948.0
+     ],
+     "yaw_norm_deg": 23.2,
+     "pitch_norm_deg": -15.89,
+     "excluded": false
+    },
+    {
+     "image_path": "day17/0134.jpg",
+     "screen_px": [
+      1577.0,
+      311.0
+     ],
+     "yaw_norm_deg": 17.12,
+     "pitch_norm_deg": -6.37,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0043.jpg",
+     "screen_px": [
+      1187.0,
+      1043.0
+     ],
+     "yaw_norm_deg": 9.39,
+     "pitch_norm_deg": -20.24,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0068.jpg",
+     "screen_px": [
+      1511.0,
+      536.0
+     ],
+     "yaw_norm_deg": 12.88,
+     "pitch_norm_deg": -11.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0072.jpg",
+     "screen_px": [
+      1293.0,
+      941.0
+     ],
+     "yaw_norm_deg": 8.15,
+     "pitch_norm_deg": -19.39,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0089.jpg",
+     "screen_px": [
+      1583.0,
+      146.0
+     ],
+     "yaw_norm_deg": 17.2,
+     "pitch_norm_deg": -4.11,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0103.jpg",
+     "screen_px": [
+      1568.0,
+      296.0
+     ],
+     "yaw_norm_deg": 16.76,
+     "pitch_norm_deg": -7.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0138.jpg",
+     "screen_px": [
+      389.0,
+      1052.0
+     ],
+     "yaw_norm_deg": -5.64,
+     "pitch_norm_deg": -20.48,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0158.jpg",
+     "screen_px": [
+      1841.0,
+      834.0
+     ],
+     "yaw_norm_deg": 23.21,
+     "pitch_norm_deg": -17.07,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0168.jpg",
+     "screen_px": [
+      1676.0,
+      583.0
+     ],
+     "yaw_norm_deg": 19.62,
+     "pitch_norm_deg": -11.88,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0176.jpg",
+     "screen_px": [
+      1610.0,
+      143.0
+     ],
+     "yaw_norm_deg": 18.42,
+     "pitch_norm_deg": -2.87,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0185.jpg",
+     "screen_px": [
+      1709.0,
+      257.0
+     ],
+     "yaw_norm_deg": 20.31,
+     "pitch_norm_deg": -5.2,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0212.jpg",
+     "screen_px": [
+      1121.0,
+      952.0
+     ],
+     "yaw_norm_deg": 9.26,
+     "pitch_norm_deg": -19.23,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0220.jpg",
+     "screen_px": [
+      1840.0,
+      299.0
+     ],
+     "yaw_norm_deg": 22.49,
+     "pitch_norm_deg": -5.49,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0244.jpg",
+     "screen_px": [
+      1664.0,
+      885.0
+     ],
+     "yaw_norm_deg": 19.54,
+     "pitch_norm_deg": -18.16,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0313.jpg",
+     "screen_px": [
+      1602.0,
+      672.0
+     ],
+     "yaw_norm_deg": 18.73,
+     "pitch_norm_deg": -14.77,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0320.jpg",
+     "screen_px": [
+      1030.0,
+      1037.0
+     ],
+     "yaw_norm_deg": 6.6,
+     "pitch_norm_deg": -22.51,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0342.jpg",
+     "screen_px": [
+      1861.0,
+      1062.0
+     ],
+     "yaw_norm_deg": 27.3,
+     "pitch_norm_deg": -25.03,
+     "excluded": false
+    },
+    {
+     "image_path": "day19/0344.jpg",
+     "screen_px": [
+      474.0,
+      994.0
+     ],
+     "yaw_norm_deg": -5.96,
+     "pitch_norm_deg": -24.76,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0019.jpg",
+     "screen_px": [
+      1456.0,
+      514.0
+     ],
+     "yaw_norm_deg": 14.79,
+     "pitch_norm_deg": -10.12,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0023.jpg",
+     "screen_px": [
+      1652.0,
+      429.0
+     ],
+     "yaw_norm_deg": 18.76,
+     "pitch_norm_deg": -8.56,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0029.jpg",
+     "screen_px": [
+      1712.0,
+      137.0
+     ],
+     "yaw_norm_deg": 18.91,
+     "pitch_norm_deg": -1.8,
+     "excluded": false
+    },
+    {
+     "image_path": "day21/0051.jpg",
+     "screen_px": [
+      1642.0,
+      762.0
+     ],
+     "yaw_norm_deg": 16.18,
+     "pitch_norm_deg": -11.63,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0020.jpg",
+     "screen_px": [
+      1607.0,
+      128.0
+     ],
+     "yaw_norm_deg": 19.87,
+     "pitch_norm_deg": -2.98,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0040.jpg",
+     "screen_px": [
+      1874.0,
+      941.0
+     ],
+     "yaw_norm_deg": 20.95,
+     "pitch_norm_deg": -13.48,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0043.jpg",
+     "screen_px": [
+      1642.0,
+      585.0
+     ],
+     "yaw_norm_deg": 16.76,
+     "pitch_norm_deg": -10.12,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0061.jpg",
+     "screen_px": [
+      676.0,
+      927.0
+     ],
+     "yaw_norm_deg": -0.14,
+     "pitch_norm_deg": -15.98,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0063.jpg",
+     "screen_px": [
+      1883.0,
+      16.0
+     ],
+     "yaw_norm_deg": 19.76,
+     "pitch_norm_deg": -0.81,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0066.jpg",
+     "screen_px": [
+      737.0,
+      1028.0
+     ],
+     "yaw_norm_deg": 0.67,
+     "pitch_norm_deg": -17.49,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0079.jpg",
+     "screen_px": [
+      1562.0,
+      777.0
+     ],
+     "yaw_norm_deg": 14.75,
+     "pitch_norm_deg": -13.02,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0081.jpg",
+     "screen_px": [
+      1901.0,
+      133.0
+     ],
+     "yaw_norm_deg": 21.58,
+     "pitch_norm_deg": -2.73,
+     "excluded": false
+    },
+    {
+     "image_path": "day23/0087.jpg",
+     "screen_px": [
+      1331.0,
+      1010.0
+     ],
+     "yaw_norm_deg": 11.62,
+     "pitch_norm_deg": -17.9,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0017.jpg",
+     "screen_px": [
+      1626.0,
+      596.0
+     ],
+     "yaw_norm_deg": 15.81,
+     "pitch_norm_deg": -9.81,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0029.jpg",
+     "screen_px": [
+      1747.0,
+      17.0
+     ],
+     "yaw_norm_deg": 20.06,
+     "pitch_norm_deg": -0.79,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0038.jpg",
+     "screen_px": [
+      1885.0,
+      579.0
+     ],
+     "yaw_norm_deg": 22.63,
+     "pitch_norm_deg": -11.13,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0040.jpg",
+     "screen_px": [
+      106.0,
+      1054.0
+     ],
+     "yaw_norm_deg": -11.84,
+     "pitch_norm_deg": -20.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0045.jpg",
+     "screen_px": [
+      1466.0,
+      388.0
+     ],
+     "yaw_norm_deg": 13.94,
+     "pitch_norm_deg": -7.42,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0049.jpg",
+     "screen_px": [
+      1538.0,
+      316.0
+     ],
+     "yaw_norm_deg": 15.4,
+     "pitch_norm_deg": -6.26,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0060.jpg",
+     "screen_px": [
+      1878.0,
+      750.0
+     ],
+     "yaw_norm_deg": 20.79,
+     "pitch_norm_deg": -13.52,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0063.jpg",
+     "screen_px": [
+      1459.0,
+      267.0
+     ],
+     "yaw_norm_deg": 15.13,
+     "pitch_norm_deg": -5.16,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0088.jpg",
+     "screen_px": [
+      1815.0,
+      824.0
+     ],
+     "yaw_norm_deg": 20.7,
+     "pitch_norm_deg": -15.53,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0171.jpg",
+     "screen_px": [
+      1877.0,
+      727.0
+     ],
+     "yaw_norm_deg": 22.07,
+     "pitch_norm_deg": -15.12,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0226.jpg",
+     "screen_px": [
+      445.0,
+      935.0
+     ],
+     "yaw_norm_deg": -5.41,
+     "pitch_norm_deg": -19.19,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0255.jpg",
+     "screen_px": [
+      614.0,
+      1046.0
+     ],
+     "yaw_norm_deg": -0.85,
+     "pitch_norm_deg": -17.31,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0256.jpg",
+     "screen_px": [
+      1559.0,
+      562.0
+     ],
+     "yaw_norm_deg": 14.54,
+     "pitch_norm_deg": -8.81,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0259.jpg",
+     "screen_px": [
+      962.0,
+      981.0
+     ],
+     "yaw_norm_deg": 4.68,
+     "pitch_norm_deg": -15.82,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0329.jpg",
+     "screen_px": [
+      1856.0,
+      516.0
+     ],
+     "yaw_norm_deg": 23.55,
+     "pitch_norm_deg": -10.89,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0353.jpg",
+     "screen_px": [
+      1521.0,
+      247.0
+     ],
+     "yaw_norm_deg": 13.82,
+     "pitch_norm_deg": -4.35,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0380.jpg",
+     "screen_px": [
+      449.0,
+      926.0
+     ],
+     "yaw_norm_deg": -4.28,
+     "pitch_norm_deg": -14.67,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0381.jpg",
+     "screen_px": [
+      1651.0,
+      1025.0
+     ],
+     "yaw_norm_deg": 14.62,
+     "pitch_norm_deg": -15.71,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0439.jpg",
+     "screen_px": [
+      1569.0,
+      224.0
+     ],
+     "yaw_norm_deg": 12.62,
+     "pitch_norm_deg": -6.2,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0448.jpg",
+     "screen_px": [
+      604.0,
+      958.0
+     ],
+     "yaw_norm_deg": -2.31,
+     "pitch_norm_deg": -14.89,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0451.jpg",
+     "screen_px": [
+      1557.0,
+      1045.0
+     ],
+     "yaw_norm_deg": 12.7,
+     "pitch_norm_deg": -16.18,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0465.jpg",
+     "screen_px": [
+      1889.0,
+      1032.0
+     ],
+     "yaw_norm_deg": 18.72,
+     "pitch_norm_deg": -15.5,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0469.jpg",
+     "screen_px": [
+      1718.0,
+      218.0
+     ],
+     "yaw_norm_deg": 15.66,
+     "pitch_norm_deg": -3.9,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0484.jpg",
+     "screen_px": [
+      1812.0,
+      724.0
+     ],
+     "yaw_norm_deg": 16.07,
+     "pitch_norm_deg": -10.4,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0490.jpg",
+     "screen_px": [
+      1906.0,
+      655.0
+     ],
+     "yaw_norm_deg": 17.46,
+     "pitch_norm_deg": -9.28,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0494.jpg",
+     "screen_px": [
+      1539.0,
+      158.0
+     ],
+     "yaw_norm_deg": 12.13,
+     "pitch_norm_deg": -2.77,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0496.jpg",
+     "screen_px": [
+      1586.0,
+      504.0
+     ],
+     "yaw_norm_deg": 12.93,
+     "pitch_norm_deg": -7.77,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0498.jpg",
+     "screen_px": [
+      193.0,
+      1028.0
+     ],
+     "yaw_norm_deg": -7.6,
+     "pitch_norm_deg": -14.98,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0502.jpg",
+     "screen_px": [
+      1725.0,
+      569.0
+     ],
+     "yaw_norm_deg": 17.72,
+     "pitch_norm_deg": -10.85,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0522.jpg",
+     "screen_px": [
+      1760.0,
+      315.0
+     ],
+     "yaw_norm_deg": 17.65,
+     "pitch_norm_deg": -6.83,
+     "excluded": false
+    },
+    {
+     "image_path": "day38/0535.jpg",
+     "screen_px": [
+      25.0,
+      910.0
+     ],
+     "yaw_norm_deg": -12.34,
+     "pitch_norm_deg": -14.41,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0661.jpg",
+     "screen_px": [
+      336.0,
+      999.0
+     ],
+     "yaw_norm_deg": -6.89,
+     "pitch_norm_deg": -22.15,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0673.jpg",
+     "screen_px": [
+      1026.0,
+      1065.0
+     ],
+     "yaw_norm_deg": 9.82,
+     "pitch_norm_deg": -22.29,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0681.jpg",
+     "screen_px": [
+      1786.0,
+      561.0
+     ],
+     "yaw_norm_deg": 17.43,
+     "pitch_norm_deg": -10.04,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0699.jpg",
+     "screen_px": [
+      793.0,
+      1006.0
+     ],
+     "yaw_norm_deg": 1.83,
+     "pitch_norm_deg": -17.37,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0703.jpg",
+     "screen_px": [
+      760.0,
+      904.0
+     ],
+     "yaw_norm_deg": 0.65,
+     "pitch_norm_deg": -15.7,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0747.jpg",
+     "screen_px": [
+      758.0,
+      1023.0
+     ],
+     "yaw_norm_deg": 1.67,
+     "pitch_norm_deg": -21.28,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0799.jpg",
+     "screen_px": [
+      1657.0,
+      922.0
+     ],
+     "yaw_norm_deg": 20.59,
+     "pitch_norm_deg": -18.87,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0820.jpg",
+     "screen_px": [
+      381.0,
+      958.0
+     ],
+     "yaw_norm_deg": -7.33,
+     "pitch_norm_deg": -20.02,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0833.jpg",
+     "screen_px": [
+      607.0,
+      929.0
+     ],
+     "yaw_norm_deg": -3.11,
+     "pitch_norm_deg": -19.28,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0835.jpg",
+     "screen_px": [
+      1186.0,
+      966.0
+     ],
+     "yaw_norm_deg": 11.03,
+     "pitch_norm_deg": -20.11,
+     "excluded": false
+    },
+    {
+     "image_path": "day47/0844.jpg",
+     "screen_px": [
+      1679.0,
+      162.0
+     ],
+     "yaw_norm_deg": 20.48,
+     "pitch_norm_deg": -3.05,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0248.jpg",
+     "screen_px": [
+      1883.0,
+      928.0
+     ],
+     "yaw_norm_deg": 22.53,
+     "pitch_norm_deg": -16.15,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0266.jpg",
+     "screen_px": [
+      25.0,
+      1033.0
+     ],
+     "yaw_norm_deg": -11.14,
+     "pitch_norm_deg": -16.9,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0282.jpg",
+     "screen_px": [
+      1810.0,
+      1065.0
+     ],
+     "yaw_norm_deg": 21.74,
+     "pitch_norm_deg": -19.0,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0283.jpg",
+     "screen_px": [
+      1660.0,
+      844.0
+     ],
+     "yaw_norm_deg": 18.67,
+     "pitch_norm_deg": -15.55,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0298.jpg",
+     "screen_px": [
+      1780.0,
+      1079.0
+     ],
+     "yaw_norm_deg": 20.17,
+     "pitch_norm_deg": -17.68,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0333.jpg",
+     "screen_px": [
+      1768.0,
+      349.0
+     ],
+     "yaw_norm_deg": 18.79,
+     "pitch_norm_deg": -6.68,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0343.jpg",
+     "screen_px": [
+      1305.0,
+      1005.0
+     ],
+     "yaw_norm_deg": 9.76,
+     "pitch_norm_deg": -15.75,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0368.jpg",
+     "screen_px": [
+      1829.0,
+      820.0
+     ],
+     "yaw_norm_deg": 18.79,
+     "pitch_norm_deg": -12.82,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0371.jpg",
+     "screen_px": [
+      1711.0,
+      754.0
+     ],
+     "yaw_norm_deg": 16.94,
+     "pitch_norm_deg": -12.02,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0389.jpg",
+     "screen_px": [
+      1636.0,
+      508.0
+     ],
+     "yaw_norm_deg": 15.53,
+     "pitch_norm_deg": -9.34,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0403.jpg",
+     "screen_px": [
+      1508.0,
+      226.0
+     ],
+     "yaw_norm_deg": 17.61,
+     "pitch_norm_deg": -4.8,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0406.jpg",
+     "screen_px": [
+      1564.0,
+      663.0
+     ],
+     "yaw_norm_deg": 18.98,
+     "pitch_norm_deg": -14.7,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0426.jpg",
+     "screen_px": [
+      1806.0,
+      76.0
+     ],
+     "yaw_norm_deg": 22.66,
+     "pitch_norm_deg": -1.36,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0462.jpg",
+     "screen_px": [
+      1514.0,
+      705.0
+     ],
+     "yaw_norm_deg": 14.46,
+     "pitch_norm_deg": -11.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0474.jpg",
+     "screen_px": [
+      1086.0,
+      946.0
+     ],
+     "yaw_norm_deg": 7.21,
+     "pitch_norm_deg": -15.43,
+     "excluded": false
+    },
+    {
+     "image_path": "day50/0475.jpg",
+     "screen_px": [
+      373.0,
+      1012.0
+     ],
+     "yaw_norm_deg": -4.32,
+     "pitch_norm_deg": -17.42,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0333.jpg",
+     "screen_px": [
+      1696.0,
+      719.0
+     ],
+     "yaw_norm_deg": 14.42,
+     "pitch_norm_deg": -9.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0350.jpg",
+     "screen_px": [
+      1726.0,
+      15.0
+     ],
+     "yaw_norm_deg": 14.12,
+     "pitch_norm_deg": 1.19,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0369.jpg",
+     "screen_px": [
+      664.0,
+      1060.0
+     ],
+     "yaw_norm_deg": 0.5,
+     "pitch_norm_deg": -20.48,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0377.jpg",
+     "screen_px": [
+      347.0,
+      976.0
+     ],
+     "yaw_norm_deg": -6.39,
+     "pitch_norm_deg": -17.04,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0379.jpg",
+     "screen_px": [
+      1379.0,
+      1043.0
+     ],
+     "yaw_norm_deg": 12.06,
+     "pitch_norm_deg": -16.12,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0401.jpg",
+     "screen_px": [
+      412.0,
+      935.0
+     ],
+     "yaw_norm_deg": -4.73,
+     "pitch_norm_deg": -15.07,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0431.jpg",
+     "screen_px": [
+      1315.0,
+      1068.0
+     ],
+     "yaw_norm_deg": 12.92,
+     "pitch_norm_deg": -18.45,
+     "excluded": false
+    },
+    {
+     "image_path": "day55/0443.jpg",
+     "screen_px": [
+      1581.0,
+      59.0
+     ],
+     "yaw_norm_deg": 16.31,
+     "pitch_norm_deg": -1.22,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0002.jpg",
+     "screen_px": [
+      1723.0,
+      840.0
+     ],
+     "yaw_norm_deg": 16.64,
+     "pitch_norm_deg": -12.71,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0016.jpg",
+     "screen_px": [
+      1721.0,
+      180.0
+     ],
+     "yaw_norm_deg": 15.51,
+     "pitch_norm_deg": -2.59,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0017.jpg",
+     "screen_px": [
+      1699.0,
+      645.0
+     ],
+     "yaw_norm_deg": 15.34,
+     "pitch_norm_deg": -9.16,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0051.jpg",
+     "screen_px": [
+      1800.0,
+      300.0
+     ],
+     "yaw_norm_deg": 19.54,
+     "pitch_norm_deg": -5.94,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0058.jpg",
+     "screen_px": [
+      1711.0,
+      59.0
+     ],
+     "yaw_norm_deg": 17.05,
+     "pitch_norm_deg": -2.2,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0066.jpg",
+     "screen_px": [
+      1846.0,
+      913.0
+     ],
+     "yaw_norm_deg": 22.72,
+     "pitch_norm_deg": -18.12,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0076.jpg",
+     "screen_px": [
+      1261.0,
+      921.0
+     ],
+     "yaw_norm_deg": 12.19,
+     "pitch_norm_deg": -20.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0078.jpg",
+     "screen_px": [
+      767.0,
+      978.0
+     ],
+     "yaw_norm_deg": 0.59,
+     "pitch_norm_deg": -19.62,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0108.jpg",
+     "screen_px": [
+      1345.0,
+      904.0
+     ],
+     "yaw_norm_deg": 11.03,
+     "pitch_norm_deg": -15.16,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0118.jpg",
+     "screen_px": [
+      1792.0,
+      20.0
+     ],
+     "yaw_norm_deg": 17.93,
+     "pitch_norm_deg": -1.32,
+     "excluded": false
+    },
+    {
+     "image_path": "day56/0125.jpg",
+     "screen_px": [
+      1503.0,
+      513.0
+     ],
+     "yaw_norm_deg": 12.5,
+     "pitch_norm_deg": -8.32,
+     "excluded": false
+    }
+   ],
+   "resolution_hypothesis": {
+    "hypothesis": "on the affected days the screen ran at 1920x1080 while screenSize.mat records 1440x900",
+    "status": "supported, not confirmed",
+    "affected_days": 18,
+    "images_on_affected_days": 985,
+    "heavy_days_gt_20pct_off": 14,
+    "images_on_heavy_days": 588,
+    "off_screen_share_heavy_days": 0.318,
+    "expected_off_screen_share_if_uniform_on_1920x1080": 0.375,
+    "x_quartiles": {
+     "heavy_days": [
+      509.0,
+      944.0,
+      1399.0
+     ],
+     "clean_days": [
+      324.0,
+      668.0,
+      1043.0
+     ]
+    },
+    "y_quartiles": {
+     "heavy_days": [
+      260.0,
+      500.0,
+      762.0
+     ],
+     "clean_days": [
+      218.0,
+      438.0,
+      667.0
+     ]
+    },
+    "expected_scale_x_y": [
+     1.333,
+     1.2
+    ],
+    "max_on_clean_days": [
+     1438.0,
+     899.0
+    ],
+    "label_change_if_true_scale_were_1920x1080_deg": {
+     "affected_days": {
+      "n": 985,
+      "median": 4.78,
+      "p95": 8.65,
+      "max": 10.04
+     },
+     "heavy_days": {
+      "n": 588,
+      "median": 5.35,
+      "p95": 8.9,
+      "max": 10.04
+     },
+     "off_screen_rows": {
+      "n": 228,
+      "median": 7.47,
+      "p95": 9.58,
+      "max": 10.04
+     }
+    },
+    "note": "sensitivity estimate only; no label is corrected"
+   }
+  },
+  "p08": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 1438.0,
+   "screen_y_max": 899.0,
+   "off_screen": 0,
+   "rows": 2767
+  },
+  "p09": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 1439.0,
+   "screen_y_max": 899.0,
+   "off_screen": 0,
+   "rows": 2719
+  },
+  "p10": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 3035.0,
+   "screen_y_max": 1157.0,
+   "off_screen": 10,
+   "rows": 2194,
+   "off_screen_by_day": {
+    "day05": 10
+   },
+   "off_screen_images": [
+    {
+     "image_path": "day05/0003.jpg",
+     "screen_px": [
+      2325.0,
+      297.0
+     ],
+     "yaw_norm_deg": 34.32,
+     "pitch_norm_deg": -5.39,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0004.jpg",
+     "screen_px": [
+      928.0,
+      963.0
+     ],
+     "yaw_norm_deg": 5.47,
+     "pitch_norm_deg": -22.58,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0005.jpg",
+     "screen_px": [
+      2419.0,
+      153.0
+     ],
+     "yaw_norm_deg": 35.49,
+     "pitch_norm_deg": -2.29,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0006.jpg",
+     "screen_px": [
+      385.0,
+      981.0
+     ],
+     "yaw_norm_deg": -8.34,
+     "pitch_norm_deg": -23.48,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0011.jpg",
+     "screen_px": [
+      3035.0,
+      965.0
+     ],
+     "yaw_norm_deg": 43.44,
+     "pitch_norm_deg": -14.0,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0013.jpg",
+     "screen_px": [
+      1852.0,
+      467.0
+     ],
+     "yaw_norm_deg": 23.9,
+     "pitch_norm_deg": -9.2,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0014.jpg",
+     "screen_px": [
+      1604.0,
+      495.0
+     ],
+     "yaw_norm_deg": 19.08,
+     "pitch_norm_deg": -10.26,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0015.jpg",
+     "screen_px": [
+      2268.0,
+      1005.0
+     ],
+     "yaw_norm_deg": 32.09,
+     "pitch_norm_deg": -18.13,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0018.jpg",
+     "screen_px": [
+      14.0,
+      1157.0
+     ],
+     "yaw_norm_deg": -17.33,
+     "pitch_norm_deg": -24.01,
+     "excluded": false
+    },
+    {
+     "image_path": "day05/0019.jpg",
+     "screen_px": [
+      1543.0,
+      205.0
+     ],
+     "yaw_norm_deg": 17.34,
+     "pitch_norm_deg": -4.72,
+     "excluded": false
+    }
+   ]
+  },
+  "p11": {
+   "screen_px": [
+    1280,
+    800
+   ],
+   "screen_x_max": 1279.0,
+   "screen_y_max": 799.0,
+   "off_screen": 0,
+   "rows": 2262
+  },
+  "p12": {
+   "screen_px": [
+    1280,
+    800
+   ],
+   "screen_x_max": 1278.0,
+   "screen_y_max": 798.0,
+   "off_screen": 0,
+   "rows": 1601
+  },
+  "p13": {
+   "screen_px": [
+    1280,
+    800
+   ],
+   "screen_x_max": 1279.0,
+   "screen_y_max": 799.0,
+   "off_screen": 0,
+   "rows": 1498
+  },
+  "p14": {
+   "screen_px": [
+    1440,
+    900
+   ],
+   "screen_x_max": 1438.0,
+   "screen_y_max": 899.0,
+   "off_screen": 0,
+   "rows": 1500
+  }
+ },
+ "status": "open: needs a project-owner decision; nothing excluded, flagged or changed"
+}

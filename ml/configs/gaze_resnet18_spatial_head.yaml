@@ -1,0 +1,37 @@
+# RUN 2 of the revised, compute-reduced gaze method (approved 2026-12-24):
+# frozen ImageNet ResNet-18, cached 512x7x7 layer4 maps (before average pooling), small
+# spatial head. Deviations: documentation/GAZE_FROZEN_HEAD_METHOD.md, Run 2.
+# The approved gaze_resnet18.yaml and Run 1's gaze_resnet18_frozen_head.yaml are unchanged.
+# Read by mba_ml.training.gaze_spatial_head.
+backbone: resnet18        # torchvision IMAGENET1K_V1, frozen, eval() (BatchNorm frozen)
+image_size: 224
+extract_device: mps
+extract_batch_size: 128
+map_dtype: float16
+head_device: mps          # falls back to cpu
+epochs: 50
+early_stopping_patience: 5
+batch_size: 256
+learning_rate: 0.001
+loss: l1                  # degrees
+seed: 13
+augmentation: none
+# Pilot (fixed before any pilot result): folds 0, 5 and 10 (every fifth fold from 0),
+# validation angular error only, no test predictions. Gate: mean validation error at least
+# 1.0 deg below the mean validation baseline.
+pilot_folds: [0, 5, 10]
+pilot_gate_deg: 1.0
+pilot_heads:
+  H1: {conv_channels: 64, spatial_dropout: 0.1, dropout: 0.3, hidden: 64, weight_decay: 0.01}
+  H2: {conv_channels: 32, spatial_dropout: 0.2, dropout: 0.5, hidden: 64, weight_decay: 0.05}
+  H3: {conv_channels: 128, spatial_dropout: 0.1, dropout: 0.3, hidden: 64, weight_decay: 0.01}
+# Chosen head for the full LOPO, frozen 2026-12-24 from the pilot (runs/gaze_estimator_spatial_head/
+# pilot/pilot.json): H1, lowest mean validation error 8.156 deg vs validation baseline 10.416 deg.
+head: {conv_channels: 64, spatial_dropout: 0.1, dropout: 0.3, hidden: 64, weight_decay: 0.01}
+crops_dir: processed/eye/mpiifacegaze
+features_dir: processed/eye/mpiifacegaze_maps_resnet18_layer4
+run1_features_dir: processed/eye/mpiifacegaze_features_resnet18
+runs_dir: runs/gaze_estimator_spatial_head
+split_path: data/splits/eye/mpiifacegaze_lopo.json
+exclusions_path: data/metadata/mpiifacegaze_exclusions.json
+decisions_path: data/metadata/mpiifacegaze_decisions.json

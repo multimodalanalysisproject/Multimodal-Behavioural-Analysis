@@ -1,0 +1,37 @@
+{
+  "counts": {
+    "minor": 2,
+    "moderate": 8,
+    "severe": 3
+  },
+  "dataset": "mpiifacegaze",
+  "decision": "V8 (MPIIFACEGAZE_REVIEW_DECISIONS.md)",
+  "flagged": {
+    "p07": {
+      "day18/0124.jpg": "severe"
+    },
+    "p08": {
+      "day07/0115.jpg": "moderate",
+      "day10/0288.jpg": "moderate",
+      "day19/0034.jpg": "moderate",
+      "day21/0081.jpg": "severe",
+      "day22/0319.jpg": "moderate",
+      "day23/0053.jpg": "moderate",
+      "day26/0023.jpg": "moderate",
+      "day39/0217.jpg": "moderate",
+      "day46/0056.jpg": "moderate"
+    },
+    "p10": {
+      "day08/0058.jpg": "severe"
+    },
+    "p12": {
+      "day05/0356.jpg": "minor"
+    },
+    "p13": {
+      "day10/0125.jpg": "minor"
+    }
+  },
+  "generated": "2026-12-21",
+  "mouth_coincident_px": 3.0,
+  "rule": "severe: eye corners not strictly x-ordered or mouth not below eyes; minor: mouth corners within 3 px in x; moderate: mouth x-order opposite to eyes; precedence severe > minor > moderate"
+}
