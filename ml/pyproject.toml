@@ -16,6 +16,8 @@ dependencies = [
     "librosa",
     "soundfile",
     "pyyaml",
+    "noisereduce",
+    "soxr",
 ]
 
 [build-system]

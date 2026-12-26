@@ -134,6 +134,8 @@ Exact versions are pinned in `uv.lock` (Python) and `frontend/package-lock.json`
 | mediapipe | 1.4.0 | ml | Face and landmark detection (brings opencv-contrib-python 5.1.0, matplotlib 3.11.2, sounddevice, absl-py, flatbuffers as its own dependencies) |
 | librosa | 1.0.1 | ml | Audio features (brings numba 0.68.1) |
 | soundfile | 0.14.0 | ml | WAV reading and writing |
+| soxr | 1.2.0 | ml | Resampling (added in Phase 5; already installed by librosa) |
+| noisereduce | 3.0.3 | ml | Optional noise reduction, TD-15 (added in Phase 5; brings tqdm 4.70.2) |
 | pyyaml | 6.0.5 | ml | Experiment configs |
 | pytest / pytest-asyncio | 9.2.0 / 1.5.0 | dev | Tests |
 | httpx | 0.29.0 | dev | FastAPI TestClient transport |
