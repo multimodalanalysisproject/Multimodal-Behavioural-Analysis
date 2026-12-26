@@ -1,0 +1,6906 @@
+{
+  "dataset": "multi_tpc",
+  "check": "A5 gaze-to-audio alignment",
+  "created_at": "2026-12-21T19:58:56",
+  "criteria": {
+    "date": "2026-12-21",
+    "fps": 60,
+    "search_s": 130.0,
+    "window_s": 120.0,
+    "window_step_s": 60.0,
+    "min_overlap": 0.8,
+    "background_exclusion_s": 10.0,
+    "min_class_s": 10.0,
+    "clear_min_ratio": 1.5,
+    "a5a_warn_s": 0.1,
+    "a5a_exclude_s": 0.5,
+    "min_clear_window_share": 0.8,
+    "a5b_max_reference_lag_s": 2.0,
+    "a5b_max_deviation_s": 0.5,
+    "min_speech_s": 10.0,
+    "negative_controls": [
+      "02-11-2022_S2"
+    ],
+    "lag_sign": "gaze frame = reference frame + lag"
+  },
+  "criteria_sha256": "7f8c9f0f7b63d48704fc1500ffafecbc0231e688df0371aaf37f76073ef02890",
+  "sessions": {
+    "12-15-2021_S1": {
+      "a4_status": "slot_offset",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 2,
+          "gaze_PC_2": 3,
+          "gaze_PC_3": -1
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 74.8,
+        "a4_trim_end_frame": null
+      }
+    },
+    "12-15-2021_S2": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": -1,
+          "gaze_PC_2": 1,
+          "gaze_PC_3": -4
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 93.1,
+        "a4_trim_end_frame": 37783
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 37786,
+            "whole": {
+              "lag_s": -0.017,
+              "value": 0.2854,
+              "ratio": 13.04,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -0.083,
+              "value": 0.2665,
+              "ratio": 6.55,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": -0.017,
+              "value": 0.2875,
+              "ratio": 4.86,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": -0.083,
+                "value": 0.3218,
+                "ratio": 4.31,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": -0.117,
+                "value": 0.4243,
+                "ratio": 4.03,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -0.05,
+                "value": 0.1569,
+                "ratio": 1.53,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -0.033,
+                "value": 0.213,
+                "ratio": 2.87,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -0.017,
+                "value": 0.3236,
+                "ratio": 4.68,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -0.017,
+                "value": 0.3467,
+                "ratio": 1.89,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -0.017,
+                "value": 0.5059,
+                "ratio": 4.6,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 0.0,
+                "value": 0.3838,
+                "ratio": 3.21,
+                "clear": true
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": -0.017,
+                "value": 0.3387,
+                "ratio": 3.63,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "9 of 9",
+              "window_lag_spread_s": 0.117,
+              "status": "warning",
+              "lag_change_s": 0.066,
+              "reasons": [
+                "lag between 0.1 and 0.5 s"
+              ]
+            }
+          },
+          "status": "warning"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 37787,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.1397,
+              "ratio": 18.47,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.1531,
+              "ratio": 5.89,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0875,
+              "ratio": 3.97,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.135,
+                "ratio": 3.33,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.2009,
+                "ratio": 5.59,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.1662,
+                "ratio": 3.02,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -0.017,
+                "value": 0.0975,
+                "ratio": 1.81,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -0.017,
+                "value": 0.0962,
+                "ratio": 2.15,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 0.0,
+                "value": 0.2083,
+                "ratio": 3.07,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.0,
+                "value": 0.2085,
+                "ratio": 4.18,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.0557,
+                "ratio": 1.62,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "8 of 9",
+              "window_lag_spread_s": 0.017,
+              "status": "verified",
+              "lag_change_s": 0.0,
+              "reasons": []
+            }
+          },
+          "status": "verified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 37783,
+            "whole": {
+              "lag_s": 64.45,
+              "value": 0.01,
+              "ratio": 1.13,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 9",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.083,
+        "deviation_s": 0.017,
+        "ratio": 4.12
+      }
+    },
+    "12-15-2021_S3": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 3,
+          "gaze_PC_2": 4,
+          "gaze_PC_3": 1
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 90.1,
+        "a4_trim_end_frame": 39701
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 39701,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.1087,
+              "ratio": 9.56,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0707,
+              "ratio": 3.07,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.1519,
+              "ratio": 5.31,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.104,
+                "ratio": 3.62,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.0,
+                "value": 0.107,
+                "ratio": 4.03,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 0.0,
+                "value": 0.1371,
+                "ratio": 3.63,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.0,
+                "value": 0.1517,
+                "ratio": 2.23,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 0.0,
+                "value": 0.1073,
+                "ratio": 1.56,
+                "clear": true
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.2295,
+                "ratio": 3.86,
+                "clear": true
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.1905,
+                "ratio": 3.95,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "7 of 10",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "too few clear windows or no clear whole-file match"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 39701,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0835,
+              "ratio": 6.31,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0723,
+              "ratio": 2.19,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0696,
+              "ratio": 3.38,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.132,
+                "ratio": 2.14,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": -0.233,
+                "value": 0.0838,
+                "ratio": 1.87,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -5.55,
+                "value": 0.0527,
+                "ratio": 1.27,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -78.783,
+                "value": 0.0605,
+                "ratio": 1.4,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 111.433,
+                "value": 0.0658,
+                "ratio": 1.05,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 0.0,
+                "value": 0.1472,
+                "ratio": 1.73,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.0,
+                "value": 0.329,
+                "ratio": 4.58,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 0.0,
+                "value": 0.21,
+                "ratio": 3.49,
+                "clear": true
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.1255,
+                "ratio": 3.42,
+                "clear": true
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.0616,
+                "ratio": 1.83,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "7 of 10",
+              "window_lag_spread_s": 0.233,
+              "status": "unverified",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "too few clear windows or no clear whole-file match"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 39701,
+            "whole": {
+              "lag_s": -3.05,
+              "value": 0.0204,
+              "ratio": 1.1,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 10",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.267,
+        "deviation_s": 0.167,
+        "ratio": 2.27
+      }
+    },
+    "12-15-2021_S4": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 4,
+          "gaze_PC_2": 6,
+          "gaze_PC_3": 4
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 69.2,
+        "a4_trim_end_frame": 49502
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 49502,
+            "whole": {
+              "lag_s": -0.017,
+              "value": 0.1144,
+              "ratio": 9.3,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -0.017,
+              "value": 0.1404,
+              "ratio": 3.53,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": -0.033,
+              "value": 0.0444,
+              "ratio": 1.69,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": -0.017,
+                "value": 0.2726,
+                "ratio": 6.56,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": -0.017,
+                "value": 0.2316,
+                "ratio": 4.73,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -0.017,
+                "value": 0.0986,
+                "ratio": 1.28,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -0.033,
+                "value": 0.1943,
+                "ratio": 2.05,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -0.017,
+                "value": 0.135,
+                "ratio": 2.29,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -0.017,
+                "value": 0.2753,
+                "ratio": 3.13,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -0.033,
+                "value": 0.3054,
+                "ratio": 6.35,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -0.05,
+                "value": 0.114,
+                "ratio": 2.84,
+                "clear": true
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": -0.033,
+                "value": 0.081,
+                "ratio": 1.79,
+                "clear": true
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": -0.017,
+                "value": 0.0855,
+                "ratio": 2.37,
+                "clear": true
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 26.333,
+                "value": 0.0466,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 57.333,
+                "value": 0.0657,
+                "ratio": 1.31,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "9 of 12",
+              "window_lag_spread_s": 0.033,
+              "status": "unverified",
+              "lag_change_s": 0.016,
+              "reasons": [
+                "too few clear windows or no clear whole-file match"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 49502,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0801,
+              "ratio": 7.1,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0977,
+              "ratio": 4.94,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0717,
+              "ratio": 5.15,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.1502,
+                "ratio": 2.71,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.08,
+                "ratio": 1.84,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 0.0,
+                "value": 0.0937,
+                "ratio": 1.49,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 0.0,
+                "value": 0.0608,
+                "ratio": 1.68,
+                "clear": true
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "3 of 12",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "too few clear windows or no clear whole-file match"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 49502,
+            "whole": {
+              "lag_s": -13.6,
+              "value": 0.0069,
+              "ratio": 1.14,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 12",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.05,
+        "deviation_s": 0.05,
+        "ratio": 2.93
+      }
+    },
+    "01-28-2022_S1": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": -1,
+          "gaze_PC_2": 1,
+          "gaze_PC_3": 0
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 103.6,
+        "a4_trim_end_frame": 19376
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 19376,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 4",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 19377,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0308,
+              "ratio": 1.67,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -20.967,
+              "value": 0.037,
+              "ratio": 1.33,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -37.283,
+              "value": 0.0496,
+              "ratio": 1.08,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 107.1,
+                "value": 0.0297,
+                "ratio": 1.14,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.0652,
+                "ratio": 1.25,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.0703,
+                "ratio": 1.1,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 4.633,
+                "value": 0.0621,
+                "ratio": 1.46,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 4",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 19377,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0874,
+              "ratio": 4.85,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0526,
+              "ratio": 1.23,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.11,
+              "ratio": 2.81,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.0487,
+                "ratio": 1.33,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.061,
+                "ratio": 1.23,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.0946,
+                "ratio": 1.82,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.104,
+                "ratio": 1.59,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 4",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "uninformative",
+        "lag_s": 0.083,
+        "deviation_s": null
+      }
+    },
+    "01-28-2022_S2": {
+      "a4_status": "slot_offset",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 2,
+          "gaze_PC_2": 3,
+          "gaze_PC_3": 1
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 86.8,
+        "a4_trim_end_frame": null
+      }
+    },
+    "01-28-2022_S3": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 5,
+          "gaze_PC_2": 1,
+          "gaze_PC_3": -3
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 79.1,
+        "a4_trim_end_frame": 14160
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 21566,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 4",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 21566,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0901,
+              "ratio": 5.84,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -0.017,
+              "value": 0.0356,
+              "ratio": 1.25,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0701,
+              "ratio": 2.06,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": -0.017,
+                "value": 0.0347,
+                "ratio": 1.21,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.1361,
+                "ratio": 3.0,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.017,
+                "value": 0.134,
+                "ratio": 2.77,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 4",
+              "window_lag_spread_s": 0.017,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 21563,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0142,
+              "ratio": 1.03,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": -6.95,
+              "value": 0.0448,
+              "ratio": 1.02,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -15.067,
+              "value": 0.0297,
+              "ratio": 1.0,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": -6.967,
+                "value": 0.0444,
+                "ratio": 1.01,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.7,
+                "value": 0.0411,
+                "ratio": 1.13,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 127.217,
+                "value": 0.0453,
+                "ratio": 1.01,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 80.833,
+                "value": 0.0356,
+                "ratio": 1.1,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 4",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.15,
+        "deviation_s": 0.05,
+        "ratio": 2.14
+      }
+    },
+    "01-28-2022_S4": {
+      "a4_status": "slot_offset",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 2,
+          "gaze_PC_2": 4,
+          "gaze_PC_3": 2
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 72.7,
+        "a4_trim_end_frame": null
+      }
+    },
+    "01-28-2022_S5": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 0,
+          "gaze_PC_2": 2,
+          "gaze_PC_3": -1
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 69.8,
+        "a4_trim_end_frame": 21480
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 25730,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 6",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 25730,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.017,
+              "ratio": 1.24,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -36.717,
+              "value": 0.0263,
+              "ratio": 1.24,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -52.933,
+                "value": 0.0643,
+                "ratio": 1.04,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.0,
+                "value": 0.0384,
+                "ratio": 1.15,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 6",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 25729,
+            "whole": {
+              "lag_s": -0.017,
+              "value": 0.0281,
+              "ratio": 1.48,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -129.6,
+              "value": 0.0478,
+              "ratio": 1.06,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -2.35,
+                "value": 0.0546,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 85.483,
+                "value": 0.0814,
+                "ratio": 1.37,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -129.6,
+                "value": 0.0636,
+                "ratio": 1.05,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 6",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.117,
+        "deviation_s": 0.017,
+        "ratio": 2.02
+      }
+    },
+    "01-28-2022_S6": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 1,
+          "gaze_PC_2": 2,
+          "gaze_PC_3": 0
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 92.7,
+        "a4_trim_end_frame": 19681
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 19681,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 4",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 19681,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.1092,
+              "ratio": 7.05,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.1195,
+              "ratio": 3.36,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0807,
+              "ratio": 1.48,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.1552,
+                "ratio": 3.27,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.1536,
+                "ratio": 4.01,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -0.017,
+                "value": 0.1693,
+                "ratio": 2.94,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.1661,
+                "ratio": 2.26,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "4 of 4",
+              "window_lag_spread_s": 0.017,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 19681,
+            "whole": {
+              "lag_s": 45.85,
+              "value": 0.0252,
+              "ratio": 1.13,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": 8.45,
+              "value": 0.0861,
+              "ratio": 1.08,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -120.05,
+              "value": 0.0389,
+              "ratio": 1.24,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 8.45,
+                "value": 0.0761,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 42.217,
+                "value": 0.0438,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -124.6,
+                "value": 0.042,
+                "ratio": 1.04,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 4",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.05,
+        "deviation_s": 0.05,
+        "ratio": 1.71
+      }
+    },
+    "02-11-2022_S2": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": -10503,
+          "gaze_PC_2": -10502,
+          "gaze_PC_3": -10504
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 266.6666666666667,
+          "PC_2": 266.6666666666667,
+          "PC_3": 266.6666666666667
+        },
+        "integer_samples_per_frame": false,
+        "max_slot_drift_ppm": 78.2,
+        "a4_trim_end_frame": 33464
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 33465,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0216,
+              "ratio": 2.31,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 5.667,
+              "value": 0.0428,
+              "ratio": 1.64,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0288,
+              "ratio": 1.17,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 2.617,
+                "value": 0.065,
+                "ratio": 1.64,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": -2.7,
+                "value": 0.0747,
+                "ratio": 1.53,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.033,
+                "value": 0.0617,
+                "ratio": 1.45,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -101.983,
+                "value": 0.0461,
+                "ratio": 1.31,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 116.133,
+                "value": 0.0415,
+                "ratio": 1.4,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 0.55,
+                "value": 0.0477,
+                "ratio": 1.1,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.0,
+                "value": 0.075,
+                "ratio": 1.68,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -102.0,
+                "value": 0.0285,
+                "ratio": 1.14,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "3 of 8",
+              "window_lag_spread_s": 5.317,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 33466,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 8",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 33464,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0146,
+              "ratio": 1.61,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 8",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "uninformative",
+        "lag_s": -104.417,
+        "deviation_s": null
+      },
+      "negative_control": true
+    },
+    "02-11-2022_S3": {
+      "a4_status": "exclude",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 245,
+          "gaze_PC_2": 248,
+          "gaze_PC_3": 244
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 266.6666666666667,
+          "PC_2": 266.6666666666667,
+          "PC_3": 266.6666666666667
+        },
+        "integer_samples_per_frame": false,
+        "max_slot_drift_ppm": 77.6,
+        "a4_trim_end_frame": null
+      }
+    },
+    "03-04-2022_S1": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 808,
+          "gaze_PC_2": 810,
+          "gaze_PC_3": 807
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 77.6,
+        "a4_trim_end_frame": 47308
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 47308,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0447,
+              "ratio": 3.96,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0572,
+              "ratio": 1.92,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0473,
+              "ratio": 1.92,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.0937,
+                "ratio": 1.98,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.033,
+                "value": 0.0622,
+                "ratio": 1.63,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -43.733,
+                "value": 0.0532,
+                "ratio": 1.35,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.0,
+                "value": 0.0911,
+                "ratio": 1.61,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -84.4,
+                "value": 0.0608,
+                "ratio": 1.34,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": -92.683,
+                "value": 0.0522,
+                "ratio": 1.01,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.0745,
+                "ratio": 1.9,
+                "clear": true
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": -0.017,
+                "value": 0.0568,
+                "ratio": 1.16,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 37.85,
+                "value": 0.0463,
+                "ratio": 1.15,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "4 of 12",
+              "window_lag_spread_s": 0.033,
+              "status": "unverified",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "too few clear windows or no clear whole-file match"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 47308,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.021,
+              "ratio": 2.4,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -0.033,
+              "value": 0.0596,
+              "ratio": 1.67,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": -28.567,
+              "value": 0.026,
+              "ratio": 1.2,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -66.8,
+                "value": 0.0819,
+                "ratio": 1.18,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.633,
+                "value": 0.0457,
+                "ratio": 1.3,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.733,
+                "value": 0.124,
+                "ratio": 2.24,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -94.017,
+                "value": 0.0682,
+                "ratio": 1.08,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -70.067,
+                "value": 0.0382,
+                "ratio": 1.06,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": -57.083,
+                "value": 0.037,
+                "ratio": 1.33,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": -28.35,
+                "value": 0.0653,
+                "ratio": 1.49,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": -28.35,
+                "value": 0.0538,
+                "ratio": 1.29,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "1 of 12",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 47308,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 12",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.233,
+        "deviation_s": 0.133,
+        "ratio": 2.31
+      }
+    },
+    "03-04-2022_S2": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 808,
+          "gaze_PC_2": 811,
+          "gaze_PC_3": 808
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 78.1,
+        "a4_trim_end_frame": 49953
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 49953,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0197,
+              "ratio": 1.5,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0293,
+              "ratio": 1.36,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0244,
+              "ratio": 1.05,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 8.35,
+                "value": 0.0482,
+                "ratio": 1.3,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 32.267,
+                "value": 0.0481,
+                "ratio": 1.18,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -121.983,
+                "value": 0.0392,
+                "ratio": 1.12,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.0481,
+                "ratio": 1.38,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 87.65,
+                "value": 0.0483,
+                "ratio": 1.17,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 34.233,
+                "value": 0.0644,
+                "ratio": 1.11,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -23.233,
+                "value": 0.0849,
+                "ratio": 1.78,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -7.217,
+                "value": 0.0653,
+                "ratio": 1.04,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.0494,
+                "ratio": 1.81,
+                "clear": true
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": -18.0,
+                "value": 0.0711,
+                "ratio": 1.05,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 113.433,
+                "value": 0.052,
+                "ratio": 1.04,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 17.917,
+                "value": 0.0509,
+                "ratio": 1.15,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 12",
+              "window_lag_spread_s": 23.233,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 49953,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0191,
+              "ratio": 1.83,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0534,
+              "ratio": 2.3,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 38.717,
+              "value": 0.0264,
+              "ratio": 1.25,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 124.683,
+                "value": 0.0473,
+                "ratio": 1.3,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 116.167,
+                "value": 0.0998,
+                "ratio": 1.2,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.1125,
+                "ratio": 1.56,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -15.2,
+                "value": 0.0743,
+                "ratio": 1.08,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 34.75,
+                "value": 0.0665,
+                "ratio": 1.31,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -81.983,
+                "value": 0.0423,
+                "ratio": 1.11,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "1 of 12",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 49953,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 12",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.133,
+        "deviation_s": 0.033,
+        "ratio": 3.51
+      }
+    },
+    "03-04-2022_S3": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 904,
+          "gaze_PC_2": 906,
+          "gaze_PC_3": 901
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 83.5,
+        "a4_trim_end_frame": 50484
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 50484,
+            "whole": {
+              "lag_s": -74.467,
+              "value": 0.0163,
+              "ratio": 1.24,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": 61.95,
+              "value": 0.0374,
+              "ratio": 1.34,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0558,
+              "ratio": 2.81,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 59.567,
+                "value": 0.051,
+                "ratio": 1.27,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 62.333,
+                "value": 0.0631,
+                "ratio": 1.57,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -72.65,
+                "value": 0.0685,
+                "ratio": 1.07,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 2.65,
+                "value": 0.1004,
+                "ratio": 1.24,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -74.65,
+                "value": 0.0696,
+                "ratio": 1.29,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 87.45,
+                "value": 0.074,
+                "ratio": 1.21,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -109.983,
+                "value": 0.0533,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -56.333,
+                "value": 0.0521,
+                "ratio": 1.2,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": -126.467,
+                "value": 0.0577,
+                "ratio": 1.46,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.0763,
+                "ratio": 1.98,
+                "clear": true
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 0.0,
+                "value": 0.1218,
+                "ratio": 2.04,
+                "clear": true
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 12.217,
+                "value": 0.0642,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": -21.167,
+                "value": 0.0461,
+                "ratio": 1.08,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "3 of 13",
+              "window_lag_spread_s": 62.333,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 50484,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0399,
+              "ratio": 2.54,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.017,
+              "value": 0.0275,
+              "ratio": 1.03,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -75.417,
+              "value": 0.0433,
+              "ratio": 1.22,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.0734,
+                "ratio": 1.74,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.0,
+                "value": 0.1191,
+                "ratio": 2.19,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 0.017,
+                "value": 0.0735,
+                "ratio": 1.18,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 113.117,
+                "value": 0.0601,
+                "ratio": 1.13,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.0484,
+                "ratio": 1.35,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 0.0,
+                "value": 0.0503,
+                "ratio": 1.05,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": -97.35,
+                "value": 0.0796,
+                "ratio": 1.11,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": -75.4,
+                "value": 0.1038,
+                "ratio": 1.17,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 13",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 50484,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 13",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.183,
+        "deviation_s": 0.083,
+        "ratio": 4.6
+      }
+    },
+    "03-05-2022_S1": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 3,
+          "gaze_PC_2": 5,
+          "gaze_PC_3": 3
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 64.5,
+        "a4_trim_end_frame": 50646
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 50646,
+            "whole": {
+              "lag_s": -0.133,
+              "value": 0.0121,
+              "ratio": 1.83,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -0.217,
+              "value": 0.0222,
+              "ratio": 1.06,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 13",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 50646,
+            "whole": {
+              "lag_s": -0.333,
+              "value": 0.0073,
+              "ratio": 1.23,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 13",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 50646,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0286,
+              "ratio": 2.92,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 13",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "uninformative",
+        "lag_s": -0.15,
+        "deviation_s": null
+      }
+    },
+    "03-05-2022_S2": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 3,
+          "gaze_PC_2": 4,
+          "gaze_PC_3": 3
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 71.4,
+        "a4_trim_end_frame": 54309
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 54309,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0204,
+              "ratio": 1.53,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -16.583,
+              "value": 0.0324,
+              "ratio": 1.03,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -60.983,
+                "value": 0.1039,
+                "ratio": 1.29,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 14",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 54309,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.028,
+              "ratio": 5.98,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 14",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 54309,
+            "whole": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 14",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "uninformative",
+        "lag_s": 2.283,
+        "deviation_s": null
+      }
+    },
+    "03-11-2022_S1": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 3,
+          "gaze_PC_2": 4,
+          "gaze_PC_3": 2
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 59.0,
+        "a4_trim_end_frame": 37874
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 37874,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0286,
+              "ratio": 3.74,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0524,
+              "ratio": 1.79,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0409,
+              "ratio": 2.59,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -37.017,
+                "value": 0.0668,
+                "ratio": 1.36,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -41.05,
+                "value": 0.0603,
+                "ratio": 1.7,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -95.233,
+                "value": 0.0392,
+                "ratio": 1.01,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -70.1,
+                "value": 0.0502,
+                "ratio": 1.24,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -65.567,
+                "value": 0.0417,
+                "ratio": 1.13,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -65.75,
+                "value": 0.0436,
+                "ratio": 1.42,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.049,
+                "ratio": 1.55,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 9",
+              "window_lag_spread_s": 41.05,
+              "status": "exclude",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "lag or lag change up to 41.05 s"
+              ]
+            }
+          },
+          "status": "exclude"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 37874,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0208,
+              "ratio": 3.69,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 9",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 37874,
+            "whole": {
+              "lag_s": -0.017,
+              "value": 0.0674,
+              "ratio": 10.09,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -0.017,
+              "value": 0.0883,
+              "ratio": 5.08,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": -0.033,
+              "value": 0.0448,
+              "ratio": 2.45,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": -0.017,
+                "value": 0.0495,
+                "ratio": 2.36,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.135,
+                "ratio": 5.4,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -0.017,
+                "value": 0.1257,
+                "ratio": 4.85,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.101,
+                "ratio": 2.34,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -0.033,
+                "value": 0.0764,
+                "ratio": 1.62,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 106.85,
+                "value": 0.0371,
+                "ratio": 1.26,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.55,
+                "value": 0.0543,
+                "ratio": 1.61,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -0.033,
+                "value": 0.0365,
+                "ratio": 1.05,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": -0.017,
+                "value": 0.0717,
+                "ratio": 2.9,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "7 of 9",
+              "window_lag_spread_s": 0.583,
+              "status": "exclude",
+              "lag_change_s": 0.016,
+              "reasons": [
+                "lag or lag change up to 0.58 s"
+              ]
+            }
+          },
+          "status": "exclude"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.133,
+        "deviation_s": 0.033,
+        "ratio": 1.71
+      }
+    },
+    "03-11-2022_S2": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 4,
+          "gaze_PC_2": 6,
+          "gaze_PC_3": 5
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 68.9,
+        "a4_trim_end_frame": 61129
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 61129,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0246,
+              "ratio": 4.84,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.047,
+              "ratio": 3.13,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0253,
+              "ratio": 3.02,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.0636,
+                "ratio": 1.19,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.1098,
+                "ratio": 2.5,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.0905,
+                "ratio": 1.73,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.0363,
+                "ratio": 1.15,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 59.133,
+                "value": 0.0397,
+                "ratio": 1.08,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -43.967,
+                "value": 0.0326,
+                "ratio": 1.09,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 38.05,
+                "value": 0.025,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 0.0,
+                "value": 0.0443,
+                "ratio": 1.44,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.0619,
+                "ratio": 1.86,
+                "clear": true
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.017,
+                "value": 0.06,
+                "ratio": 1.83,
+                "clear": true
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 98.283,
+                "value": 0.064,
+                "ratio": 1.71,
+                "clear": true
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 13.25,
+                "value": 0.0482,
+                "ratio": 1.5,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": 0.0,
+                "value": 0.0424,
+                "ratio": 1.92,
+                "clear": true
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": 0.0,
+                "value": 0.0364,
+                "ratio": 1.03,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": 75.35,
+                "value": 0.036,
+                "ratio": 1.02,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "6 of 15",
+              "window_lag_spread_s": 98.283,
+              "status": "exclude",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "lag or lag change up to 98.28 s"
+              ]
+            }
+          },
+          "status": "exclude"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 61129,
+            "whole": {
+              "lag_s": 0.017,
+              "value": 0.0361,
+              "ratio": 3.46,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0615,
+              "ratio": 1.75,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": -47.217,
+              "value": 0.0221,
+              "ratio": 1.39,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 25.733,
+                "value": 0.0948,
+                "ratio": 1.03,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.0856,
+                "ratio": 1.94,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.0578,
+                "ratio": 1.03,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "1 of 15",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 61129,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0164,
+              "ratio": 1.7,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0446,
+              "ratio": 1.68,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 11.717,
+              "value": 0.0182,
+              "ratio": 1.01,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.111,
+                "ratio": 1.7,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.1211,
+                "ratio": 2.57,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -127.45,
+                "value": 0.0337,
+                "ratio": 1.36,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": -31.433,
+                "value": 0.0378,
+                "ratio": 1.02,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": -0.05,
+                "value": 0.0384,
+                "ratio": 1.05,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": -97.45,
+                "value": 0.0371,
+                "ratio": 1.14,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 15",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.2,
+        "deviation_s": 0.1,
+        "ratio": 1.96
+      }
+    },
+    "03-11-2022_S3": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 4,
+          "gaze_PC_2": 6,
+          "gaze_PC_3": 4
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 83.8,
+        "a4_trim_end_frame": 58781
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 58781,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.062,
+              "ratio": 9.47,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0594,
+              "ratio": 4.41,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0858,
+              "ratio": 5.78,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.0667,
+                "ratio": 2.0,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.0588,
+                "ratio": 1.7,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.0462,
+                "ratio": 1.42,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.0677,
+                "ratio": 1.91,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.0,
+                "value": 0.0894,
+                "ratio": 3.48,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 0.0,
+                "value": 0.1633,
+                "ratio": 4.47,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.0,
+                "value": 0.0667,
+                "ratio": 1.57,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 71.883,
+                "value": 0.0566,
+                "ratio": 1.03,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": -11.117,
+                "value": 0.0572,
+                "ratio": 1.14,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": -0.233,
+                "value": 0.044,
+                "ratio": 1.36,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 0.0,
+                "value": 0.1026,
+                "ratio": 2.96,
+                "clear": true
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 0.0,
+                "value": 0.0759,
+                "ratio": 2.15,
+                "clear": true
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": 0.0,
+                "value": 0.0911,
+                "ratio": 1.92,
+                "clear": true
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": 0.0,
+                "value": 0.0827,
+                "ratio": 3.02,
+                "clear": true
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": -0.017,
+                "value": 0.0993,
+                "ratio": 3.83,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "11 of 15",
+              "window_lag_spread_s": 0.017,
+              "status": "unverified",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "too few clear windows or no clear whole-file match"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 58781,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0179,
+              "ratio": 2.28,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -51.317,
+              "value": 0.0298,
+              "ratio": 1.27,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0323,
+              "ratio": 1.65,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": -111.783,
+                "value": 0.0715,
+                "ratio": 1.4,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": -111.8,
+                "value": 0.0578,
+                "ratio": 1.56,
+                "clear": true
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": 0.0,
+                "value": 0.0396,
+                "ratio": 1.0,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": 58.733,
+                "value": 0.04,
+                "ratio": 1.11,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "1 of 15",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 58781,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0286,
+              "ratio": 4.47,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0733,
+              "ratio": 3.95,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0186,
+              "ratio": 1.16,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.017,
+                "value": 0.1653,
+                "ratio": 2.29,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.0691,
+                "ratio": 1.26,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "1 of 15",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "uninformative",
+        "lag_s": -0.617,
+        "deviation_s": null
+      }
+    },
+    "03-12-2022_S1": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 4,
+          "gaze_PC_2": 6,
+          "gaze_PC_3": 2
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 83.6,
+        "a4_trim_end_frame": 58875
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 58875,
+            "whole": {
+              "lag_s": 121.733,
+              "value": 0.0122,
+              "ratio": 1.26,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": -54.033,
+              "value": 0.0284,
+              "ratio": 1.04,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -100.15,
+              "value": 0.0159,
+              "ratio": 1.29,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": -19.017,
+                "value": 0.0869,
+                "ratio": 1.96,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 10.8,
+                "value": 0.0521,
+                "ratio": 1.05,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 120.817,
+                "value": 0.0454,
+                "ratio": 1.03,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -73.4,
+                "value": 0.0646,
+                "ratio": 1.58,
+                "clear": true
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 105.717,
+                "value": 0.041,
+                "ratio": 1.06,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -43.067,
+                "value": 0.0417,
+                "ratio": 1.14,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 15",
+              "window_lag_spread_s": 54.383,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 58875,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0179,
+              "ratio": 3.29,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 15",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 58875,
+            "whole": {
+              "lag_s": -0.033,
+              "value": 0.0374,
+              "ratio": 5.03,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": -0.017,
+              "value": 0.0444,
+              "ratio": 2.35,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": -0.033,
+                "value": 0.0727,
+                "ratio": 1.49,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": -0.033,
+                "value": 0.0758,
+                "ratio": 1.34,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -0.017,
+                "value": 0.0419,
+                "ratio": 1.17,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 15",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.05,
+        "deviation_s": 0.05,
+        "ratio": 5.05
+      }
+    },
+    "03-12-2022_S2": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 3,
+          "gaze_PC_2": 5,
+          "gaze_PC_3": 1
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 69.5,
+        "a4_trim_end_frame": 52719
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 52719,
+            "whole": {
+              "lag_s": -1.867,
+              "value": 0.0208,
+              "ratio": 1.33,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": -1.883,
+              "value": 0.0464,
+              "ratio": 1.35,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": 30.817,
+              "value": 0.0229,
+              "ratio": 1.0,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 76.433,
+                "value": 0.0696,
+                "ratio": 1.16,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 78.4,
+                "value": 0.093,
+                "ratio": 1.42,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 52.8,
+                "value": 0.1263,
+                "ratio": 1.13,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": -39.017,
+                "value": 0.0915,
+                "ratio": 1.05,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -118.55,
+                "value": 0.0506,
+                "ratio": 1.06,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": -112.05,
+                "value": 0.0511,
+                "ratio": 1.51,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": -111.933,
+                "value": 0.089,
+                "ratio": 1.4,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 38.383,
+                "value": 0.0552,
+                "ratio": 1.11,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 103.483,
+                "value": 0.1018,
+                "ratio": 1.46,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 31.1,
+                "value": 0.1099,
+                "ratio": 1.9,
+                "clear": true
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 112.55,
+                "value": 0.123,
+                "ratio": 1.95,
+                "clear": true
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 104.633,
+                "value": 0.0522,
+                "ratio": 1.04,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": 16.8,
+                "value": 0.0383,
+                "ratio": 1.24,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "3 of 13",
+              "window_lag_spread_s": 224.6,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 52719,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0854,
+              "ratio": 13.2,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0769,
+              "ratio": 4.86,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0763,
+              "ratio": 3.8,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 0.0,
+                "value": 0.0598,
+                "ratio": 1.53,
+                "clear": true
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.11,
+                "ratio": 3.77,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 0.0,
+                "value": 0.1121,
+                "ratio": 2.99,
+                "clear": true
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 0.0,
+                "value": 0.0481,
+                "ratio": 1.13,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.017,
+                "value": 0.0827,
+                "ratio": 1.9,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 0.0,
+                "value": 0.1096,
+                "ratio": 2.27,
+                "clear": true
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 0.017,
+                "value": 0.1277,
+                "ratio": 4.13,
+                "clear": true
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": 0.0,
+                "value": 0.0997,
+                "ratio": 2.79,
+                "clear": true
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.1058,
+                "ratio": 4.26,
+                "clear": true
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.1406,
+                "ratio": 4.32,
+                "clear": true
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 0.0,
+                "value": 0.0929,
+                "ratio": 3.13,
+                "clear": true
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 0.0,
+                "value": 0.0611,
+                "ratio": 1.79,
+                "clear": true
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": 0.017,
+                "value": 0.1002,
+                "ratio": 2.27,
+                "clear": true
+              }
+            ],
+            "verdict": {
+              "clear_windows": "12 of 13",
+              "window_lag_spread_s": 0.017,
+              "status": "verified",
+              "lag_change_s": 0.0,
+              "reasons": []
+            }
+          },
+          "status": "verified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 52719,
+            "whole": {
+              "lag_s": -98.1,
+              "value": 0.0102,
+              "ratio": 1.34,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": 49.717,
+              "value": 0.0163,
+              "ratio": 1.2,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": -8.45,
+              "value": 0.0118,
+              "ratio": 1.09,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 13",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.05,
+        "deviation_s": 0.05,
+        "ratio": 2.44
+      }
+    },
+    "03-12-2022_S3": {
+      "a4_status": "verified",
+      "preconditions": {
+        "timestamps_in_files": false,
+        "gaze_minus_annotation_frames": {
+          "gaze_PC_1": 3,
+          "gaze_PC_2": 6,
+          "gaze_PC_3": 2
+        },
+        "audio_samples_per_frame": {
+          "PC_1": 800.0,
+          "PC_2": 800.0,
+          "PC_3": 800.0
+        },
+        "integer_samples_per_frame": true,
+        "max_slot_drift_ppm": 63.7,
+        "a4_trim_end_frame": 60370
+      },
+      "recordings": {
+        "PC_1": {
+          "a5a": {
+            "common_frames": 60370,
+            "whole": {
+              "lag_s": 118.6,
+              "value": 0.0079,
+              "ratio": 1.06,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": 118.05,
+              "value": 0.0155,
+              "ratio": 1.26,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": null,
+              "value": null,
+              "ratio": null,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "0 of 15",
+              "window_lag_spread_s": null,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_2": {
+          "a5a": {
+            "common_frames": 60370,
+            "whole": {
+              "lag_s": 0.0,
+              "value": 0.0629,
+              "ratio": 8.32,
+              "clear": true
+            },
+            "first_third": {
+              "lag_s": 0.0,
+              "value": 0.0608,
+              "ratio": 2.48,
+              "clear": true
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.0444,
+              "ratio": 3.36,
+              "clear": true
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": 76.633,
+                "value": 0.0312,
+                "ratio": 1.32,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": 0.0,
+                "value": 0.0762,
+                "ratio": 2.34,
+                "clear": true
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": -0.017,
+                "value": 0.0611,
+                "ratio": 1.01,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": 0.0,
+                "value": 0.1338,
+                "ratio": 2.15,
+                "clear": true
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": 0.0,
+                "value": 0.0462,
+                "ratio": 1.01,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.0511,
+                "ratio": 1.19,
+                "clear": false
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": 57.433,
+                "value": 0.0796,
+                "ratio": 1.14,
+                "clear": false
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": 98.95,
+                "value": 0.0423,
+                "ratio": 1.01,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 15",
+              "window_lag_spread_s": 0.0,
+              "status": "unverified",
+              "lag_change_s": 0.0,
+              "reasons": [
+                "too few clear windows or no clear whole-file match"
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        "PC_3": {
+          "a5a": {
+            "common_frames": 60370,
+            "whole": {
+              "lag_s": 2.667,
+              "value": 0.0102,
+              "ratio": 1.01,
+              "clear": false
+            },
+            "first_third": {
+              "lag_s": 54.583,
+              "value": 0.0128,
+              "ratio": 1.11,
+              "clear": false
+            },
+            "last_third": {
+              "lag_s": 0.0,
+              "value": 0.018,
+              "ratio": 1.01,
+              "clear": false
+            },
+            "windows": [
+              {
+                "start_s": 0.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 60.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 120.0,
+                "lag_s": 47.617,
+                "value": 0.041,
+                "ratio": 1.0,
+                "clear": false
+              },
+              {
+                "start_s": 180.0,
+                "lag_s": 20.35,
+                "value": 0.0407,
+                "ratio": 1.07,
+                "clear": false
+              },
+              {
+                "start_s": 240.0,
+                "lag_s": -65.45,
+                "value": 0.0316,
+                "ratio": 1.04,
+                "clear": false
+              },
+              {
+                "start_s": 300.0,
+                "lag_s": 46.883,
+                "value": 0.0467,
+                "ratio": 1.41,
+                "clear": false
+              },
+              {
+                "start_s": 360.0,
+                "lag_s": 92.233,
+                "value": 0.0703,
+                "ratio": 1.08,
+                "clear": false
+              },
+              {
+                "start_s": 420.0,
+                "lag_s": -117.817,
+                "value": 0.0612,
+                "ratio": 1.03,
+                "clear": false
+              },
+              {
+                "start_s": 480.0,
+                "lag_s": -0.017,
+                "value": 0.1114,
+                "ratio": 1.38,
+                "clear": false
+              },
+              {
+                "start_s": 540.0,
+                "lag_s": 0.0,
+                "value": 0.1895,
+                "ratio": 3.38,
+                "clear": true
+              },
+              {
+                "start_s": 600.0,
+                "lag_s": -0.017,
+                "value": 0.0768,
+                "ratio": 1.77,
+                "clear": true
+              },
+              {
+                "start_s": 660.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 720.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 780.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              },
+              {
+                "start_s": 840.0,
+                "lag_s": null,
+                "value": null,
+                "ratio": null,
+                "clear": false
+              }
+            ],
+            "verdict": {
+              "clear_windows": "2 of 15",
+              "window_lag_spread_s": 0.017,
+              "status": "unverified",
+              "lag_change_s": null,
+              "reasons": [
+                "no clear match in the first or last third"
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      },
+      "a5b": {
+        "status": "consistent",
+        "lag_s": -0.083,
+        "deviation_s": 0.017,
+        "ratio": 2.31
+      }
+    }
+  },
+  "a5b_reference": {
+    "informative": true,
+    "sign": 1.0,
+    "pooled": {
+      "lag_s": -0.1,
+      "value": 0.0879,
+      "ratio": 3.57,
+      "clear": true
+    },
+    "loso_reference_lag_s": {
+      "12-15-2021_S2": -0.1,
+      "12-15-2021_S3": -0.1,
+      "12-15-2021_S4": -0.1,
+      "01-28-2022_S1": -0.1,
+      "01-28-2022_S3": -0.1,
+      "01-28-2022_S5": -0.1,
+      "01-28-2022_S6": -0.1,
+      "02-11-2022_S2": -0.1,
+      "03-04-2022_S1": -0.1,
+      "03-04-2022_S2": -0.1,
+      "03-04-2022_S3": -0.1,
+      "03-05-2022_S1": -0.1,
+      "03-05-2022_S2": -0.1,
+      "03-11-2022_S1": -0.1,
+      "03-11-2022_S2": -0.1,
+      "03-11-2022_S3": -0.1,
+      "03-12-2022_S1": -0.1,
+      "03-12-2022_S2": -0.1,
+      "03-12-2022_S3": -0.1
+    },
+    "reason": null
+  },
+  "negative_control": {
+    "sessions": [
+      "02-11-2022_S2"
+    ],
+    "discriminates": true
+  }
+}

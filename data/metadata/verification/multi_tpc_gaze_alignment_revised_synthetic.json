@@ -1,0 +1,267 @@
+{
+  "check": "A5-R synthetic power study",
+  "created_at": "2026-12-21T20:13:06",
+  "criteria": {
+    "check": "A5-R",
+    "status": "proposed; pending independent review",
+    "date": "2026-12-21",
+    "supersedes_nothing": "A5 results and criteria are kept and reported alongside",
+    "a5_criteria_sha256": "7f8c9f0f7b63d48704fc1500ffafecbc0231e688df0371aaf37f76073ef02890",
+    "fps": 60,
+    "search_s": 130.0,
+    "clear_min_ratio": 1.5,
+    "warn_s": 0.1,
+    "exclude_s": 0.5,
+    "window_s": 240.0,
+    "min_window_s": 60.0,
+    "window_step": "half a window",
+    "min_class_s": 5.0,
+    "min_scorable_windows": 3,
+    "concordant_s": 0.1,
+    "min_concordant_independent": 2,
+    "min_concordant_share": 0.666667,
+    "strong_ratio": 3.0,
+    "drift_min_windows": 4,
+    "drift_near_s": 5.0,
+    "drift_alpha": 0.05,
+    "injected_offset_s": 1.0,
+    "negative_controls": [
+      "02-11-2022_S2"
+    ],
+    "a5_exclusions_retained": [
+      [
+        "03-11-2022_S1",
+        "PC_1"
+      ],
+      [
+        "03-11-2022_S1",
+        "PC_3"
+      ],
+      [
+        "03-11-2022_S2",
+        "PC_1"
+      ]
+    ],
+    "a5b": "unchanged from A5",
+    "lag_sign": "gaze frame = label frame + lag"
+  },
+  "criteria_sha256": "1a902098399c81f775422a0976ddc54733de2cc77657cb4bfe0e74fbe0377041",
+  "scenarios": {
+    "aligned_balanced": {
+      "expected": [
+        "verified"
+      ],
+      "a5": {
+        "verified": 10
+      },
+      "a5r": {
+        "verified": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "stray_window_balanced": {
+      "expected": [
+        "inconclusive",
+        "verified"
+      ],
+      "a5": {
+        "exclude": 10
+      },
+      "a5r": {
+        "verified": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "sparse_labels_aligned": {
+      "expected": [
+        "inconclusive",
+        "untestable",
+        "verified"
+      ],
+      "a5": {
+        "unverified": 10
+      },
+      "a5r": {
+        "untestable": 8,
+        "verified": 2
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "aligned": {
+      "expected": [
+        "verified"
+      ],
+      "a5": {
+        "unverified": 6,
+        "verified": 4
+      },
+      "a5r": {
+        "verified": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "offset_0.2s": {
+      "expected": [
+        "warning"
+      ],
+      "a5": {
+        "unverified": 6,
+        "warning": 4
+      },
+      "a5r": {
+        "warning": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "offset_0.6s": {
+      "expected": [
+        "exclude"
+      ],
+      "a5": {
+        "exclude": 10
+      },
+      "a5r": {
+        "exclude": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "offset_1s": {
+      "expected": [
+        "exclude"
+      ],
+      "a5": {
+        "exclude": 10
+      },
+      "a5r": {
+        "exclude": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "offset_13.5s": {
+      "expected": [
+        "exclude"
+      ],
+      "a5": {
+        "exclude": 10
+      },
+      "a5r": {
+        "exclude": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "cut_1s_mid": {
+      "expected": [
+        "exclude"
+      ],
+      "a5": {
+        "exclude": 10
+      },
+      "a5r": {
+        "exclude": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "drift_0.03pct": {
+      "expected": [
+        "verified",
+        "warning"
+      ],
+      "a5": {
+        "unverified": 5,
+        "warning": 5
+      },
+      "a5r": {
+        "warning": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "drift_0.1pct": {
+      "expected": [
+        "exclude"
+      ],
+      "a5": {
+        "exclude": 10
+      },
+      "a5r": {
+        "exclude": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "drift_0.5pct": {
+      "expected": [
+        "exclude"
+      ],
+      "a5": {
+        "exclude": 10
+      },
+      "a5r": {
+        "exclude": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "stray_window": {
+      "expected": [
+        "verified"
+      ],
+      "a5": {
+        "unverified": 8,
+        "exclude": 2
+      },
+      "a5r": {
+        "verified": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "noisy_windows": {
+      "expected": [
+        "inconclusive",
+        "verified"
+      ],
+      "a5": {
+        "unverified": 2,
+        "exclude": 8
+      },
+      "a5r": {
+        "verified": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "weak_labels": {
+      "expected": [
+        "untestable"
+      ],
+      "a5": {
+        "unverified": 10
+      },
+      "a5r": {
+        "untestable": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "unrelated_labels": {
+      "expected": [
+        "inconclusive",
+        "untestable"
+      ],
+      "a5": {
+        "unverified": 10
+      },
+      "a5r": {
+        "inconclusive": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    },
+    "short_session_aligned": {
+      "expected": [
+        "verified"
+      ],
+      "a5": {
+        "unverified": 10
+      },
+      "a5r": {
+        "verified": 10
+      },
+      "a5r_as_expected": "10 of 10"
+    }
+  }
+}

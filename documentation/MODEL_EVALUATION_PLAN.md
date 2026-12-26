@@ -21,7 +21,7 @@ For MPIIFaceGaze and RAVDESS, no person appears in more than one partition. **Fo
 |---|---|---|
 | MPIIFaceGaze | Participant (`pXX`) | **Leave-one-participant-out** (one fold per participant). Inside each fold, 2 training participants are held out for validation and early stopping. |
 | RAVDESS | Actor | **6-fold actor-grouped cross-validation**, 4 actors per fold (2 male, 2 female). Inside each fold, 4 of the training actors are used for validation. |
-| Multi-TPC (**primary**) | Recording date | **Leave-one-date-out** over the accepted sessions: six folds without 02-11-2022, five if 12-15-2021 is also excluded. Validation uses whole sessions from the training dates. |
+| Multi-TPC (**primary**) | Recording date | **Leave-one-date-out** over the accepted sessions. After check A4 (D5, D7) there are **six** date folds: 01-28-2022 (S1, S3, S5, S6), 03-04-2022 (S1–S3, trimmed), 03-05-2022, 03-11-2022, 03-12-2022 and 12-15-2021 (S2–S4). There are **five** if 12-15-2021 stays excluded. The smallest fold has 276 turn onsets. 02-11-2022 is excluded, as are 12-15-2021 S1 and 01-28-2022 S2, S4 (slot files offset, D8). This count is **provisional**: the A4 criteria are not approved (D9, chosen after seeing the data). Until independent review the conservative fallback stays documented: without the A4 reinstatements there are five date folds (01-28-2022, 03-05-2022, 03-11-2022, 03-12-2022, 12-15-2021), or four without 12-15-2021. Results on six folds are reported alongside the fallback split ([AUDIO_ALIGNMENT_REPORT.md §6](AUDIO_ALIGNMENT_REPORT.md#6-session-pool-after-a3-and-a4)). Validation uses whole sessions from the training dates. |
 | Multi-TPC (secondary) | Session | **Session-grouped k-fold**, as a sensitivity analysis only. *k* is set once the accepted sessions are known. Never used for model selection or as the headline result. |
 
 In both Multi-TPC splits, all participants and windows of a session stay in one partition.
@@ -82,6 +82,17 @@ Multi-TPC gaze features (Task A2) have no ground truth for fixations, so they ar
 | Early fusion | Candidate |
 | Late fusion | Candidate |
 | Attention fusion | Candidate |
+
+**Gaze-quality filter (Task C, approved D1–D4).** The rules are defined in `ml/src/mba_ml/features/eye/gaze_quality.py` and described in [GAZE_QUALITY_REPORT.md §5](GAZE_QUALITY_REPORT.md#5-suitability-of-the-gaze-signal).
+
+| Point set | Definition | Role |
+|---|---|---|
+| **Primary** | Suitable and questionable recordings. Points whose preceding 4 s gaze context is more than 5% unusable are dropped, in every recording. | All models above, speech-only included, are trained and evaluated on exactly these points. |
+| Without questionable | Primary set, minus the questionable recordings | Sensitivity |
+| With unsuitable | Primary set, plus 03-11-2022 S1 PC_2 with the same context rule | Sensitivity |
+| All points | Accepted sessions, no gaze filter | Speech-only only: shows what the filter changes for speech |
+
+A baseline that uses only `valid_fraction_4s` is also reported, to show whether signal quality alone predicts the label.
 
 **Gaze-contribution criterion**, fixed in advance (from DATASET_ANALYSIS §5.2). All three must hold:
 1. ΔAUPRC (best fusion − speech-only) has a 95% confidence interval above 0. The interval comes from a **paired bootstrap that resamples held-out sessions** (2,000 resamples).

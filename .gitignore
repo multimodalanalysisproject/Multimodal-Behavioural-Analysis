@@ -49,3 +49,6 @@ npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Stray outputs from an early ad-hoc run in the wrong working folder (2026-12-17); kept locally, not deliverables
+ml/ml/

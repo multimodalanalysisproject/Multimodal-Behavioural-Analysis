@@ -22,7 +22,9 @@ Phase 3 (2026-12-16). The dataset authors cannot be contacted, so every open que
 
 - All three participants and all windows of a session stay in one partition, in both splits.
 - Validation data consists of whole sessions from the training folds only. In the primary split, they therefore come from training dates.
-- With 02-11-2022 excluded there are six date folds, or five if 12-15-2021 is also excluded. The folds are uneven, so per-fold results are always shown.
+- Phase 3 plan: with 02-11-2022 excluded there would be six date folds, or five if 12-15-2021 is also excluded. The folds are uneven, so per-fold results are always shown.
+- **Decided (D7, 2026-12-18):** all three 03-04-2022 sessions also fail check A3 ([GAZE_QUALITY_REPORT.md §6](GAZE_QUALITY_REPORT.md#6-session-level-problems)). Under the current exclusions there are **five** date folds (01-28-2022, 03-05-2022, 03-11-2022, 03-12-2022, 12-15-2021), or **four** if 12-15-2021 stays excluded. This changes only if D5 restores 03-04-2022 with verified alignment.
+- **Updated after check A4 (D5, 2026-12-18):** A4 verified 03-04-2022 S1–S3, which return with recorded trimming boundaries. Check A4 also removes 12-15-2021 S1, 01-28-2022 S2 and S4 (slot files offset; D8). There are now **six** date folds (01-28-2022, 03-04-2022, 03-05-2022, 03-11-2022, 03-12-2022, 12-15-2021), or **five** if 12-15-2021 stays excluded ([AUDIO_ALIGNMENT_REPORT.md §6](AUDIO_ALIGNMENT_REPORT.md#6-session-pool-after-a3-and-a4)). This count is **provisional**: the A4 criteria were chosen after seeing the data and are not approved (D9). Until independent review, the conservative fallback stays documented: without the A4 reinstatements there are **five** date folds (01-28-2022, 03-05-2022, 03-11-2022, 03-12-2022, 12-15-2021), or **four** without 12-15-2021.
 - If the secondary split scores higher, shared people or shared recording conditions could explain it. The two causes cannot be separated.
 
 **Required wording with every Multi-TPC result:**
@@ -41,6 +43,20 @@ Phase 3 (2026-12-16). The dataset authors cannot be contacted, so every open que
 | 01-28-2022 S3, S5 and 12-15-2021 S2 | **ACCEPT WITH WARNING** | I-2 |
 | 12-15-2021 (all) | Assessed separately | I-3: raw gaze format. S2 also carries the I-2 warning. |
 | All others | Decided by the checks in §5 | — |
+
+**Status after checks A1, A3 and A4 (Phase 4, 2026-12-18).** Checks A2, A5 and A6, crosstalk and the manual label-timing check (§6) have not been run, so no session is finally ACCEPTED yet. Evidence: [AUDIO_ALIGNMENT_REPORT.md](AUDIO_ALIGNMENT_REPORT.md).
+
+| Session | Current status | Reason |
+|---|---|---|
+| 02-11-2022 S2 | **EXCLUDE, permanent** | Its gaze files are byte-identical copies of 01-28-2022 S2. No check can reinstate it. |
+| 02-11-2022 S3 | **EXCLUDE** | I-1, A3 (5.1 s), and A4: after about 480 s, PC_2 and PC_3 no longer match their labels |
+| 12-15-2021 S1, 01-28-2022 S2, S4 | **EXCLUDE** (D8 approved) | A4: slot files offset from each other by 0.18–0.40 s |
+| 03-04-2022 S1, S2, S3 | **ELIGIBLE, trimmed** (D5; provisional, D9) | A3 mismatch resolved: A4 verified a common start. Cut to the end of the annotations. |
+| 01-28-2022 S3, S5 | **ELIGIBLE, trimmed** (D5; provisional, D9) | A3 mismatch resolved: A4 verified that the audio starts with the labels. Cut to the end of the audio (236 s and 358 s). Replaces the starting I-2 warning. |
+| 12-15-2021 S2–S4, 01-28-2022 S6, 03-05-2022 S1, S2, 03-11-2022 S1, S3, 03-12-2022 S1–S3 | **ELIGIBLE** (D6 warning resolved) | A3 spread 0.25–1 s. A4 shows that the audio starts with the labels, so the surplus is at the end and is cut. |
+| 01-28-2022 S1, 03-11-2022 S2 | **ELIGIBLE** | Pass A3 without warning; A4 verified |
+
+"Eligible" means that A1, A3 and A4 pass. It is not ACCEPT. The exact trimming boundaries of every eligible session are in `data/metadata/verification/multi_tpc_audio_alignment.json`. 12-15-2021 is still assessed separately (I-3).
 
 ## 4. Gaze column order (I-4)
 
@@ -76,16 +92,40 @@ Separate pitch and yaw features are dropped, and the limitation is stated with e
 | A1 Header | Sample rate, channels, bit depth, frame count | Differs from the other sessions | Unreadable |
 | A2 Content | Digital silence, clipping, duplicated audio across the three slots | Clipping above 1% of samples | Empty or duplicated track |
 | A3 Duration | Audio, gaze, mocap and annotation lengths in 60 Hz frames | Spread of 0.25–1 s | Spread above 1 s |
-| A4 Audio ↔ speaking labels | Lag of best match between audio energy and labels, in the first and last thirds | Lag changes by more than 0.25 s | Lag changes by more than 0.5 s, or no clear match |
-| A5 Gaze ↔ gaze-target labels | Lag between gaze shifts and label changes | Lag above 0.1 s | Lag above 0.5 s |
+| A4 Audio ↔ speaking labels | Lag of best match between audio energy and labels, in the first and last thirds, in sliding windows and per slot. Offsets between the slot files, from crosstalk. Criteria: [AUDIO_ALIGNMENT_REPORT.md §2](AUDIO_ALIGNMENT_REPORT.md#2-method) | Lag changes by more than 0.25 s | Lag changes by more than 0.5 s, no clear match, a slot that does not match its labels, or slot files more than 0.1 s apart |
+| A5 Gaze ↔ audio, per recording | A5a: lag at which gaze best separates the gaze-target labels (eta²), whole file, thirds and windows. A5b: lag of gaze-speed ↔ own-audio-energy coupling against the other sessions. Negative control 02-11-2022 S2. Criteria pre-registered: [GAZE_AUDIO_ALIGNMENT_PLAN.md §4](GAZE_AUDIO_ALIGNMENT_PLAN.md#4-acceptance-criteria-pre-registered) | Lag above 0.1 s | Lag above 0.5 s, lag change or window spread above 0.5 s, or A5b more than 0.5 s from the other sessions. Not verified if the evidence is weak or the control passes |
 | A6 Mocap ↔ nod/shake labels | Lag between head movement and labelled episodes | Lag above 0.1 s | Not used to exclude; affects Task D only |
 
 Streams are cut to the verified common length. They are never stretched or shifted to make a session pass.
+
+**A3 on the actual data (Phase 4):** seven sessions exceed 1 s (5.1–368 s), and no passing session exceeds 0.98 s. The limits are unchanged. Details: [GAZE_QUALITY_REPORT.md §6](GAZE_QUALITY_REPORT.md#6-session-level-problems).
+
+- **D5:** a session with a length mismatch is trimmed only after check A4 verifies alignment in both the first and the last third, across the whole session, and between its slot files. The exact boundaries (frames and audio samples) are recorded with the lags that justify them. Equal or similar lengths never count as proof of alignment. **Result:** five sessions verified and trimmed. Sessions that A4 does not verify stay excluded.
+- **D6:** there is no automatic tolerance for whole-second audio. Each 0.25–1 s warning was investigated by A4. 11 of the 13 are resolved, because the surplus is at the end. The other two (01-28-2022 S2, S4) fail A4 for slot offsets.
+- **A1 headers:** 63 WAV files are 48 kHz stereo and the six 02-11-2022 files are 16 kHz mono, 16-bit PCM throughout. The rate is always read from the header and never assumed ([AUDIO_ALIGNMENT_REPORT.md §1](AUDIO_ALIGNMENT_REPORT.md#1-wav-headers-check-a1)).
+- **D8 (approved 2026-12-21):** sessions with offset slot files stay excluded; their audio is not shifted or repaired.
+- **D9 (not approved):** the A4 criteria were selected after seeing the data. They are documented but not frozen, and every A4-dependent status is provisional until independent review.
+- **D10 (approved provisionally 2026-12-21):** the ~0.15 s label lead is treated as a property of the labels. Labels are not shifted; the manual label-timing check (§6) verifies onset timing.
+- Details: [AUDIO_ALIGNMENT_REPORT.md §7](AUDIO_ALIGNMENT_REPORT.md#7-decisions-d8d10).
+
+- **A5 (pre-registered and run 2026-12-21):** criteria, negative control and limitations are in [GAZE_AUDIO_ALIGNMENT_PLAN.md](GAZE_AUDIO_ALIGNMENT_PLAN.md). Of 54 recordings, 2 are verified, 1 has a warning, 3 are excluded and 48 are unverified, mainly for lack of power. The negative control discriminates and A5b contradicts no session. Results: [GAZE_AUDIO_ALIGNMENT_REPORT.md](GAZE_AUDIO_ALIGNMENT_REPORT.md).
+- **D11 (decided 2026-12-21: option 2):** a revised check, A5-R, is proposed in [GAZE_AUDIO_ALIGNMENT_REVISED.md](GAZE_AUDIO_ALIGNMENT_REVISED.md). It is **post hoc and pending independent review**, and has not been run on real data. A5's results and its three exclusions stand, and no unverified recording counts as verified until a reviewed A5-R run says otherwise.
 
 **Residual uncertainty, reported as a limitation:**
 - Equal lengths do not prove a common start.
 - A4 measures caption timing error as well as synchronization error.
 - Speaking labels come from the audio and gesture labels from the mocap. No check here directly confirms that audio and mocap are aligned with each other.
+
+### 5.1 Gaze signal quality (approved D1–D4, 2026-12-18)
+
+Separate from synchronization. A sample is unusable if it is missing or reached faster than 1000°/s.
+
+1. **Context rule:** a Task C prediction point is dropped if more than 5% of its 4 s gaze context is unusable (causal `valid_fraction_4s < 0.95`). It applies to every point of every recording.
+   Exactly 5% passes.
+2. **Recording category**, from the share of **prediction points** that rule 1 drops, not the share of unusable samples: suitable ≤ 10%, questionable > 10% and ≤ 50%, unsuitable > 50%. It never changes rule 1, and it never removes a recording from the dataset.
+3. **Primary comparison:** suitable and questionable recordings, with rule 1 applied to both. Unsuitable recordings (currently only 03-11-2022 S1 PC_2) are used only in a sensitivity analysis. A second sensitivity analysis leaves out questionable recordings.
+
+The rules are defined once in code (`ml/src/mba_ml/features/eye/gaze_quality.py`), and both the diagnostics and model-side selection use them. They are frozen before training, together with the other thresholds (§1). Values and effect on Task C: [GAZE_QUALITY_REPORT.md §5](GAZE_QUALITY_REPORT.md#5-suitability-of-the-gaze-signal).
 
 ## 6. Speaking-label timing (I-5)
 
@@ -143,9 +183,9 @@ The current tool (`ml/src/mba_ml/data/verify.py`) already checks the file invent
 
 | Gap | Needed for |
 |---|---|
-| Session status (accept, warning, exclude); the length spread is measured but not acted on | §3, §5 |
+| Session status in code (accept, warning, exclude). The status is currently recorded in this document and in the A4 report. | §3, §5 |
 | Totals restricted to accepted sessions; they currently cover every session | §8.1 |
 | Counts per fold for both splits | §8.1 |
 | Gaze tests G1–G4 and the order decision | §4 |
-| Audio content checks (A2) and lag checks (A4–A6) | §5 |
+| Audio content checks (A2) and lag check A6. A1 headers and A4 are implemented in `ml/src/mba_ml/data/audio_alignment.py`. A5 is implemented in `ml/src/mba_ml/data/gaze_alignment.py` with pre-registered criteria and has been run; results are in [GAZE_AUDIO_ALIGNMENT_REPORT.md](GAZE_AUDIO_ALIGNMENT_REPORT.md). The proposed A5-R is in `ml/src/mba_ml/data/gaze_alignment_revised.py`; only its synthetic study has been run, pending review. | §5 |
 | Crosstalk, energy-based onsets and the manual-sample tools | §6 |
