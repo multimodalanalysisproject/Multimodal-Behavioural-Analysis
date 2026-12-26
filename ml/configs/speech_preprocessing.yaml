@@ -1,0 +1,29 @@
+# Speech preprocessing (mba_ml.features.speech.preprocess). These are the built-in defaults; a test
+# keeps the two in step. Meaning and limits: documentation/SPEECH_PREPROCESSING.md.
+# Starting settings, checked on synthetic audio only. Not tuned on RAVDESS or real recordings.
+audio:
+  sample_rate: 16000
+  min_source_sample_rate: 8000
+  min_duration_s: 0.3
+  max_duration_s: null          # no limit; the backend sets its own upload limit in Phase 7
+  silence_peak_dbfs: -60.0
+  clipping_level: 0.999
+  max_clipped_ratio: 0.01
+vad:                            # offline, NOT causal: never for Multi-TPC model inputs
+  frame_ms: 25.0
+  hop_ms: 10.0
+  highpass_hz: 80.0
+  noise_percentile: 10.0
+  margin_db: 8.0
+  hysteresis_db: 3.0
+  max_range_db: 40.0
+  absolute_floor_dbfs: -65.0
+  min_gap_ms: 200.0
+  min_speech_ms: 100.0
+  pad_ms: 50.0
+denoise:
+  enabled: false                # optional by design (TD-15)
+  strength: 0.8
+  threshold_std: 1.5
+  fft_ms: 32.0
+  min_noise_s: 0.5
