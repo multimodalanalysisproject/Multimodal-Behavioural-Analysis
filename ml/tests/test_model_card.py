@@ -2,7 +2,8 @@
 
 Evaluated records are synthetic, in a temporary copy of the registry, registered through the real
 registration path from a synthetic LOPO run (random weights, made-up errors; not results). The
-committed skeleton is only read. Nothing is activated.
+unevaluated skeleton comes from `fixtures/registry_skeleton/` (the v1 skeleton as committed in
+4ce317b, before the real registration). The real registry is only read. Nothing is activated.
 """
 
 import copy
@@ -30,7 +31,7 @@ _spec = importlib.util.spec_from_file_location(
 )
 _h = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_h)
-SKELETON = REGISTRY_DIR / GAZE / "v1"
+SKELETON = _h.SKELETON_DIR / GAZE / "v1"
 
 
 def _digest(root):
@@ -44,7 +45,7 @@ def registered(tmp_path_factory):
     before = _digest(REGISTRY_DIR)
     tmp = tmp_path_factory.mktemp("card")
     root = tmp / "registry"
-    shutil.copytree(REGISTRY_DIR, root)
+    shutil.copytree(_h.SKELETON_DIR, root)
     registry = ModelRegistry(root)
     run_dir, ckpt, crops = _h.fake_run(tmp)
     info = _h.register(registry, run_dir, ckpt, crops)

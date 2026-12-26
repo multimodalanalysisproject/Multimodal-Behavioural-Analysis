@@ -2,7 +2,9 @@
 
 **Scope:** Phase 4, Roadmap Task 6 ("Register the CNN model"). This document lists what must be true before a gaze estimator version is registered and before it is made active. The checks are enforced in code by `mba_ml.inference.registry.registration_evidence`, `register_gaze_estimator` and `ModelRegistry.set_active`. Tests: `ml/tests/test_model_registry.py` (synthetic run folders) and `ml/tests/test_registration_compatibility.py` (the actual trainer, `train_gaze.run_lopo` with the real ResNet-18, run on tiny synthetic 224 px crops with a test-only config; every check is then run on its output. A compatibility smoke test, not training).
 
-**Current state (2026-12-24):**
+**Current state (2026-12-26):** `gaze_estimator/v1` is registered (evaluated, from `run2_clean_4ce317b`) and **active**: `model_registry/active.json` is `{"gaze_estimator": "v1"}`, set by `set_active` on 2026-12-26. Rollback: restore `{}`. See PHASE_4_CHECKLIST.md §6.
+
+**State on 2026-12-24 (history, before registration):**
 - `model_registry/gaze_estimator/v1` is a skeleton: `status: not_evaluated`, `metrics: null`, `weights: null`.
 - `model_registry/active.json` is `{}`.
 - No LOPO result exists. The first authorised run, `~/mba-data/runs/gaze_estimator/20261224T101247Z`, was stopped at 0 of 45 runs and is marked unusable (`STATUS_STOPPED.json`). Nothing in this document has been applied to a real run yet.

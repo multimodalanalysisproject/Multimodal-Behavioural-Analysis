@@ -3,7 +3,8 @@
 Status (2026-12-24):
 - **Run 1** (pooled features): complete. It did not clearly beat the baseline and is not proposed.
 - **Run 2** (layer4 spatial maps): complete and **met its pre-registered success rule**.
-- The final Run 2 model is trained and exported but **not registered** (that needs approval).
+- A clean rerun from commit `4ce317b` reproduced Run 2 bit for bit (R2.7).
+- The final model is **registered as `gaze_estimator/v1`** and was **activated on 2026-12-26** (live webcam results: WEBCAM_SESSION_B_REPORT.md).
 - Draft model card: GAZE_MODEL_CARD_RUN2_DRAFT.md.
 
 Approved by the project owner on 2026-12-24, to fit LOPO on a MacBook Air M4 with no spending.
@@ -222,3 +223,24 @@ over the 15 folds), seed 13. It is exported with backbone, head and standardisat
 from p00, p07 and p14, the exported model run on images agrees with the head run on the cached
 float16 maps within 0.007°. Its expected accuracy is the LOPO result. Its training error is not
 reported as accuracy.
+
+## R2.7 Clean rerun from committed code, and registration (2026-12-24)
+
+**Commit.** `4ce317b` holds the 69 Phase 4 files: source, configs, tests, metadata and docs. No datasets, features or checkpoints are included, and the Phase 3 Multi-TPC work is excluded. It is not pushed.
+
+**Clean rerun.**
+- Run `run2_clean_4ce317b` was made from a clean git worktree of `4ce317b`. `run.json` and `final.json` record `code: {commit: 4ce317bd…, dirty: false}`.
+- It used the same config (sha `e88afc6f…`, head H1), seed 13 and split as Run 2, and the maps cache re-verified with the committed code (36,642 rows, no problems).
+- The pilot and extraction were not repeated: their output paths are shared with the original Run 2, which had to stay unchanged.
+- LOPO took 489.3 s (15 of 15 folds); the final head took 26.7 s. There was no thermal warning, and peak RSS was 3.2 GB.
+- **Identical to Run 2 bit for bit:** every per-participant mean, median, pitch and yaw error differs by 0.0, the best epochs and epoch counts are identical, and the final weights' maximum difference is 0.0.
+- The success rule was re-evaluated on the clean run: all four conditions pass (9.49 ± 2.21°; improvement 1.79°, CI [0.92, 2.66]; 13 of 15; below Run 1).
+- The original Run 2, Run 1 and the caches are byte-identical before and after (179 files).
+
+**Registration.**
+- `gaze_estimator/v1` was registered from `run2_clean_4ce317b/final/model.pt` with `final_all_participants`.
+- SHA-256 `0a5361b0cdce9d859e567d27b0956b2cdc061c46d85205c58e0951e914b9039d`, the same for the run file and the registered copy.
+- 16 of 16 checks passed, and again on the registered file.
+- The registered model loads through the registry and the estimator, and its predictions match the run's export exactly.
+- The model card is complete (no `model_card_problems`) and discloses the revised method, the single seed, the frozen backbone, Run 1, the pilot and the limitations.
+- **Activated 2026-12-26** (owner-approved): `active.json` is `{"gaze_estimator": "v1"}`. Until then it was `{}`. Rollback: restore `{}`.

@@ -2,9 +2,9 @@
 
 **Scope:** DEVELOPMENT_ROADMAP.md Phase 4, "Measure webcam gaze noise (for the Phase 6 augmentation)". This document fixes, before any data exists, how the noise of our webcam gaze estimator is measured, what is reported, and how Phase 6 uses it. Code: `mba_ml.features.eye.gaze_noise`. Tests: `ml/tests/test_gaze_noise.py` (synthetic series) and `ml/tests/test_gaze_noise_pipeline.py` (the real `webcam_gaze` CLI output from a scripted face and a random-weight model, read back by `measure`; no camera).
 
-> **Webcam gaze noise: NOT MEASURED.**
+> **Webcam gaze noise: MEASURED on 2026-12-26 (session `webcamB_20261226_02`) as a PROVISIONAL, uncalibrated estimate. Task 5 is PENDING: the §4.2 logged-distance condition is not met, and no calibration is possible for now (no printer).** See §9 and [WEBCAM_SESSION_B_REPORT.md](WEBCAM_SESSION_B_REPORT.md).
 >
-> Status (2026-12-24): a candidate gaze model exists. Run 2 of the revised frozen-backbone method (GAZE_FROZEN_HEAD_METHOD.md) has a LOPO mean angular error of 9.49 ± 2.21° and met its success rule. It is **not registered** (registration waits for the project owner's approval), and no Session B has been approved or recorded. Every number in the tests is synthetic. A report built from synthetic data, from a `--no-gaze` session or from an unregistered model is never a webcam noise estimate. Nothing here may be quoted as one.
+> History (2026-12-24): before Session B no measurement existed and this banner read "NOT MEASURED". Every number in the tests is synthetic. A report built from synthetic data, from a `--no-gaze` session or from an unregistered model is never a webcam noise estimate. Nothing in the tests may be quoted as one.
 
 ## 1. Why Phase 6 needs this
 
@@ -151,3 +151,38 @@ The degradation result is reported as sensitivity to noise of this size, never a
 - Fixational eye movements and small head motion are counted as noise, so the estimate is conservative (too high).
 - Accuracy depends on approximate geometry (§2).
 - The noise model (AR(1) plus Markov gaps) does not capture head-pose-dependent bias or failure bursts tied to blinks; these remain differences between webcam and eye-tracker gaze.
+
+## 9. Result (2026-12-26)
+
+Session `webcamB_20261226_02`: one consenting team member wearing glasses, MacBook Air built-in camera at 1280×720, registered and active model `gaze_estimator/v1`, **no calibration** (`calibration: null`, assumed 60° FOV), no screen geometry. Full record: [WEBCAM_SESSION_B_REPORT.md](WEBCAM_SESSION_B_REPORT.md). The methods, settings and thresholds above were not changed.
+
+| Check (§4.2, §5) | Result |
+|---|---|
+| Target log complete, registered model | Yes (`completed: true`; `registry:gaze_estimator/v1`) |
+| Fixations valid (≥ 12 of 18) | **17 of 18** (1 `head_moved`, 29.93 mm); `usable: true`; `valid_for_phase6: true` |
+| 1280×720 | Yes |
+| Face 50–70 cm, using the logged PnP distance | **Not met**: 718.7–785.8 mm in all fixation windows (median 725 mm), from the uncalibrated camera model |
+| Physical distance, measured independently by the participant (not a pipeline value) | About **594 mm** (two A4 sheet lengths, 2 × 297 mm), set before recording. This is not the protocol's logged measure and does not satisfy §4.2 |
+| Glasses recorded | Yes (glasses on) |
+| Lighting, head still | Even frontal room light, participant-reported; head motion checked per fixation by `measure` |
+
+| Measured noise (medians over 17 valid fixations) | Value |
+|---|---|
+| Precision STD | 1.7051° (pitch 1.0401°, yaw 1.2747°) |
+| Precision RMS-S2S | 0.7949° (pitch 0.5336°, yaw 0.6182°) |
+| Lag-1 autocorrelation | pitch 0.8543, yaw 0.8642 |
+| Missing ratio | 0.0154 |
+| Mean gap | 0.1389 s (6 gaps; max 0.2333 s) |
+| Effective frame rate | 29.958 fps |
+| Accuracy | **Not measured** (no screen geometry) |
+
+Session `webcamB_20261226_01` (same day) is kept as history but is not the estimate. It was stopped 99 s late, which inflated its data-loss figures, and its logged distance was 859–890 mm. See WEBCAM_SESSION_B_REPORT.md §3.
+
+**Provisional use for Phase 6 (decided 2026-12-26 from the existing rules; no criterion changed).**
+- `noise.json` of session 02 meets this document's own Phase 6 rule (§5: usable, target log complete, registered model), so `valid_for_phase6: true` stands.
+- The distance condition (§4.2) is not part of that rule. Its failure therefore blocks **formal Task 5 acceptance**, not the use of the parameters as a **provisional reference point**.
+- Phase 6's gaze-degradation experiment is a sensitivity analysis over a range of noise levels (DEVELOPMENT_ROADMAP.md Phase 6), not a claim of webcam transfer. Session 02's parameters (`sd_deg` pitch 1.0401 / yaw 1.2747, `ar1_phi` 0.8543 / 0.8642, `effective_fps` 29.958, `missing_ratio` 0.0154, `mean_gap_s` 0.1389) may mark one point on that range, labelled **"provisional, uncalibrated, one participant with glasses, 17 fixations"**.
+- Do not use them as the only noise level or as a validated webcam noise model. Apply the larger SD to both axes while the Multi-TPC axis order is unresolved (I-4).
+- Not quantified: how much the uncalibrated camera model (assumed 60° FOV; logged distance about 1.22 × the physical distance) changes these precision values. Within-fixation spread is a relative measure and is expected to be less sensitive than accuracy, but that has not been measured.
+
+Task 5 stays **pending**. A printed calibration board is not available (owner, 2026-12-26), so no calibrated session is planned for now. The 50–70 cm condition is unchanged.

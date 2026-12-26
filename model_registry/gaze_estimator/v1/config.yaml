@@ -1,0 +1,56 @@
+backbone: resnet18
+image_size: 224
+extract_device: mps
+extract_batch_size: 128
+map_dtype: float16
+head_device: mps
+epochs: 50
+early_stopping_patience: 5
+batch_size: 256
+learning_rate: 0.001
+loss: l1
+seed: 13
+augmentation: none
+pilot_folds:
+- 0
+- 5
+- 10
+pilot_gate_deg: 1.0
+pilot_heads:
+  H1:
+    conv_channels: 64
+    spatial_dropout: 0.1
+    dropout: 0.3
+    hidden: 64
+    weight_decay: 0.01
+  H2:
+    conv_channels: 32
+    spatial_dropout: 0.2
+    dropout: 0.5
+    hidden: 64
+    weight_decay: 0.05
+  H3:
+    conv_channels: 128
+    spatial_dropout: 0.1
+    dropout: 0.3
+    hidden: 64
+    weight_decay: 0.01
+head:
+  conv_channels: 64
+  spatial_dropout: 0.1
+  dropout: 0.3
+  hidden: 64
+  weight_decay: 0.01
+crops_dir: processed/eye/mpiifacegaze
+features_dir: processed/eye/mpiifacegaze_maps_resnet18_layer4
+run1_features_dir: processed/eye/mpiifacegaze_features_resnet18
+runs_dir: runs/gaze_estimator_spatial_head
+split_path: data/splits/eye/mpiifacegaze_lopo.json
+exclusions_path: data/metadata/mpiifacegaze_exclusions.json
+decisions_path: data/metadata/mpiifacegaze_decisions.json
+arch: resnet18_frozen_layer4_spatial_head
+normalisation:
+  focal_px: 960.0
+  distance_mm: 600.0
+  size_px: 224
+  undistort: false

@@ -1,0 +1,488 @@
+{
+ "name": "gaze_estimator",
+ "version": "v1",
+ "task": "Gaze estimation: normalised face crop (224x224 RGB) -> (pitch, yaw) in degrees, normalised camera frame",
+ "architecture": "resnet18 regression head (mba_ml.models.gaze_net)",
+ "status": "evaluated",
+ "metrics": {
+  "headline": "mean angular error (deg), per held-out participant then mean \u00b1 SD",
+  "model": {
+   "metric": "mean_angular_error_deg",
+   "per_participant": {
+    "p00": 9.717663091588829,
+    "p01": 6.489611724784999,
+    "p02": 12.011959305998127,
+    "p03": 15.545651969984387,
+    "p04": 9.37277775693798,
+    "p05": 7.712262892519412,
+    "p06": 9.598788118285515,
+    "p07": 9.178350860218744,
+    "p08": 9.883382691568492,
+    "p09": 9.712237965740083,
+    "p10": 7.052254010110882,
+    "p11": 7.660360011989368,
+    "p12": 8.568195289855653,
+    "p13": 8.85266883977976,
+    "p14": 11.005102151517786
+   },
+   "across_participants": {
+    "mean": 9.490751112058668,
+    "sd": 2.2105942765530937,
+    "n": 15
+   },
+   "per_seed": {
+    "13": {
+     "mean": 9.490751112058668,
+     "sd": 2.2105942765530937,
+     "n": 15
+    }
+   },
+   "across_seeds_and_folds": {
+    "mean": 9.490751112058668,
+    "sd": 2.2105942765530937,
+    "n": 15
+   }
+  },
+  "model_median": {
+   "metric": "median_angular_error_deg",
+   "per_participant": {
+    "p00": 9.429251705068692,
+    "p01": 6.236586461425563,
+    "p02": 11.787086716565708,
+    "p03": 15.165150748146388,
+    "p04": 8.656430889319871,
+    "p05": 7.0277142644716655,
+    "p06": 8.850871441896567,
+    "p07": 8.693102839910768,
+    "p08": 9.039906136461664,
+    "p09": 9.35792876576814,
+    "p10": 6.473036236000918,
+    "p11": 7.192514712778813,
+    "p12": 7.577449016191391,
+    "p13": 8.405230536686004,
+    "p14": 10.390059084444154
+   },
+   "across_participants": {
+    "mean": 8.95215463700909,
+    "sd": 2.2643133064487984,
+    "n": 15
+   },
+   "per_seed": {
+    "13": {
+     "mean": 8.95215463700909,
+     "sd": 2.2643133064487984,
+     "n": 15
+    }
+   },
+   "across_seeds_and_folds": {
+    "mean": 8.95215463700909,
+    "sd": 2.2643133064487984,
+    "n": 15
+   }
+  },
+  "baseline_training_mean_gaze": {
+   "metric": "mean_angular_error_deg",
+   "per_participant": {
+    "p00": 11.366951272363599,
+    "p01": 10.74711101936789,
+    "p02": 10.545305681472932,
+    "p03": 14.761120757918018,
+    "p04": 11.994069041019136,
+    "p05": 10.961963194206124,
+    "p06": 11.438733796559422,
+    "p07": 9.30154398932086,
+    "p08": 11.911548511379316,
+    "p09": 10.443489125003316,
+    "p10": 10.479164632092745,
+    "p11": 9.875685607949707,
+    "p12": 10.13454867229687,
+    "p13": 11.493167317378418,
+    "p14": 13.770760777879074
+   },
+   "across_participants": {
+    "mean": 11.281677559747159,
+    "sd": 1.4336123585731615,
+    "n": 15
+   },
+   "per_seed": {
+    "13": {
+     "mean": 11.281677559747159,
+     "sd": 1.4336123585731615,
+     "n": 15
+    }
+   },
+   "across_seeds_and_folds": {
+    "mean": 11.281677559747159,
+    "sd": 1.4336123585731615,
+    "n": 15
+   }
+  },
+  "secondary": {
+   "source": "results.jsonl (sha256 in evaluation.files_sha256), via aggregate_lopo",
+   "model": {
+    "median_angular_error_deg": {
+     "metric": "median_angular_error_deg",
+     "per_participant": {
+      "p00": 9.429251705068692,
+      "p01": 6.236586461425563,
+      "p02": 11.787086716565708,
+      "p03": 15.165150748146388,
+      "p04": 8.656430889319871,
+      "p05": 7.0277142644716655,
+      "p06": 8.850871441896567,
+      "p07": 8.693102839910768,
+      "p08": 9.039906136461664,
+      "p09": 9.35792876576814,
+      "p10": 6.473036236000918,
+      "p11": 7.192514712778813,
+      "p12": 7.577449016191391,
+      "p13": 8.405230536686004,
+      "p14": 10.390059084444154
+     },
+     "across_participants": {
+      "mean": 8.95215463700909,
+      "sd": 2.2643133064487984,
+      "n": 15
+     },
+     "per_seed": {
+      "13": {
+       "mean": 8.95215463700909,
+       "sd": 2.2643133064487984,
+       "n": 15
+      }
+     },
+     "across_seeds_and_folds": {
+      "mean": 8.95215463700909,
+      "sd": 2.2643133064487984,
+      "n": 15
+     }
+    },
+    "pitch_mae_deg": {
+     "metric": "pitch_mae_deg",
+     "per_participant": {
+      "p00": 6.195407367598738,
+      "p01": 3.9290521840288757,
+      "p02": 8.662048387609484,
+      "p03": 10.662975977236623,
+      "p04": 4.069005017944366,
+      "p05": 3.835451430201211,
+      "p06": 4.655689944225685,
+      "p07": 4.388278594063008,
+      "p08": 5.089139010730193,
+      "p09": 4.621231690492912,
+      "p10": 4.216761917302125,
+      "p11": 4.081531422688674,
+      "p12": 4.0691112066881745,
+      "p13": 5.881797532953626,
+      "p14": 5.230366397799536
+     },
+     "across_participants": {
+      "mean": 5.3058565387708825,
+      "sd": 1.9396966741233495,
+      "n": 15
+     },
+     "per_seed": {
+      "13": {
+       "mean": 5.3058565387708825,
+       "sd": 1.9396966741233495,
+       "n": 15
+      }
+     },
+     "across_seeds_and_folds": {
+      "mean": 5.3058565387708825,
+      "sd": 1.9396966741233495,
+      "n": 15
+     }
+    },
+    "yaw_mae_deg": {
+     "metric": "yaw_mae_deg",
+     "per_participant": {
+      "p00": 6.290256298620614,
+      "p01": 4.5202800392324,
+      "p02": 7.201635893251045,
+      "p03": 9.748904997280988,
+      "p04": 7.793660849106492,
+      "p05": 6.013408054862714,
+      "p06": 7.667884792100455,
+      "p07": 7.298498023212594,
+      "p08": 7.645130640748693,
+      "p09": 7.784639644062844,
+      "p10": 4.880259517489535,
+      "p11": 5.789062452294627,
+      "p12": 6.820562710166489,
+      "p13": 5.5546263831829865,
+      "p14": 8.889896833621354
+     },
+     "across_participants": {
+      "mean": 6.926580475282256,
+      "sd": 1.439047153651598,
+      "n": 15
+     },
+     "per_seed": {
+      "13": {
+       "mean": 6.926580475282256,
+       "sd": 1.439047153651598,
+       "n": 15
+      }
+     },
+     "across_seeds_and_folds": {
+      "mean": 6.926580475282256,
+      "sd": 1.439047153651598,
+      "n": 15
+     }
+    }
+   },
+   "baseline": {
+    "median_angular_error_deg": {
+     "metric": "median_angular_error_deg",
+     "per_participant": {
+      "p00": 10.926484175702244,
+      "p01": 10.621080800742343,
+      "p02": 10.685003235060554,
+      "p03": 15.14779000607593,
+      "p04": 11.808299725805824,
+      "p05": 10.439602064597166,
+      "p06": 11.147607937311749,
+      "p07": 9.228996317074829,
+      "p08": 11.0902562287553,
+      "p09": 10.341585321096133,
+      "p10": 10.367341172241288,
+      "p11": 9.803679672837644,
+      "p12": 10.002066592236188,
+      "p13": 11.319134819902228,
+      "p14": 12.68039582346244
+     },
+     "across_participants": {
+      "mean": 11.040621592860123,
+      "sd": 1.407830088241506,
+      "n": 15
+     },
+     "per_seed": {
+      "13": {
+       "mean": 11.040621592860123,
+       "sd": 1.407830088241506,
+       "n": 15
+      }
+     },
+     "across_seeds_and_folds": {
+      "mean": 11.040621592860123,
+      "sd": 1.407830088241506,
+      "n": 15
+     }
+    },
+    "pitch_mae_deg": {
+     "metric": "pitch_mae_deg",
+     "per_participant": {
+      "p00": 5.271543392555094,
+      "p01": 5.335917258760144,
+      "p02": 5.467595963969625,
+      "p03": 7.38102477682488,
+      "p04": 5.779285133992967,
+      "p05": 5.219735672229858,
+      "p06": 5.602410977595783,
+      "p07": 4.724434450432835,
+      "p08": 5.875320058254388,
+      "p09": 5.019304635799344,
+      "p10": 5.22962646225829,
+      "p11": 4.891691228317342,
+      "p12": 5.21187887650906,
+      "p13": 5.460024761444892,
+      "p14": 6.206233252441164
+     },
+     "across_participants": {
+      "mean": 5.511735126759046,
+      "sd": 0.6427254529844442,
+      "n": 15
+     },
+     "per_seed": {
+      "13": {
+       "mean": 5.511735126759046,
+       "sd": 0.6427254529844442,
+       "n": 15
+      }
+     },
+     "across_seeds_and_folds": {
+      "mean": 5.511735126759046,
+      "sd": 0.6427254529844442,
+      "n": 15
+     }
+    },
+    "yaw_mae_deg": {
+     "metric": "yaw_mae_deg",
+     "per_participant": {
+      "p00": 9.364051615159292,
+      "p01": 8.603518755564663,
+      "p02": 8.208249039457607,
+      "p03": 11.848049131649375,
+      "p04": 9.766376175995063,
+      "p05": 8.932174221029793,
+      "p06": 9.243519303570263,
+      "p07": 7.331813354643577,
+      "p08": 9.488481011853706,
+      "p09": 8.53231956246633,
+      "p10": 8.400878476605813,
+      "p11": 7.9263061446926475,
+      "p12": 7.897127401885129,
+      "p13": 9.426320594640847,
+      "p14": 11.305815212168998
+     },
+     "across_participants": {
+      "mean": 9.085000000092206,
+      "sd": 1.2258424305849802,
+      "n": 15
+     },
+     "per_seed": {
+      "13": {
+       "mean": 9.085000000092206,
+       "sd": 1.2258424305849802,
+       "n": 15
+      }
+     },
+     "across_seeds_and_folds": {
+      "mean": 9.085000000092206,
+      "sd": 1.2258424305849802,
+      "n": 15
+     }
+    }
+   },
+   "flagged_images": {
+    "metric": "mean_angular_error_deg",
+    "per_participant": {
+     "p12": 6.587460121943106,
+     "p13": 9.995273679739242
+    },
+    "across_participants": {
+     "mean": 8.291366900841174,
+     "sd": 2.409688075737102,
+     "n": 2
+    },
+    "per_seed": {
+     "13": {
+      "mean": 8.291366900841174,
+      "sd": 2.409688075737102,
+      "n": 2
+     }
+    },
+    "across_seeds_and_folds": {
+     "mean": 8.291366900841174,
+     "sd": 2.409688075737102,
+     "n": 2
+    }
+   }
+  }
+ },
+ "evaluation": {
+  "run_id": "run2_clean_4ce317b",
+  "config_sha256": "e88afc6f7f7805792e62be1a2a8ff6cd8f32634dc25073d10dff8789164b8aa4",
+  "code": {
+   "commit": "4ce317bd9a0b22324ade994d165fbdaebac8c409",
+   "dirty": false
+  },
+  "torch": "2.15.0",
+  "device": null,
+  "split_file": null,
+  "exclusions": null,
+  "dataset_md5": null,
+  "preprocessing_meta_sha256": "537d0bf16102966f0d5880349baec479a25dbbc6152301194a9c3a75c5e38034",
+  "decisions_v1_canonical_sha256": "179341da52a71b89e467666226c9e6fe3ee6a38dd886e5c5fc4cb4324af7ccb7",
+  "files_sha256": {
+   "run.json": "4be7eb82b8cc4a5d2c403f1ae8244dce4c144d390dd9b38c4d9ceada44a2d279",
+   "results.jsonl": "990d2275941a729aeaf34bc4ff1628b1eed40259a0e4a89248371b5a4d15d0bd",
+   "aggregate.json": "cfc3b93588642fb8d199f8178a996a5867e090836b77954965ec8d40e89fba18"
+  },
+  "runs": 15
+ },
+ "weights": {
+  "selection": "final_all_participants",
+  "meaning": "one model trained on all participants with the LOPO configuration; the LOPO metrics estimate this training procedure, not this exact network",
+  "parameters": 11410242,
+  "file": "model.pt",
+  "sha256": "0a5361b0cdce9d859e567d27b0956b2cdc061c46d85205c58e0951e914b9039d",
+  "source": "/Users/santhoshchintapenta/mba-data/runs/gaze_estimator_spatial_head/run2_clean_4ce317b/final/model.pt",
+  "description": "Final head trained on all 15 MPIIFaceGaze participants (36,642 images) for 9 epochs (median over the 15 LOPO folds of validation-selected best epoch + 1), seed 13. Frozen ImageNet ResNet-18 trunk (layer4 maps, eval mode) + spatial head (H1), revised compute-reduced method. From run run2_clean_4ce317b, commit 4ce317b, clean working tree. Expected accuracy is the LOPO result (9.49 +/- 2.21 deg mean angular error), not this model's training error."
+ },
+ "note": "Skeleton created 2026-12-23. No model has been trained or evaluated. Metrics are written only by mba_ml.inference.registry.register_gaze_estimator from a completed LOPO run that passes every check in documentation/GAZE_MODEL_REGISTRATION.md, never by hand. V1 was approved and V2 confirmed on 2026-12-24; the first LOPO run (20261224T101247Z) was stopped at 0/45 and is unusable.",
+ "registered": "2026-12-24T15:26:42+00:00",
+ "registration_checks": [
+  {
+   "check": "run complete",
+   "ok": true,
+   "detail": "complete"
+  },
+  {
+   "check": "every fold x seed run present exactly once",
+   "ok": true,
+   "detail": "15 results, 15 expected (15 folds x 1 seeds; plan from config x split)"
+  },
+  {
+   "check": "every run has finite test metrics",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every run has the secondary metrics (median, pitch and yaw MAE; baseline)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "aggregate.json matches results.jsonl",
+   "ok": true,
+   "detail": "{'mean': 9.490751112058668, 'sd': 2.2105942765530937, 'n': 15}"
+  },
+  {
+   "check": "baseline reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "crops are the ones the run used",
+   "ok": true,
+   "detail": "537d0bf16102966f0d5880349baec479a25dbbc6152301194a9c3a75c5e38034 (via maps_meta.json (sha256 matches the run))"
+  },
+  {
+   "check": "crops use the approved V1 normalisation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "V1 approved and V2 confirmed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "config image size equals the crop size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "split unchanged since the run",
+   "ok": true,
+   "detail": "54ab80709f8bddd610a62c572b400e48d56e96003c709c0a4156eb28b015ea87"
+  },
+  {
+   "check": "exclusions unchanged since the run",
+   "ok": true,
+   "detail": "61bbadbf1dafa3c6168b5aec0c76c7670060d74ffc8909819dcaa6b3b603cea0"
+  },
+  {
+   "check": "run made from committed code",
+   "ok": true,
+   "detail": "dirty=False"
+  },
+  {
+   "check": "checkpoint loads into the configured architecture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "checkpoint config equals the run config",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "deployed-weights decision recorded",
+   "ok": true,
+   "detail": "one of ['final_all_participants', 'lopo_fold_checkpoint']"
+  }
+ ]
+}

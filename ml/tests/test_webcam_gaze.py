@@ -143,13 +143,40 @@ def registry_digest(root):
     }
 
 
-def test_real_registry_refuses_the_unevaluated_skeleton():
+SKELETON_DIR = Path(__file__).with_name("fixtures") / "registry_skeleton"
+
+
+def test_registry_refuses_without_activation_and_refuses_an_unevaluated_skeleton(
+    registry_in_state,
+):
     before = registry_digest(REGISTRY_DIR)
     with pytest.raises(RegistryError, match="no active"):
-        GazeEstimator.from_registry()
+        GazeEstimator.from_registry(registry_in_state("empty"))  # v1 registered, nothing active
     with pytest.raises(RegistryError, match="not loadable"):
-        GazeEstimator.from_registry(version="v1")
+        GazeEstimator.from_registry(ModelRegistry(SKELETON_DIR), version="v1")
     assert registry_digest(REGISTRY_DIR) == before
+
+
+def test_registry_without_a_version_loads_the_activated_version(registry_in_state):
+    before = registry_digest(REGISTRY_DIR)
+    reg = registry_in_state("activated")
+    est = GazeEstimator.from_registry(reg)
+    assert est.source == "registry:gaze_estimator/v1"
+    assert (est.params.focal_px, est.params.distance_mm, est.params.size_px) == (960.0, 600.0, 224)
+    assert registry_digest(REGISTRY_DIR) == before
+
+
+_REAL_FROM_REGISTRY = GazeEstimator.from_registry  # captured at import, before any monkeypatch
+
+
+def _loader_for(reg):
+    """The real `GazeEstimator.from_registry`, bound to an isolated registry, as the CLI calls
+    it (`from_registry(version=...)`)."""
+
+    def load(registry=None, version=None, device="cpu"):
+        return _REAL_FROM_REGISTRY(registry or reg, version=version, device=device)
+
+    return load
 
 
 def test_registry_interface_with_a_temporary_evaluated_entry(tmp_path):
@@ -376,7 +403,8 @@ def test_features_are_causal():
 # Command line
 
 
-def test_cli_refuses_without_an_evaluated_model(tmp_path):
+def test_cli_refuses_without_an_evaluated_model(tmp_path, monkeypatch, registry_in_state):
+    monkeypatch.setattr(wg.GazeEstimator, "from_registry", _loader_for(registry_in_state("empty")))
     out = tmp_path / "out"
     code = wg.main(
         ["--video", str(tmp_path / "none.mp4"), "--landmarker", str(tmp_path / "x.task"),
@@ -670,13 +698,26 @@ def test_cli_no_gaze_reads_no_registry_and_writes_empty_gaze(tmp_path, monkeypat
     assert registry_digest(REGISTRY_DIR) == before
 
 
-def test_cli_no_gaze_with_the_real_empty_registry(tmp_path, monkeypatch):
-    """The real registry has no evaluated model: the default refuses, --no-gaze runs."""
-    real_loader = wg.GazeEstimator.from_registry  # bound to the class; reads the real registry
+def test_cli_no_gaze_with_a_registered_but_unactivated_registry(
+    tmp_path, monkeypatch, registry_in_state
+):
+    """Nothing active: the default refuses (exit 3, no output), --no-gaze runs."""
     _cli_env(monkeypatch)
-    monkeypatch.setattr(wg.GazeEstimator, "from_registry", real_loader)
+    monkeypatch.setattr(wg.GazeEstimator, "from_registry", _loader_for(registry_in_state("empty")))
     assert _cli(tmp_path) == 3 and not (tmp_path / "out").exists()
     assert _cli(tmp_path, "--no-gaze") == 0
+
+
+def test_cli_default_uses_the_activated_registry_version(tmp_path, monkeypatch, registry_in_state):
+    """v1 active: the default loads it from the registry with no --model-version (exit 0) and
+    the report names it; the capture is the synthetic one from `_cli_env` (no camera)."""
+    _cli_env(monkeypatch)
+    reg = registry_in_state("activated")
+    monkeypatch.setattr(wg.GazeEstimator, "from_registry", _loader_for(reg))
+    assert _cli(tmp_path) == 0
+    quality = json.loads((tmp_path / "out" / "quality.json").read_text())
+    assert quality["estimator"] == "registry:gaze_estimator/v1"
+    assert quality["normalisation"] == {"focal_px": 960.0, "distance_mm": 600.0, "size_px": 224}
 
 
 def test_cli_no_gaze_refuses_a_model_version(tmp_path, monkeypatch):

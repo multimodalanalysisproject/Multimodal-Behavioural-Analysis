@@ -154,6 +154,8 @@ Each session needs its own approval from the project owner before the camera is 
 | Pass rule | §6, fixed now | Usable session: at least 12 of 18 fixations valid ([WEBCAM_GAZE_NOISE.md](WEBCAM_GAZE_NOISE.md) §5). There is no accuracy threshold: the gaze accuracy is reported, not judged, because the screen geometry is approximate |
 | Task 3 items closed | Real-webcam face detection and blink detection | Real-webcam gaze, and the CNN comparison of the MediaPipe mapping ([WEBCAM_GAZE_PIPELINE.md](WEBCAM_GAZE_PIPELINE.md) §2.2) |
 
+Session B status (2026-12-26): run live, uncalibrated, as `webcamB_20261226_01` (history) and `webcamB_20261226_02` (evidence; 17 of 18 fixations valid). The face-distance condition was not met in the logged (assumed-FOV) distance. Results: [WEBCAM_SESSION_B_REPORT.md](WEBCAM_SESSION_B_REPORT.md). Operational note: if the pipeline is started as a background job from a non-interactive shell, it starts with SIGINT ignored and Ctrl-C will not stop it cleanly. Start it in the foreground terminal, as below, or with `(trap - INT; exec <command>) &`.
+
 Session B commands (all after approval; the presenter does not use the camera, but the pipeline does):
 
 ```

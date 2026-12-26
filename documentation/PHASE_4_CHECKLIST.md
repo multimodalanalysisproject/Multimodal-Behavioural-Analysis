@@ -1,6 +1,10 @@
 # Phase 4 Checklist: Eye-Tracking Model
 
-> **Status on 2026-12-24: the Phase 4 gate is NOT met.** Session A (live face and blink check) passed on 2026-12-24. 2 of 6 tasks are complete, 1 is partly complete, 1 is pending (training stopped at 0 of 45 runs) and 2 are blocked. No gaze model has been trained or evaluated, so no accuracy figures exist.
+> **Owner decision (2026-12-26):** Phase 4 development is frozen as completed for project progress, with Task 5's formal distance validation recorded as a **pending research limitation**. Task 5 is **not** complete; Phase 4 stands at **5 of 6** tasks.
+>
+> **Status on 2026-12-26: 5 of 6 tasks complete; Task 5 PENDING. Phase 4 is NOT fully complete.** `gaze_estimator/v1` was activated on 2026-12-26. Live Session B ran on a team member: gaze on real webcam video works (Task 3 complete). A **provisional, uncalibrated** webcam gaze noise estimate was measured (`webcamB_20261226_02`, 17 of 18 fixations valid, `valid_for_phase6: true`). Task 5 is **pending**: the noise protocol's logged-distance condition (50–70 cm) is not met (pipeline estimate 719–786 mm; the participant separately measured about 594 mm physically). No calibration is possible for now (no printer). The roadmap gate itself is met. See [WEBCAM_SESSION_B_REPORT.md](WEBCAM_SESSION_B_REPORT.md).
+>
+> History: on 2026-12-24 the gate was not met (2 of 6 tasks complete; no gaze model trained).
 
 This checklist tracks the six Phase 4 tasks in [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) (Phase 4: Eye-Tracking Model). The task names and acceptance criteria are copied word for word. The tasks are unnumbered in the roadmap and keep that order here; they are not historical step numbers. A task is marked complete only when its acceptance criterion is met with the evidence listed.
 
@@ -11,11 +15,11 @@ This checklist tracks the six Phase 4 tasks in [DEVELOPMENT_ROADMAP.md](DEVELOPM
 | # | Roadmap task | Acceptance criterion (roadmap) | Status |
 |---|---|---|---|
 | 1 | MPIIFaceGaze normalisation and preprocessing | Visual check of normalised crops, unit tests for the gaze vector to pitch/yaw conversion | **Complete** |
-| 2 | Train the gaze CNN (LOPO) | Mean angular error per fold, plus mean ± SD, reported | **Pending**: tooling ready; the run was stopped at 0 of 45 |
-| 3 | Webcam inference: MediaPipe → normalisation → gaze, plus EAR blinks | Works on a test recording of a team member. The face-detected ratio is reported. | **Partly complete**: face detection and EAR blinks work live on a team member (Session A passed, §3e; face-detected ratio 0.9901). The gaze stage has no real-webcam check yet (needs a registered model and Session B) |
+| 2 | Train the gaze CNN (LOPO) | Mean angular error per fold, plus mean ± SD, reported | **Complete (revised method)**: 15-fold LOPO of the approved revised frozen-backbone method, Run 2, **9.49 ± 2.21°** against a baseline of 11.28 ± 1.43°. Reproduced bit for bit from commit `4ce317b` (`run2_clean_4ce317b`). The approved fine-tuning plan (45 runs) has not been run (0 of 45). See §2 |
+| 3 | Webcam inference: MediaPipe → normalisation → gaze, plus EAR blinks | Works on a test recording of a team member. The face-detected ratio is reported. | **Complete (2026-12-26)**: face detection and EAR blinks work live (Session A, §3e; face-detected ratio 0.9901). Gaze works live with the registered, active v1 (Session B `webcamB_20261226_02`, §3g; face-detected ratio 0.9995, 2,044 of 2,045 frames; gaze valid 0.9702). Uncalibrated (assumed 60° FOV) |
 | 4 | Gaze feature builder (velocity, dispersion, shift events, approximate I-VT) | Unit tests on synthetic signals with known answers | **Complete** |
-| 5 | Measure webcam gaze noise (for the Phase 6 augmentation) | Noise estimate recorded | **Blocked**: method and tooling ready and tested on synthetic data; needs a registered model and an approved, consented session. No estimate exists |
-| 6 | Register `gaze_estimator/v1` with a model card | In the registry with its metrics | **Blocked**: evidence checks and activation rules ready and tested; needs a completed, evaluated LOPO run and a deployed-weights decision |
+| 5 | Measure webcam gaze noise (for the Phase 6 augmentation) | Noise estimate recorded | **Pending (provisional estimate recorded, 2026-12-26)**: Session B `webcamB_20261226_02`, uncalibrated: precision STD 1.71°, RMS-S2S 0.79°, missing ratio 0.0154; `valid_for_phase6: true`. Not accepted: the WEBCAM_GAZE_NOISE.md §4.2 logged-distance condition fails (719–786 mm; physical about 594 mm, participant-measured, recorded separately). No calibration available; accuracy not measured. Usable provisionally for Phase 6 as a labelled reference point (§5) |
+| 6 | Register `gaze_estimator/v1` with a model card | In the registry with its metrics | **Complete**: registered 2026-12-24 from `run2_clean_4ce317b` (`final_all_participants`, SHA-256 `0a5361b0…039d`), 16 of 16 checks passed, model card complete. **Activated 2026-12-26** (`active.json` `{"gaze_estimator": "v1"}`; rollback: restore `{}`). See §6 |
 
 Status terms:
 - **Complete:** the acceptance criterion is met.
@@ -29,6 +33,9 @@ Test results quoted below come from 2026-12-24, with the real-data tests enabled
 - After the §3d, §5 and §6 additions it gives **781 passed, 0 skipped** (without the real-data tests: 775 passed, 6 skipped). Ruff check passes; `ruff format --check` flags only the 3 files it flagged before (`gaze.py`, `test_gaze.py`, `test_matlab_gaze.py`).
 - After the `long_closures` fix it gives **788 passed, 0 skipped** (without the real-data tests: 782 passed, 6 skipped); the new regression tests are in `test_webcam_features.py` (5), `test_webcam_gaze.py` (1) and `test_blink_validation.py` (1). Ruff unchanged.
 - After the Task 6a and 5a compatibility tests it gives **798 passed, 0 skipped** (without the real-data tests: 792 passed, 6 skipped). Ruff unchanged.
+- After the revised LOPO (Runs 1 and 2), the registry changes and the v1 registration, with the registry tests moved to an independent unevaluated-skeleton fixture (`ml/tests/fixtures/registry_skeleton/`), it gives **871 passed, 0 failed, 0 errors** (one sequential CPU-only run, 1 thread, 87 s, no thermal warning). Ruff check passes; `ruff format --check` flags only the same 3 files.
+- **2026-12-26, after activating v1 (no code change):** **864 passed, 7 failed, 0 errors** (871 total; one sequential run, 1 CPU thread, no MPS, 86 s, no macOS thermal or performance warning, memory 73% free). All 7 failures are tests that assert the real registry has nothing active: `test_model_registry.py::test_nothing_is_active_and_checkpoints_are_git_ignored`, `::test_loading_without_activation_or_an_unevaluated_version_is_refused`, `::test_cli_is_read_only_on_the_real_registry`, `::test_real_v1_is_registered_with_complete_evidence_and_not_active`; `test_webcam_gaze.py::test_registry_refuses_without_activation_and_refuses_an_unevaluated_skeleton`, `::test_cli_refuses_without_an_evaluated_model`, `::test_cli_no_gaze_with_the_real_empty_registry`. Their expectations describe the pre-activation state; they were **not changed**, pending the owner's decision. No test opened the real camera (the CLI tests replace the capture with synthetic frames).
+- **2026-12-26, after the registry-state test fix:** **879 passed, 0 failed, 0 skipped** (one sequential run, 1 CPU thread, no MPS, 86 s, no macOS thermal or performance warning, memory 72% free; ruff check passes). The 7 tests no longer depend on the real registry's activation state. They run on isolated temporary registries from `ml/tests/conftest.py` (`registry_in_state("empty" | "activated")`), built from `ml/tests/fixtures/registry_evaluated_v1/`, a frozen metadata copy of v1 with nothing active, plus a seeded random-weight checkpoint of the registered architecture (not the real weights). Activation in the fixture goes through `set_active`. Each "nothing active" assertion is kept, now on the empty registry, and each has a matching strict test of the activated state: active.json content, loading without a version, CLI `status`, the estimator source, and a CLI run reporting `registry:gaze_estimator/v1`. The real registry gets `test_real_registry_is_in_a_supported_and_valid_activation_state` (active.json is `{}` or `{"gaze_estimator": "v1"}`; an active version must be evaluated, loadable and have a complete card). Its read-only check is kept. The real `active.json` hash was unchanged across the run. 8 tests were added (871 → 879).
 - After the guard-disagreement logging, the model-card generator and the stricter registration checks (§3f, §6) it gives **843 passed, 0 skipped, 0 failed** in one sequential run (1 CPU thread, CPU only, no MPS; 82 s; no macOS thermal warning before or after). The run without the real-data tests was not repeated, to limit load. Ruff check passes; `ruff format --check` flags only the same 3 files as before.
 
 ---
@@ -48,13 +55,30 @@ Supporting work:
   - It found no blank crops. 26 crops have coverage below 0.8; they are reported and kept, as decided.
 - **Tests** (prep, crop driver, decisions, gaze range): **137 passed**.
 
-## 2. Train the gaze CNN (LOPO): **Pending**
+## 2. Train the gaze CNN (LOPO): **Complete (revised method)**
 
 | Criterion | Evidence |
 |---|---|
-| Mean angular error per fold, plus mean ± SD, reported | **Not met. No results exist.** |
+| Mean angular error per fold, plus mean ± SD, reported | **Met with the revised method.** Run 2: 15 folds, seed 13, mean angular error **9.49 ± 2.21°** (median 8.95 ± 2.26°), against a baseline of 11.28 ± 1.43°. The per-fold table is in [GAZE_FROZEN_HEAD_METHOD.md](GAZE_FROZEN_HEAD_METHOD.md) §R2.6 and in the v1 model card. |
 
-What is in place:
+**Revised method (approved 2026-12-24 to fit a zero-cost run on this laptop):**
+- **Run 1** (frozen pooled features + MLP): 10.80 ± 2.02°, not clearly better than the baseline. Kept, not used.
+- **Run 2** (frozen layer4 spatial maps + spatial head H1): passed all four conditions of the success rule fixed before the run:
+  - 1.79° below the baseline;
+  - 95% CI of the paired improvement [0.92, 2.66];
+  - better than the baseline for 13 of 15 participants;
+  - below Run 1.
+- **Original Run 2** `<data>/runs/gaze_estimator_spatial_head/run2_lopo_seed13/` (made from uncommitted code) is kept unchanged.
+- **Clean rerun** `<data>/runs/gaze_estimator_spatial_head/run2_clean_4ce317b/`:
+  - made from commit `4ce317b` in a clean git worktree (`code.dirty: false`), with the same config (sha `e88afc6f…`), split and seed, and the re-verified maps cache;
+  - LOPO 489.3 s on MPS, no thermal warning;
+  - identical to the original bit for bit (every per-participant metric, best epochs and final weights);
+  - the success rule re-evaluated: all four conditions pass.
+- **Deviations from the approved plan** (frozen backbone, cached float16 maps, no augmentation, one seed, a different head and optimiser settings, a validation-only pilot) are listed in GAZE_FROZEN_HEAD_METHOD.md.
+
+**The approved fine-tuning plan (below) has not been run**, and its 45-run LOPO remains 0 of 45.
+
+What is in place for the approved plan:
 - **Trainer:** `mba_ml.training.train_gaze`, with the approved config `ml/configs/gaze_resnet18.yaml` (SHA-256 of the config dict: `a40f2b20…ba3a`).
   - ResNet-18 pretrained on ImageNet, L1 loss, up to 20 epochs, early stopping after 3 epochs without improvement, batch size 64.
   - 15 folds (`data/splits/eye/mpiifacegaze_lopo.json`) × 3 seeds (13, 42, 2024) = 45 runs.
@@ -73,11 +97,11 @@ Remaining:
 - A throughput measurement on the M4 put one epoch at about 4.6 min before thermal throttling. The full run would take about 1–2 days on this laptop.
 - How and where to rerun is the owner's decision. Any change to the configuration (for example mixed precision or batch size) would change the methodology and needs approval.
 
-## 3. Webcam inference: MediaPipe → normalisation → gaze, plus EAR blinks: **Partly complete**
+## 3. Webcam inference: MediaPipe → normalisation → gaze, plus EAR blinks: **Complete (2026-12-26)**
 
 | Criterion | Evidence |
 |---|---|
-| Works on a test recording of a team member | **Met for face detection and EAR blinks; not met for gaze.** Session A (`webcamA_20261224_02`, 2026-12-24, live, `--no-gaze`) passed every acceptance metric (§3e). The gaze stage needs a trained, registered model (tasks 2 and 6) and Session B. |
+| Works on a test recording of a team member | **Met (2026-12-26).** Gaze: Session B `webcamB_20261226_02` (§3g), live, registered and active v1, face-detected ratio **0.9995** (2,044 / 2,045). History (2026-12-24): met for face detection and EAR blinks; not met for gaze. Session A (`webcamA_20261224_02`, 2026-12-24, live, `--no-gaze`) passed every acceptance metric (§3e). The gaze stage needs a trained, registered model (tasks 2 and 6) and Session B. |
 | The face-detected ratio is reported | **Met:** 0.9901 over 8,318 live frames (§3e). |
 
 ### 3a. MediaPipe → MPIIFaceGaze mapping safeguards: **implemented and tested**
@@ -148,6 +172,17 @@ What remains for Task 3, all needing the owner's separate explicit approval to u
 
 No camera was used. The thresholds can be reviewed once a later consented session has logged these values.
 
+### 3g. Session B, 2026-12-26: gaze on live webcam video
+
+Full record: [WEBCAM_SESSION_B_REPORT.md](WEBCAM_SESSION_B_REPORT.md). One consenting team member wearing glasses; MacBook Air built-in camera at 1280×720; model loaded through `active.json` (`registry:gaze_estimator/v1`); **no calibration** (no printed board available; `calibration: null`, assumed 60° FOV, which the protocol allows as a recorded limitation); fixation script `mba-gaze-noise/1`, completed.
+
+| Session | Use | Key numbers |
+|---|---|---|
+| `webcamB_20261226_02` | **Evidence** | 2,045 frames, 29.76 fps; face-detected ratio 0.9995; gaze valid 0.9702; all gaze finite; no `pose_failed`, no detector errors; 21 `invalid_landmarks`, 39 `eyes_closed`, 1 `no_face`. Mean gaze per target follows the grid (Spearman u vs yaw 0.826, v vs pitch −0.761; diagnostic, not accuracy) |
+| `webcamB_20261226_01` | History only | Stopped 99 s late (the background launch ignored SIGINT; recovered by restoring the handler with a debugger after the presenter ended), and logged distance 859–890 mm. Face-detected ratio 0.9779 over the whole capture. Kept unchanged |
+
+Not done: the CNN comparison of the MediaPipe mapping (WEBCAM_GAZE_PIPELINE.md §2.2; optional, no recording needed), calibration, and tuning of the guard thresholds. The mapping stays **provisional**.
+
 ### 3e. Session A result, 2026-12-24 (`webcamA_20261224_02`): **pass**
 
 Live run on a consenting team member (no eyewear) on the MacBook's built-in camera at 1280×720, with `--no-gaze`, no calibration (assumed 60° FOV) and script `mba-webcam-test/1` (hash `06749faa…4fe53` in the cue log; 37 prompts; `completed: true`). The camera opened after Camera permission was granted to VS Code. No gaze model was loaded and no registry was read (`gaze_model_used: false`; every gaze column is empty). Outputs: `<data>/processed/eye/webcam/webcamA_20261224_02/` (`frames.csv`, `features.csv`, `quality.json`, `cues.json`, `score.json`, `consent.txt`). No video or images were saved. SHA-256: `quality.json` `733bb068…9947ad79`, `score.json` `3451f3b5…50c5b759`, `cues.json` `4181747f…951ed5ac`.
@@ -193,11 +228,11 @@ What the tests cover:
 
 Implementation: `ml/src/mba_ml/features/eye/causal_gaze.py`. It is strictly causal: speed, trailing dispersion, I-VT at 30°/s with a 100 ms minimum fixation, and shift onsets. The webcam pipeline uses it with column order `pitch_yaw` ([WEBCAM_GAZE_PIPELINE.md](WEBCAM_GAZE_PIPELINE.md) §6).
 
-## 5. Measure webcam gaze noise (for the Phase 6 augmentation): **Blocked**
+## 5. Measure webcam gaze noise (for the Phase 6 augmentation): **Pending (provisional, uncalibrated estimate recorded)**
 
 | Criterion | Evidence |
 |---|---|
-| Noise estimate recorded | **Not met. No estimate exists.** |
+| Noise estimate recorded | **Recorded 2026-12-26; task not marked complete.** `~/mba-data/processed/eye/webcam/webcamB_20261226_02/noise.json` (SHA-256 `45bd07b8…046e`): 17 of 18 fixations valid (≥ 12 required), `usable: true`, `valid_for_phase6: true`, registered model, target log complete. Precision STD **1.7051°** (pitch 1.0401°, yaw 1.2747°); RMS-S2S **0.7949°** (pitch 0.5336°, yaw 0.6182°); lag-1 pitch 0.8543, yaw 0.8642; missing ratio **0.0154**; mean gap **0.1389 s**; effective frame rate 29.958 fps. Accuracy **not measured** (no screen geometry). **Open condition:** WEBCAM_GAZE_NOISE.md §4.2 requires the logged PnP face distance to stay in 50–70 cm. It was 718.7–785.8 mm in every fixation window, uncalibrated, while the participant measured about 594 mm (two A4 lengths). To close: a calibrated Session B, or a written decision by the project owner on how the condition applies to uncalibrated sessions. Thresholds unchanged. WEBCAM_GAZE_NOISE.md §9. |
 
 What is in place (2026-12-24, camera-free):
 - **Method fixed before any data:** [WEBCAM_GAZE_NOISE.md](WEBCAM_GAZE_NOISE.md). Precision in each fixation (RMS-S2S and STD, per axis and combined, lag-1 autocorrelation), data loss and gap lengths, effective frame rate, and an optional approximate accuracy from measured screen geometry. Fixed 18-target script (`mba-gaze-noise/1`, 59 s), settle window, rejection rules (valid frames, samples, head movement from the face centre) and a usability rule of at least 12 of 18 valid fixations.
@@ -206,17 +241,37 @@ What is in place (2026-12-24, camera-free):
 - **Tests:** `ml/tests/test_gaze_noise.py` **16 passed**, on synthetic series with known noise, bias, gaps and head motion. These are not measurements.
 - **Pipeline compatibility (Task 5a, 2026-12-24):** `ml/tests/test_gaze_noise_pipeline.py` **4 passed**. The real `webcam_gaze` CLI writes a 60 s session from a scripted face and a random-weight ResNet-18 (capture and MediaPipe replaced in-process; `cv2.VideoCapture` made to fail, so no camera can open), and `measure` reads it back. Checked: the column names and float dtypes after the CSV round trip, NaN for gaze and face position on non-`ok` frames, no-face, eyes-closed and dropped frames inside fixation windows (one target lost: rejected; brief losses: kept with a reduced valid fraction), the live clock alignment, strict-JSON output with no NaN, the CLI refusing an unregistered model, `--no-gaze` sessions refused, and the measured parameters driving `degrade_gaze`. No code change was needed. A documentation error was corrected: WEBCAM_GAZE_NOISE.md named the gaze columns `gaze_pitch_deg`/`gaze_yaw_deg`; the real columns are `pitch_cam_deg`/`yaw_cam_deg`. The default (gaze) `quality.json` has no `gaze_model_used` key by design; `measure` refuses only an explicit `false`.
 
-Blocked by:
-- tasks 2 and 6 (a trained, evaluated, registered model);
+**Calibration not available (owner, 2026-12-26).** The owner cannot print the board, and printed-board calibration is skipped. No camera rerun is planned. The calibrated-rerun workflow stays documented in WEBCAM_CALIBRATION.md §2–§4 and is not scheduled. Sessions 01 and 02 are unchanged; neither is counted as compliant with §4.2.
+
+**Printer-free closer-seating attempt (2026-12-26, owner-approved camera use).** Session 02 suggested the logged distance runs about 1.22 × the physical distance, so seating at about 50.7 cm (one A4 long edge plus one short edge) was predicted to put both the physical and the logged distance within 50–70 cm. A 5 s `--no-gaze --max-frames 150` distance check (numbers only, operator scratch folder, not a session) logged a median of **976.7 mm** (p05 969.3, p95 1,117.6; face in 149 of 150 frames), far outside the range and against the prediction. The likely cause is that the participant was not yet in position when the check started, but that is unconfirmed. Session `webcamB_20261226_03` was **not** recorded. The owner then froze Phase 4 with Task 5 pending.
+
+**Distance, reported separately:** pipeline estimate (logged PnP, uncalibrated) 718.7–785.8 mm; physical distance measured by the participant with two A4 sheets about 594 mm. Only the logged value is the protocol's measure.
+
+**Provisional use for Phase 6 (decided 2026-12-26 from the existing rules; no criterion changed).**
+- `noise.json` of session 02 meets WEBCAM_GAZE_NOISE.md's Phase 6 rule (§5: usable, target log complete, registered model), so `valid_for_phase6: true` stands.
+- The distance condition (WEBCAM_GAZE_NOISE.md §4.2) is not part of that rule. Its failure therefore blocks **formal Task 5 acceptance**, not the use of the parameters as a **provisional reference point**.
+- Phase 6's gaze-degradation experiment is a sensitivity analysis over a range of noise levels (DEVELOPMENT_ROADMAP.md Phase 6), not a claim of webcam transfer. Session 02's parameters (`sd_deg` pitch 1.0401 / yaw 1.2747, `ar1_phi` 0.8543 / 0.8642, `effective_fps` 29.958, `missing_ratio` 0.0154, `mean_gap_s` 0.1389) may mark one point on that range, labelled **"provisional, uncalibrated, one participant with glasses, 17 fixations"**.
+- Do not use them as the only noise level or as a validated webcam noise model. Apply the larger SD to both axes while the Multi-TPC axis order is unresolved (I-4).
+- Not quantified: how much the uncalibrated camera model (assumed 60° FOV; logged distance about 1.22 × the physical distance) changes these precision values. Within-fixation spread is a relative measure and is expected to be less sensitive than accuracy, but that has not been measured.
+
+History: blocked by (updated 2026-12-24 after registration; activation and Session B done 2026-12-26):
+- tasks 2 and 6: **done** (v1 registered);
+- activation of v1, which Session B requires and which needs the owner's approval;
 - Session B (WEBCAM_TEST_SESSION_PROTOCOL.md §9), which needs consent and the owner's separate explicit approval to use the camera.
 
 A calibrated camera is recommended before measuring ([WEBCAM_GAZE_PIPELINE.md](WEBCAM_GAZE_PIPELINE.md) §7).
 
-## 6. Register `gaze_estimator/v1` with a model card: **Blocked**
+## 6. Register `gaze_estimator/v1` with a model card: **Complete (activated 2026-12-26)**
+
+**Activation (2026-12-26, owner-approved for Tasks 3 and 5):** `ModelRegistry.set_active` set `model_registry/active.json` to `{"gaze_estimator": "v1"}`. Before that, the checkpoint SHA-256 matched `metrics.json`, `registration_evidence` passed 16 of 16 checks, and `registry status` showed v1 evaluated, loadable, no card problems. `GazeEstimator.from_registry()` with no version loads `registry:gaze_estimator/v1` (`FrozenSpatialGazeModel`; 130 tensors identical to `model.pt`). There is no deactivate command. **Rollback:** restore `active.json` to `{}`.
 
 | Criterion | Evidence |
 |---|---|
-| In the registry with its metrics | **Not met.** `model_registry/gaze_estimator/v1/metrics.json` is a skeleton with `"status": "not_evaluated"`, `"metrics": null` and `"weights": null`. `model_registry/active.json` is `{}`. |
+| In the registry with its metrics | **Met (2026-12-24, owner-approved).** `gaze_estimator/v1` was registered by `register_gaze_estimator` from run `run2_clean_4ce317b` (commit `4ce317b`, clean) with `weights_selection: final_all_participants`. The weights are the final head on all 15 participants, 9 epochs, seed 13, and are expected to match the LOPO result of 9.49 ± 2.21°. `model.pt` SHA-256 `0a5361b0cdce9d859e567d27b0956b2cdc061c46d85205c58e0951e914b9039d`, identical to the run's file. 16 of 16 registration checks passed, including "run made from committed code" and the re-check on the registered file. The registered model loads through `GazeEstimator.from_registry` and matches the run's export exactly on 48 real crops. `MODEL_CARD.md` was generated from `metrics.json`; its method text was corrected by hand, and the success rule, provenance and limitations were added. `model_card_problems` is empty. **`active.json` stays `{}`**: activation needs separate approval. |
+
+Registry changes made for the revised model: the registry now builds architectures from the config (`build_registered_model`). It reads Run 2 provenance through `run_provenance`, which accepts the crop-metadata hash only through the maps metadata file whose sha256 the run recorded. No check was removed or loosened. The registry tests now register into a frozen copy of the unevaluated v1 skeleton (`ml/tests/fixtures/registry_skeleton/`, from commit `4ce317b`) instead of the live registry. Two tests check the real registered v1.
+
+History before registration (kept for the record):
 
 What is in place:
 - **Registration path:** `mba_ml.inference.registry.register_gaze_estimator`, which writes metrics only from a completed LOPO run.
@@ -249,10 +304,17 @@ Production LOPO is technically ready once the code is committed (a run from unco
 
 ## Gate check
 
+Status on 2026-12-26:
+
 | Gate component | Status |
 |---|---|
-| Evaluated gaze model | Not met (task 2 pending; task 6 blocked) |
-| Working eye pipeline on real webcam video | Partly met: face detection and blinks work live (Session A pass, §3e); the gaze stage has no real-webcam check yet |
+| Evaluated gaze model | **Met**: v1 registered with LOPO metrics (9.49 ± 2.21°) and active |
+| Working eye pipeline on real webcam video | **Met, uncalibrated**: face, blinks (Session A) and gaze (Session B) work live on a team member |
+| All six Phase 4 tasks | **5 of 6**: Task 5 pending (provisional uncalibrated estimate; logged-distance condition not met; no calibration available) (§5) |
+
+History (2026-12-24): evaluated gaze model not met; webcam pipeline partly met (face and blinks only).
+
+**Phase 5 (speech) relative to the pending Task 5 (2026-12-26).** No Phase 5 task needs gaze, webcam noise or any Phase 4 output: audio I/O, features, the RAVDESS emotion model, laptop-mic inference and `speech_emotion/v1`. The webcam noise is used only by Phase 6's gaze-degradation experiment, so it is technically independent. Procedurally, the roadmap requires a review gate and team approval before the next phase starts, and allows Phases 4 and 5 to partly overlap (DEVELOPMENT_ROADMAP.md, introduction). Starting Phase 5 therefore needs the owner's or team's approval of this Phase 4 review with Task 5 recorded as pending. Phase 5 has not been started.
 
 ## Change log
 
@@ -265,4 +327,11 @@ Production LOPO is technically ready once the code is committed (a run from unco
 | 2026-12-24 | Session A `webcamA_20261224_02` run live and scored: overall **pass** (face-detected ratio 0.9901; neutral 0.9955; cued-blink recall 0.9; long closures 3/3, none reported as blinks; 0 blinks in hold-open windows) (§3e). Task 3 stays **partly complete** (gaze stage pending). No calibration, Session B, LOPO or registry access. |
 | 2026-12-24 | Fixed the `long_closures` count in `quality.json`: it now counts distinct continuous closures with the scorer's onset rule, and the slot count moves to `long_closure_slots`. Regression tests added. Session A files unchanged; recount 23 closures (478 slots); re-score identical. No camera, training, calibration or registry access. |
 | 2026-12-24 | Task 6a: trainer-to-registration compatibility smoke test (6 tests; no issue found). Task 5a: pipeline-to-noise-measurement integration test (4 tests; no code issue; WEBCAM_GAZE_NOISE.md column names corrected). GAZE_MODEL_REGISTRATION.md §6 gains the commit-before-training step. No production training, camera, calibration, registration or activation. |
+| 2026-12-24 | Revised compute-reduced method approved. Run 1 (pooled features) failed to clearly beat the baseline. Run 2 (layer4 spatial maps, validation-only pilot, success rule fixed in advance) passed: 9.49 ± 2.21° against a baseline of 11.28 ± 1.43° (§2). The approved config is unchanged. |
+| 2026-12-24 | Phase 4 commit `4ce317b` (69 files; Phase 3 Multi-TPC work excluded). Clean rerun `run2_clean_4ce317b` from that commit was identical bit for bit, and all success conditions pass. Registry checks 16 of 16. |
+| 2026-12-24 | `gaze_estimator/v1` registered from `run2_clean_4ce317b` (`final_all_participants`, SHA-256 `0a5361b0…`), model card completed, **not activated**. 49 registry and model-card tests moved to an independent skeleton fixture, plus 2 tests on the real v1. 871 tests passed. No camera, calibration, retraining or push. Changes after `4ce317b` are uncommitted. |
 | 2026-12-24 | Independent preparation completed: stale Session A statements corrected (protocol, pipeline, checklist); tracking-guard disagreement logged per frame (§3f; thresholds unchanged); registration stores the secondary metrics and checks model, median and baseline aggregates (17 checks); model-card generator added (§6); readiness table added. 843 tests passed in one sequential CPU-only run. No camera, training, calibration, registration, activation or dataset change. |
+| 2026-12-26 | `gaze_estimator/v1` activated (`active.json` `{"gaze_estimator": "v1"}`; rollback: `{}`). Calibration board generated (`~/mba-data/calibration/webcam/board_9x6_20mm.png`) but not printed (no printer); no calibration made. Session B run live twice, uncalibrated: `webcamB_20261226_01` (history; late stop, distance out of range) and `webcamB_20261226_02` (evidence). Task 3 **complete** (face-detected ratio 0.9995, gaze live). Task 5 **noise measured** (STD 1.71°, RMS-S2S 0.79°, missing 0.0154, mean gap 0.139 s; 17/18 valid) but **not complete**: logged distance 719–786 mm against the 50–70 cm condition. Phase 4: 5 of 6. Tests: 864 passed, 7 failed (pre-activation assertions, unchanged). No retraining, threshold, assertion, dataset or code change; nothing staged, committed or pushed. |
+| 2026-12-26 | Registry-state tests fixed with isolated empty and activated registries (`conftest.py`, `fixtures/registry_evaluated_v1/`); assertions kept, 8 tests added; full suite **879 passed, 0 failed**. Calibrated Session B workflow prepared (§5). The real registry, Sessions 01 and 02, and the 50–70 cm threshold are unchanged. Task 5 stays open. |
+| 2026-12-26 | Owner: printed-board calibration skipped (no printer), no camera rerun. Session 02 kept as provisional, uncalibrated evidence; physical distance (about 594 mm, two A4 sheets, participant-measured) recorded separately from the logged 719–786 mm. Task 5 marked **pending**, criterion unchanged. Parameters cleared for provisional Phase 6 use as a labelled reference point only. Recordings and measurements unchanged. |
+| 2026-12-26 | Closer-seating distance check: logged median 976.7 mm at a participant-reported 50.7 cm; session 03 not recorded. Owner froze Phase 4 as completed for project progress, with Task 5 pending (5 of 6). |

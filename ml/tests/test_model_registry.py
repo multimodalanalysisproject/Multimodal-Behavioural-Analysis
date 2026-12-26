@@ -1,8 +1,14 @@
-"""Model registry: the committed gaze_estimator/v1 skeleton and the loader (synthetic runs only)."""
+"""Model registry: the unevaluated skeleton, the loader (synthetic runs only) and the real v1.
+
+Registration tests run on a temporary copy of `fixtures/registry_skeleton/`, a frozen copy of the
+unevaluated gaze_estimator/v1 skeleton as committed in 4ce317b (before the real registration).
+The real registry, where v1 is now registered, is only read.
+"""
 
 import hashlib
 import json
 import shutil
+from pathlib import Path
 
 import pytest
 import torch
@@ -23,12 +29,15 @@ from mba_ml.inference.registry import (
 from mba_ml.models.gaze_net import build_gaze_model
 from mba_ml.training.train_gaze import GazeTrainConfig
 
+SKELETON_DIR = Path(__file__).with_name("fixtures") / "registry_skeleton"
+REAL_V1 = REGISTRY_DIR / GAZE / "v1"
+
 
 @pytest.fixture
 def registry(tmp_path):
-    """A copy of the committed registry, so tests never write to the repository."""
+    """A copy of the unevaluated skeleton registry, so tests never write to the repository."""
     root = tmp_path / "model_registry"
-    shutil.copytree(REGISTRY_DIR, root, ignore=shutil.ignore_patterns("*.pt"))
+    shutil.copytree(SKELETON_DIR, root)
     return ModelRegistry(root)
 
 
@@ -97,38 +106,74 @@ def complete_card(info):
     (info.path / "MODEL_CARD.md").write_text(f"# Model card\n\nWeights SHA-256: {sha}\n")
 
 
-# ------------------------------------------------------------------ committed skeleton
+# ------------------------------------------------------------------ unevaluated skeleton
 
 
-def test_committed_v1_skeleton_has_no_metrics_and_no_weights():
-    info = ModelRegistry().info(GAZE, "v1")
+def test_skeleton_v1_has_no_metrics_and_no_weights():
+    info = ModelRegistry(SKELETON_DIR).info(GAZE, "v1")
     assert info.status == NOT_EVALUATED and info.metrics is None
     assert not info.has_checkpoint and not info.has_config and info.has_model_card
     assert not info.loadable
-    doc = json.loads((REGISTRY_DIR / GAZE / "v1" / "metrics.json").read_text())
+    doc = json.loads((SKELETON_DIR / GAZE / "v1" / "metrics.json").read_text())
     assert doc["evaluation"] is None and doc["weights"] is None
+    assert ModelRegistry(SKELETON_DIR).active() == {}
 
 
-def test_committed_model_card_claims_no_results():
-    card = (REGISTRY_DIR / GAZE / "v1" / "MODEL_CARD.md").read_text()
+def test_skeleton_model_card_claims_no_results():
+    card = (SKELETON_DIR / GAZE / "v1" / "MODEL_CARD.md").read_text()
     assert "NOT EVALUATED" in card
     results = card.split("## 5. Results")[1].split("## 6.")[0]
     assert "not yet evaluated" in results.lower()
     assert not any(ch.isdigit() for ch in results.replace("V4", "").replace("V6b", ""))
 
 
-def test_nothing_is_active_and_checkpoints_are_git_ignored():
-    assert ModelRegistry().active() == {}
+def test_checkpoints_are_git_ignored():
     ignore = (REPO_ROOT / ".gitignore").read_text()
     assert "model_registry/**/*.pt" in ignore
 
 
-def test_loading_the_unevaluated_version_is_refused():
+def test_registered_but_unactivated_registry_has_nothing_active(registry_in_state):
+    reg = registry_in_state("empty")
+    assert reg.active() == {} and reg.active_version(GAZE) is None
+    assert reg.info(GAZE, "v1").loadable  # registered and loadable, yet not active
+
+
+def test_activation_records_exactly_the_activated_version(registry_in_state):
+    reg = registry_in_state("activated")
+    assert reg.active() == {GAZE: "v1"} and reg.active_version(GAZE) == "v1"
+    assert json.loads((reg.root / "active.json").read_text()) == {GAZE: "v1"}
+
+
+def test_real_registry_is_in_a_supported_and_valid_activation_state():
+    """The real active.json is either empty (registered, never activated) or names v1, and an
+    active version must be evaluated, loadable where its checkpoint is present, and have a
+    complete model card. Any other content fails."""
     reg = ModelRegistry()
+    active = reg.active()
+    assert active in ({}, {GAZE: "v1"})
+    for name, version in active.items():
+        info = reg.info(name, version)
+        assert info.status == EVALUATED and info.metrics and info.has_config
+        assert reg_mod.model_card_problems(info) == []
+        if info.has_checkpoint:  # git-ignored; absent outside the owner's machine
+            assert info.loadable
+
+
+def test_loading_without_activation_or_an_unevaluated_version_is_refused(registry_in_state):
     with pytest.raises(RegistryError, match="no active"):
-        reg.load_gaze_estimator()
+        registry_in_state("empty").load_gaze_estimator()  # v1 registered, nothing active
+    with pytest.raises(RegistryError, match="no active"):
+        ModelRegistry(SKELETON_DIR).load_gaze_estimator()
     with pytest.raises(RegistryError, match="not loadable"):
-        reg.load_gaze_estimator("v1")
+        ModelRegistry(SKELETON_DIR).load_gaze_estimator("v1")
+
+
+def test_loading_without_a_version_uses_the_activated_version(registry_in_state):
+    reg = registry_in_state("activated")
+    model, info = reg.load_gaze_estimator()
+    assert (info.name, info.version) == (GAZE, "v1") and not model.training
+    with pytest.raises(RegistryError, match="not loadable"):
+        ModelRegistry(SKELETON_DIR).set_active(GAZE, "v1")  # activation refuses the skeleton
 
 
 # ------------------------------------------------------------------ loader on a temporary copy
@@ -312,8 +357,9 @@ def test_cli_is_read_only_on_the_real_registry(tmp_path, capsys):
     before = _digest(REGISTRY_DIR)
     assert reg_mod.main(["status"]) == 0
     status = json.loads(capsys.readouterr().out)
-    assert status["active"] == {} and status[GAZE]["v1"]["status"] == NOT_EVALUATED
-    assert status[GAZE]["v1"]["model_card_problems"]  # the committed card is a template
+    assert status["active"] == ModelRegistry().active()  # reported exactly as on disk
+    assert status["active"] in ({}, {GAZE: "v1"})
+    assert status[GAZE]["v1"]["status"] == EVALUATED
     run_dir, ckpt, crops = fake_run(tmp_path)
     args = ["check", "--run-dir", str(run_dir), "--checkpoint", str(ckpt),
             "--weights-selection", "lopo_fold_checkpoint", "--crops-dir", str(crops)]  # fmt: skip
@@ -323,9 +369,52 @@ def test_cli_is_read_only_on_the_real_registry(tmp_path, capsys):
     assert _digest(REGISTRY_DIR) == before
 
 
-def test_committed_card_reflects_approved_v1_and_open_training():
-    card = (REGISTRY_DIR / GAZE / "v1" / "MODEL_CARD.md").read_text()
+def test_skeleton_card_reflects_approved_v1_and_open_training():
+    card = (SKELETON_DIR / GAZE / "v1" / "MODEL_CARD.md").read_text()
     assert "Training is blocked" not in card and "provisional" not in card.lower()
     assert "approved 2026-12-24" in card
-    doc = json.loads((REGISTRY_DIR / GAZE / "v1" / "metrics.json").read_text())
+    doc = json.loads((SKELETON_DIR / GAZE / "v1" / "metrics.json").read_text())
     assert "blocked until V1" not in doc["note"] and doc["status"] == NOT_EVALUATED
+
+
+# ------------------------------------------------------------------ the real registered v1
+
+
+@pytest.mark.parametrize("state", ["empty", "activated"])
+def test_cli_status_reports_each_activation_state(state, registry_in_state, capsys, monkeypatch):
+    reg = registry_in_state(state)
+    before = _digest(reg.root)
+    monkeypatch.setattr(reg_mod, "ModelRegistry", lambda: ModelRegistry(reg.root))
+    assert reg_mod.main(["status"]) == 0
+    status = json.loads(capsys.readouterr().out)
+    assert status["active"] == ({} if state == "empty" else {GAZE: "v1"})
+    assert status[GAZE]["v1"] == {"status": EVALUATED, "loadable": True,
+                                  "has_checkpoint": True, "model_card_problems": []}  # fmt: skip
+    assert _digest(reg.root) == before
+
+
+def test_real_v1_is_registered_with_complete_evidence():
+    info = ModelRegistry().info(GAZE, "v1")
+    doc = json.loads((REAL_V1 / "metrics.json").read_text())
+    assert info.status == EVALUATED and info.has_config and info.has_model_card
+    assert doc["weights"]["selection"] == "final_all_participants"
+    assert doc["evaluation"]["run_id"] == "run2_clean_4ce317b"
+    assert doc["evaluation"]["code"] == {"commit": "4ce317bd9a0b22324ade994d165fbdaebac8c409",
+                                         "dirty": False}  # fmt: skip
+    checks = doc["registration_checks"]
+    assert checks and all(c["ok"] for c in checks)
+    assert "run made from committed code" in {c["check"] for c in checks}
+    assert reg_mod.model_card_problems(info) == []
+    assert doc["weights"]["sha256"] in (REAL_V1 / "MODEL_CARD.md").read_text()
+
+
+@pytest.mark.skipif(not (REAL_V1 / "model.pt").is_file(),
+                    reason="the registered checkpoint is git-ignored and absent here")  # fmt: skip
+def test_real_v1_checkpoint_matches_its_recorded_hash_and_loads():
+    doc = json.loads((REAL_V1 / "metrics.json").read_text())
+    assert _sha(REAL_V1 / "model.pt") == doc["weights"]["sha256"]
+    model, info = ModelRegistry().load_gaze_estimator("v1")
+    assert info.version == "v1" and not model.training
+    with torch.no_grad():
+        out = model(torch.zeros(1, 3, 224, 224))
+    assert out.shape == (1, 2) and torch.isfinite(out).all()
